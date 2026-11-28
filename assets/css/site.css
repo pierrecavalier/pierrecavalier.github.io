@@ -244,6 +244,14 @@ section { padding: 110px 0; position: relative; }
   width: 52px; height: 52px; border-radius: 10px; padding: 7px;
   background: #fff; object-fit: contain; border: 1px solid var(--line);
 }
+.t-link {
+  grid-column: 1 / -1; justify-self: start; margin-top: 8px;
+  font: 500 12px var(--mono); color: var(--accent); text-decoration: none;
+  border-bottom: 1px dashed transparent; transition: border-color .2s;
+}
+.t-link:hover { border-bottom-color: var(--accent); }
+.feat:target { border-color: var(--accent); animation: target-glow 2.2s ease-out 1; }
+@keyframes target-glow { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 30% { box-shadow: 0 0 0 10px var(--accent-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .tag {
   display: inline-block; font: 500 11px var(--mono); letter-spacing: .04em; text-transform: uppercase;
   padding: 2px 8px; border-radius: 6px; margin-bottom: 6px;
@@ -335,7 +343,8 @@ section { padding: 110px 0; position: relative; }
   transition: opacity .3s, transform .3s, border-color .3s;
 }
 .card:hover { border-color: var(--line-strong); transform: translateY(-3px); }
-.card-top { display: flex; justify-content: space-between; align-items: center; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.card-top .feat-ctx { text-align: right; line-height: 1.5; }
 .card-icon {
   width: 42px; height: 42px; border-radius: 10px;
   display: grid; place-items: center;
@@ -356,6 +365,77 @@ section { padding: 110px 0; position: relative; }
 @keyframes wip { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .badge-wip .pulse { animation: none; } }
 .card.wip { border-color: rgba(74, 222, 128, .28); }
+.feat-now { border-color: rgba(74, 222, 128, .28); }
+.feat-now .links { align-items: center; }
+.lisa-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lisa-art .beams line { stroke-dasharray: 6 8; animation: beam 1.4s linear infinite; }
+@keyframes beam { to { stroke-dashoffset: -28; } }
+.lisa-art .ripples circle { opacity: 0; animation: ripple 6s ease-out infinite; transform-origin: 480px -80px; transform-box: view-box; }
+.lisa-art .ripples circle:nth-child(2) { animation-delay: 2s; }
+.lisa-art .ripples circle:nth-child(3) { animation-delay: 4s; }
+@keyframes ripple { 0% { opacity: .5; transform: scale(.2); } 100% { opacity: 0; transform: scale(9); } }
+.lisa-art .orbiting { transform-origin: -60px 460px; transform-box: view-box; animation: orbit 26s linear infinite; }
+@keyframes orbit {
+  0% { transform: rotate(20deg); opacity: 0; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { transform: rotate(-20deg); opacity: 0; }
+}
+.lisa-art .lisa-tri { transform-origin: 250px 200px; transform-box: view-box; animation: tri 40s linear infinite; }
+@keyframes tri { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .lisa-art .beams line, .lisa-art .ripples circle, .lisa-art .lisa-tri, .lisa-art .orbiting { animation: none; } .lisa-art .ripples circle { opacity: .15; } }
+.kagra-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.kagra-art .beams line { stroke-dasharray: 6 8; animation: beam 1.4s linear infinite; }
+.kagra-art .back line { stroke-dasharray: 6 8; animation: beam-back 1.4s linear infinite; opacity: .85; }
+@keyframes beam-back { to { stroke-dashoffset: 28; } }
+.kagra-art .out line { stroke-dasharray: 3 5; animation: beam .9s linear infinite; }
+.kagra-art .pd { animation: fringe 2.6s ease-in-out infinite; }
+@keyframes fringe { 0%, 100% { opacity: .25; } 18% { opacity: 1; } 36% { opacity: .35; } 52% { opacity: .9; } 70% { opacity: .3; } }
+.kagra-art .ripples circle { opacity: 0; animation: ripple 6s ease-out infinite; transform-origin: -90px -90px; transform-box: view-box; }
+.kagra-art .ripples circle:nth-child(2) { animation-delay: 2s; }
+.kagra-art .ripples circle:nth-child(3) { animation-delay: 4s; }
+.kagra-art .susp { transform-box: view-box; animation: swing 3.2s ease-in-out infinite; }
+.kagra-art .susp.s2 { animation-duration: 3.7s; animation-delay: -1s; }
+@keyframes swing { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+.kagra-art .wire { animation: violin .09s linear infinite alternate; }
+@keyframes violin { from { transform: translateX(-.8px); } to { transform: translateX(.8px); } }
+.kagra-art .wire { filter: drop-shadow(0 0 2px rgba(255, 180, 84, .8)); }
+/* labels and the wire-to-peak link follow the peak's 5 s cycle */
+.kagra-art .st-raw, .kagra-art .violin-link { animation: show-raw 5s ease-in-out infinite; }
+.kagra-art .st-clean { animation: show-clean 5s ease-in-out infinite; }
+@keyframes show-raw { 0%, 30% { opacity: 1; } 36%, 84% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes show-clean { 0%, 36% { opacity: 0; } 42%, 80% { opacity: 1; } 84%, 100% { opacity: 0; } }
+.kagra-art .peak { transform-origin: 380px 63px; transform-box: view-box; animation: peak 5s ease-in-out infinite; }
+@keyframes peak { 0%, 30% { transform: scaleY(1); opacity: 1; } 38%, 82% { transform: scaleY(.15); opacity: 0; } 90%, 100% { transform: scaleY(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .kagra-art .beams line, .kagra-art .back line, .kagra-art .out line, .kagra-art .pd, .kagra-art .ripples circle, .kagra-art .susp, .kagra-art .wire, .kagra-art .peak, .kagra-art .st-raw, .kagra-art .violin-link { animation: none; } .kagra-art .st-clean { opacity: 0; animation: none; } .kagra-art .ripples circle { opacity: .15; } }
+.fink-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.feat-media::after { pointer-events: none; }
+/* one variation every 1.2 s: the star brightens in the new image, a residual appears in the difference, an alert leaves */
+.fink-art .var-new { transform-origin: 230px 75px; transform-box: view-box; animation: brighten 1.2s ease-in-out infinite; }
+@keyframes brighten { 0%, 20%, 80%, 100% { transform: scale(1); filter: none; } 45% { transform: scale(2.2); filter: drop-shadow(0 0 3px #fff); } }
+.fink-art .var-diff { opacity: 0; animation: residual 1.2s ease-in-out infinite; }
+@keyframes residual { 0%, 25%, 80%, 100% { opacity: 0; } 45%, 60% { opacity: 1; } }
+.fink-art .alert { opacity: 0; animation: fall 7.2s ease-in infinite; }
+.fink-art .alert.a1 { animation-delay: 1.2s; } .fink-art .alert.a2 { animation-delay: 2.4s; }
+.fink-art .alert.a3 { animation-delay: 3.6s; } .fink-art .alert.a4 { animation-delay: 4.8s; } .fink-art .alert.a5 { animation-delay: 6s; }
+.fink-art .anomaly { cursor: help; }
+.fink-art .tip { opacity: 0; transition: opacity .2s; pointer-events: none; }
+.fink-art .anomaly:hover .tip, .fink-art .anomaly:focus-within .tip { opacity: 1; }
+@keyframes fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  62% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
+  75%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.fink-art .nodes circle { animation: twinkle 4s ease-in-out infinite; }
+@keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+.fink-art .anomaly .ring { transform-origin: 335px 250px; transform-box: view-box; animation: alarm 2s ease-out infinite; }
+@keyframes alarm { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fink-art .alert, .fink-art .nodes circle, .fink-art .anomaly .ring, .fink-art .var-new, .fink-art .var-diff { animation: none; } .fink-art .var-diff { opacity: 1; } }
+.gulliver-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+
+
 .links .muted { font: 500 13px var(--mono); color: var(--text-3); }
 
 .is-dim, .reveal.in.is-dim { opacity: .18; transform: scale(.985); }

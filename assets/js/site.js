@@ -246,5 +246,12 @@
     requestAnimationFrame(loop);
   }
 
+  // SVG (SMIL) animations ignore the CSS reduced-motion rules: pause them explicitly
+  if (reduce) {
+    document.querySelectorAll(".feat-media svg").forEach(function (s) {
+      if (s.pauseAnimations) { s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(2); }
+    });
+  }
+
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
