@@ -141,6 +141,7 @@
           </div>
           <img class="t-logo t-logo-round" src="assets/imgs/lisa.png" alt="LISA mission logo (ESA / NASA)">
           <p><span data-l="en">Mainly on L01, the first stage of LISA's data processing chain: it turns the raw telemetry (level 0) into level-1 data, the input for all the scientific analysis that follows. Modelling of the laser noise induced by on-board processing (decimation, interpolation, filtering) and by armlength mismatch. Development of a graphical interface that builds the total noise and compares it with reference simulations of the instrument.</span><span data-l="fr">Principalement sur L01, la première étape de la chaîne de traitement des données de LISA : elle transforme la télémétrie brute (niveau 0) en données de niveau 1, sur lesquelles repose ensuite toute l'analyse scientifique. Modélisation des bruits laser induits par le traitement à bord (décimation, interpolation, filtrage) et par l'armlength mismatch. Développement d'une interface graphique qui construit le bruit total et le compare aux simulations de référence de l'instrument.</span></p>
+          <a class="t-link" href="#proj-lisa"><span data-l="en">See the project</span><span data-l="fr">Voir le projet</span> <span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
 
@@ -169,6 +170,7 @@
           </div>
           <img class="t-logo" src="assets/imgs/TokyoCityUniversity_logo.png" alt="Tokyo City University">
           <p><span data-l="en">Research assistant with Prof. Hirotaka Takahashi and Marco Meyer-Conde, removing suspension thermal noise from interferometer data with a time-series network (SCINet).</span><span data-l="fr">Assistant de recherche avec le Pr Hirotaka Takahashi et Marco Meyer-Conde : suppression du bruit thermique de suspension dans les données de l'interféromètre avec un réseau pour séries temporelles (SCINet).</span></p>
+          <a class="t-link" href="#proj-kagra"><span data-l="en">See the project</span><span data-l="fr">Voir le projet</span> <span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
 
@@ -181,7 +183,7 @@
             <div class="t-org">Université Paris-Saclay</div>
           </div>
           <img class="t-logo" src="assets/imgs/paris saclay.png" alt="Université Paris-Saclay">
-          <p><span data-l="en">Courses shared with CentraleSupélec, Polytechnique and the MVA master. Graduated with honours (mention bien).</span><span data-l="fr">Cours mutualisés avec CentraleSupélec, Polytechnique et le master MVA. Mention bien.</span></p>
+          <p><span data-l="en">A master's run by the Institut de Mathématiques d'Orsay (IMO), with courses shared with CentraleSupélec, Polytechnique and the MVA master. Graduated with honours (mention bien).</span><span data-l="fr">Master de l'Institut de Mathématiques d'Orsay (IMO), avec des cours mutualisés avec CentraleSupélec, Polytechnique et le master MVA. Mention bien.</span></p>
         </div>
       </div>
 
@@ -195,6 +197,7 @@
           </div>
           <img class="t-logo" src="assets/imgs/cnrs.png" alt="CNRS">
           <p><span data-l="en">With Julien Peloton: similarity graphs over telescope alerts to surface rare objects in the live alert stream.</span><span data-l="fr">Avec Julien Peloton : graphes de similarité entre alertes de télescope pour faire ressortir les objets rares dans le flux d'alertes.</span></p>
+          <a class="t-link" href="#proj-fink"><span data-l="en">See the project</span><span data-l="fr">Voir le projet</span> <span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
 
@@ -221,6 +224,7 @@
           </div>
           <img class="t-logo" src="assets/imgs/psl.png" alt="PSL">
           <p><span data-l="en">In a pair with Théo Contentin, supervised by Olivier Dauchot and Jérémy Fersula: simulating kilobots in Python against experiments on real robots.</span><span data-l="fr">En binôme avec Théo Contentin, encadrés par Olivier Dauchot et Jérémy Fersula : simulation de kilobots en Python, confrontée à des expériences sur de vrais robots.</span></p>
+          <a class="t-link" href="#proj-gulliver"><span data-l="en">See the project</span><span data-l="fr">Voir le projet</span> <span aria-hidden="true">&#8595;</span></a>
         </div>
       </div>
 
@@ -233,7 +237,7 @@
             <div class="t-org">Université Paris-Saclay · ENS Paris-Saclay</div>
           </div>
           <img class="t-logo" src="assets/imgs/paris saclay.png" alt="Université Paris-Saclay">
-          <p><span data-l="en">Highest honours (mention très bien); third year shared with ENS Paris-Saclay and the Paris-Saclay Magistère de Physique.</span><span data-l="fr">Mention très bien ; troisième année mutualisée avec l'ENS Paris-Saclay et le Magistère de physique de Paris-Saclay.</span></p>
+          <p><span data-l="en">Mathematics taught at the Institut de Mathématiques d'Orsay (IMO). Highest honours (mention très bien); third year shared with ENS Paris-Saclay and the Paris-Saclay Magistère de Physique.</span><span data-l="fr">Mathématiques à l'Institut de Mathématiques d'Orsay (IMO). Mention très bien ; troisième année mutualisée avec l'ENS Paris-Saclay et le Magistère de physique de Paris-Saclay.</span></p>
         </div>
       </div>
     </div>
@@ -268,22 +272,132 @@
     </div>
 
     <div class="featured">
-      <!-- LISA noise tool: add this card back once the interface can be shown publicly.
-           1. Save a screenshot of the GUI as assets/imgs/lisa-gui.png (wide, ~1600x900 works best).
-           2. Uncomment the article below and adjust the text/result if needed.
-      <article class="feat reveal" data-skills="signal astro">
-        <div class="feat-media"><img src="assets/imgs/lisa-gui.png" alt="" loading="lazy"></div>
+      <!-- lisamodels (LISA, current work). The visual is a drawn illustration of the constellation.
+           When the code or the GUI can be shown publicly:
+           - swap the <svg> in .feat-media for <img src="assets/imgs/lisa-gui.png" alt="" loading="lazy"> (wide screenshot, ~1600x900)
+           - replace the "private" span in .links with a link to the repository. -->
+      <article class="feat feat-now reveal" id="proj-lisa" data-skills="signal astro">
+        <div class="feat-media lisa-art" aria-hidden="true">
+          <svg viewBox="-90 -90 580 580" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="sun" cx="0" cy="1" r="1"><stop offset="0" stop-color="#ffd58a" stop-opacity=".5"/><stop offset=".4" stop-color="#ffb454" stop-opacity=".1"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
+              <radialGradient id="earth" cx=".35" cy=".35" r=".8"><stop offset="0" stop-color="#9fd6ff"/><stop offset="1" stop-color="#1f5fa8"/></radialGradient>
+            </defs>
+            <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
+            <rect x="-90" y="-90" width="580" height="580" fill="url(#sun)"/>
+            <g fill="#fff" opacity=".7">
+              <circle cx="40" cy="40" r=".9"/><circle cx="330" cy="30" r="1.2"/><circle cx="370" cy="160" r=".8"/><circle cx="300" cy="370" r="1"/><circle cx="150" cy="60" r=".7"/><circle cx="380" cy="330" r=".9"/><circle cx="90" cy="150" r=".7"/><circle cx="230" cy="20" r=".6"/><circle cx="-50" cy="-40" r=".8"/><circle cx="440" cy="60" r="1"/><circle cx="460" cy="420" r=".7"/><circle cx="-60" cy="120" r=".6"/><circle cx="120" cy="-60" r=".9"/><circle cx="420" cy="470" r=".8"/><circle cx="20" cy="460" r=".6"/><circle cx="330" cy="-70" r=".7"/><circle cx="355" cy="250" r=".6"/><circle cx="60" cy="250" r=".6"/><circle cx="200" cy="110" r=".5"/><circle cx="270" cy="90" r=".6"/>
+            </g>
+            <!-- Earth's orbit around the Sun (bottom-left, off-canvas) -->
+            <circle cx="-60" cy="460" r="405" fill="none" stroke="#7cc4ff" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="4 6"/>
+            <!-- gravitational-wave ripples crossing the constellation -->
+            <g class="ripples" fill="none" stroke="#7cc4ff">
+              <circle cx="480" cy="-80" r="60"/><circle cx="480" cy="-80" r="60"/><circle cx="480" cy="-80" r="60"/>
+            </g>
+            <!-- Earth and the LISA constellation travel together along the orbit -->
+            <g class="orbiting">
+            <!-- Earth -->
+            <circle cx="118" cy="96" r="10" fill="url(#earth)"/>
+            <text x="134" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="en">Earth</text><text x="134" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="fr">Terre</text>
+            <!-- LISA constellation trailing Earth: 3 spacecraft, 2.5 million km arms -->
+            <g class="lisa-tri">
+              <g stroke="#ffb454" stroke-width="2" class="beams">
+                <line x1="223" y1="133" x2="317" y2="211"/><line x1="317" y1="211" x2="211" y2="255"/><line x1="211" y1="255" x2="223" y2="133"/>
+              </g>
+              <g fill="#ffd58a">
+                <circle cx="223" cy="133" r="7"/><circle cx="317" cy="211" r="7"/><circle cx="211" cy="255" r="7"/>
+              </g>
+            </g>
+            <text x="279" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="en">2.5 million km</text><text x="279" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="fr">2,5 millions de km</text>
+            </g>
+            <text x="-55" y="398" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="en">LISA constellation · illustration</text><text x="-55" y="398" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="fr">constellation LISA · illustration</text>
+          </svg>
+        </div>
         <div class="feat-body">
-          <div class="feat-ctx">LISA · 2026</div>
-          <h3><span data-l="en">A noise budget tool for LISA's L01 stage</span><span data-l="fr">Un outil de budget de bruit pour l'étape L01 de LISA</span></h3>
-          <p><span data-l="en">A graphical interface that models the laser noise from on-board processing (decimation, interpolation, filtering) and armlength mismatch, builds the total noise and compares it with reference simulations of the instrument.</span><span data-l="fr">Une interface graphique qui modélise le bruit laser dû au traitement à bord (décimation, interpolation, filtrage) et à l'armlength mismatch, construit le bruit total et le compare aux simulations de référence de l'instrument.</span></p>
-          <div class="stack"><span>Python</span><span>signal processing</span><span>GUI</span></div>
+          <div class="feat-ctx">LISA · lisamodels · 2026</div>
+          <h3><span data-l="en">Analytical noise models for LISA</span><span data-l="fr">Des modèles analytiques du bruit de LISA</span></h3>
+          <p><span data-l="en">lisamodels is the collaboration's Python library that computes analytical models of LISA's residual noises after TDI (Time-Delay Interferometry, which combines time-shifted measurements to cancel laser noise), as power and cross spectral densities. I add the models of the laser noise induced by on-board processing (decimation, interpolation, filtering) and by armlength mismatch, derived symbolically with SymPy, plus a Tkinter graphical interface that builds the total noise and compares it with simulations of the instrument.</span><span data-l="fr">lisamodels est la bibliothèque Python de la collaboration qui calcule des modèles analytiques des bruits résiduels de LISA après TDI (Time-Delay Interferometry, qui combine des mesures décalées dans le temps pour annuler le bruit laser), sous forme de densités spectrales (PSD et CSD). J'y ajoute les modèles du bruit laser induit par le traitement à bord (décimation, interpolation, filtrage) et par l'armlength mismatch, calculés symboliquement avec SymPy, ainsi qu'une interface graphique Tkinter qui construit le bruit total et le compare aux simulations de l'instrument.</span></p>
+          <div class="stack"><span>Python</span><span>TDI</span><span>PSD / CSD</span><span>SymPy</span><span>Tkinter</span><span>SciPy</span></div>
+          <div class="links">
+            <span class="badge-wip"><span class="pulse"></span><span data-l="en">In progress</span><span data-l="fr">En cours</span></span>
+            <span class="muted"><span data-l="en">Private for now</span><span data-l="fr">Privé pour le moment</span></span>
+          </div>
         </div>
       </article>
-      -->
       <!-- KAGRA -->
-      <article class="feat reveal" data-skills="dl signal astro">
-        <div class="feat-media"><img src="assets/imgs/gw.jpg" alt="" loading="lazy"></div>
+      <article class="feat reveal" id="proj-kagra" data-skills="dl signal astro">
+        <div class="feat-media kagra-art" aria-hidden="true">
+          <svg viewBox="-90 -90 580 580" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18223a"/><stop offset="1" stop-color="#090d18"/></linearGradient>
+              <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#5aa6e6"/></linearGradient>
+            </defs>
+            <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
+            <g fill="#fff" opacity=".7">
+              <circle cx="-40" cy="-30" r=".8"/><circle cx="30" cy="10" r="1.1"/><circle cx="120" cy="-50" r=".7"/><circle cx="200" cy="20" r=".9"/><circle cx="-70" cy="60" r=".6"/><circle cx="90" cy="70" r=".6"/><circle cx="170" cy="-10" r=".5"/><circle cx="230" cy="-70" r=".8"/><circle cx="-10" cy="100" r=".7"/><circle cx="460" cy="-60" r=".7"/><circle cx="470" cy="130" r=".6"/>
+            </g>
+            <!-- gravitational-wave ripples arriving from the sky -->
+            <g class="ripples" fill="none" stroke="#7cc4ff">
+              <circle cx="-90" cy="-90" r="60"/><circle cx="-90" cy="-90" r="60"/><circle cx="-90" cy="-90" r="60"/>
+            </g>
+            <!-- Mount Ikenoyama, with the detector underground -->
+            <path d="M-90 170 L0 125 L60 145 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150 L490 490 L-90 490 Z" fill="url(#mtn)"/>
+            <path d="M-90 170 L0 125 L60 145 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150" fill="none" stroke="#7cc4ff" stroke-opacity=".25"/>
+            <text x="262" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">Mt. Ikenoyama</text><text x="262" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">mont Ikenoyama</text>
+            <!-- underground cavern floor, drawn in perspective: both arms lie flat -->
+            <polygon points="-60,378 405,378 473,240 8,240" fill="#111a2d" stroke="#7cc4ff" stroke-opacity=".18"/>
+            <g stroke="#7cc4ff" stroke-opacity=".07">
+              <line x1="-26" y1="310" x2="439" y2="310"/><line x1="140" y1="378" x2="208" y2="240"/><line x1="290" y1="378" x2="358" y2="240"/>
+            </g>
+            <!-- tunnels (3 km arms): X across, Y receding into the mountain -->
+            <path d="M0 350 H370" stroke="#1f2a44" stroke-width="18" stroke-linecap="round" fill="none"/>
+            <polygon points="8,354 54.5,252.2 45.5,247.8 -8,346" fill="#1f2a44"/>
+            <!-- laser, beam splitter, beams -->
+            <rect x="-72" y="342" width="22" height="16" rx="2" fill="#2a3552" stroke="#ffb454" stroke-opacity=".6"/>
+            <!-- outgoing light (orange) and returning light (blue) -->
+            <g class="beams" stroke="#ffb454" stroke-width="2">
+              <line x1="-50" y1="350" x2="0" y2="350"/><line x1="0" y1="347.5" x2="359" y2="347.5"/><line x1="-2.2" y1="348.9" x2="44.8" y2="254.9"/>
+            </g>
+            <g class="back" stroke="#7cc4ff" stroke-width="2">
+              <line x1="0" y1="352.5" x2="359" y2="352.5"/><line x1="2.2" y1="351.1" x2="49.2" y2="257.1"/>
+            </g>
+            <!-- output port: the recombined beams reach the photodetector -->
+            <g class="out" stroke="#7cc4ff" stroke-width="2"><line x1="0" y1="350" x2="-22" y2="394"/></g>
+            <circle class="pd" cx="-24" cy="398" r="6" fill="#7cc4ff"/>
+            <text x="-36" y="402" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad" data-l="en">detector</text><text x="-36" y="402" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad" data-l="fr">détecteur</text>
+            <rect x="-8" y="342" width="16" height="16" fill="#e8ecf6" opacity=".85" transform="rotate(45 0 350)"/>
+            <!-- suspended cryogenic sapphire mirrors (their wires carry the "violin modes") -->
+            <g class="susp" style="transform-origin: 370px 310px">
+              <line x1="370" y1="290" x2="370" y2="310" stroke="#8a94ad"/>
+              <line x1="364" y1="310" x2="364" y2="338" stroke="#ffb454" stroke-width="1.4" class="wire"/><line x1="376" y1="310" x2="376" y2="338" stroke="#ffb454" stroke-width="1.4" class="wire"/>
+              <rect x="359" y="336" width="22" height="28" rx="3" fill="url(#sapphire)"/>
+            </g>
+            <g class="susp s2" style="transform-origin: 50px 228px">
+              <line x1="50" y1="216" x2="50" y2="228" stroke="#8a94ad"/>
+              <line x1="45.5" y1="228" x2="45.5" y2="246" stroke="#ffb454" stroke-width="1.2" class="wire"/><line x1="54.5" y1="228" x2="54.5" y2="246" stroke="#ffb454" stroke-width="1.2" class="wire"/>
+              <rect x="42" y="245" width="16" height="19" rx="2.5" fill="url(#sapphire)"/>
+            </g>
+            <text x="185" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad">3 km</text>
+            <text x="12" y="296" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad">3 km</text>
+            <text x="300" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">sapphire mirror, 20 K</text><text x="300" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">miroir en saphir, 20 K</text>
+            <!-- noise spectrum: the violin-mode peak that SCINet removes -->
+            <g>
+              <rect x="248" y="-8" width="200" height="104" rx="8" fill="#0c1120" stroke="#7cc4ff" stroke-opacity=".25"/>
+              <line x1="262" y1="78" x2="436" y2="78" stroke="#6f7a93" stroke-opacity=".6"/>
+              <polyline points="262,14 276,32 292,46 312,55 336,60 352,62 368,63 392,64 436,65" fill="none" stroke="#7cc4ff" stroke-width="1.6"/>
+              <path class="peak" d="M347.1 61.5 L348 39.5 L348.9 61.5 M350.1 61.88 L351 25.88 L351.9 61.88 M352.6 62.09 L353.5 34.09 L354.4 62.09 M355.1 62.25 L356 16.25 L356.9 62.25 M357.1 62.38 L358 31.38 L358.9 62.38 M359.6 62.53 L360.5 22.53 L361.4 62.53 M362.1 62.69 L363 38.69 L363.9 62.69 M365.1 62.88 L366 28.88 L366.9 62.88 M368.1 63.04 L369 45.04 L369.9 63.04 M371.1 63.17 L372 51.17 L372.9 63.17 M411.1 64.45 L412 54.45 L412.9 64.45 M414.1 64.52 L415 48.52 L415.9 64.52 M416.6 64.58 L417.5 52.58 L418.4 64.58 M419.1 64.64 L420 46.64 L420.9 64.64 M422.1 64.7 L423 55.7 L423.9 64.7" fill="none" stroke="#ffb454" stroke-width="1.2" stroke-linejoin="round"/>
+              <text x="262" y="91" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a94ad" data-l="en">noise PSD · violin modes ~173 Hz</text><text x="262" y="91" font-family="JetBrains Mono, monospace" font-size="9" fill="#8a94ad" data-l="fr">DSP · modes violon ~173 Hz</text>
+              <g class="st-raw"><text x="436" y="10" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="en">raw data</text><text x="436" y="10" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="fr">données brutes</text></g>
+              <g class="st-clean"><text x="436" y="10" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#7cc4ff" data-l="en">after SCINet</text><text x="436" y="10" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#7cc4ff" data-l="fr">après SCINet</text></g>
+            </g>
+            <!-- the wires' vibration is what shows up as the violin peak -->
+            <g class="violin-link">
+              <path d="M392 300 C 420 240, 400 150, 364 70" fill="none" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="3 5"/>
+              <text x="398" y="292" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="en">wires vibrate</text><text x="398" y="292" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="fr">les fils vibrent</text>
+            </g>
+            <text x="-55" y="8" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="en">KAGRA · underground · illustration</text><text x="-55" y="8" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="fr">KAGRA · souterrain · illustration</text>
+          </svg>
+        </div>
         <div class="feat-body">
           <div class="feat-ctx">KAGRA · Tokyo City University · 2024</div>
           <h3><span data-l="en">Cleaning thermal noise out of gravitational-wave data</span><span data-l="fr">Retirer le bruit thermique des données d'ondes gravitationnelles</span></h3>
@@ -298,8 +412,120 @@
       </article>
 
       <!-- Fink -->
-      <article class="feat reveal" data-skills="pytorch sklearn graphs unsup astro dl">
-        <div class="feat-media"><img src="assets/imgs/astro.jpg" alt="" loading="lazy"></div>
+      <article class="feat reveal" id="proj-fink" data-skills="pytorch sklearn graphs unsup astro dl">
+        <div class="feat-media fink-art">
+          <svg viewBox="-40 10 470 400" preserveAspectRatio="xMidYMid slice">
+            <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
+            <g fill="#fff" opacity=".6"><circle cx="266.2" cy="332.8" r="0.7"/><circle cx="447.2" cy="22.5" r="0.8"/><circle cx="-15.7" cy="241.2" r="0.9"/><circle cx="102.2" cy="127.8" r="0.7"/><circle cx="-42.5" cy="-63.8" r="0.6"/><circle cx="449.6" cy="321" r="0.7"/><circle cx="349.6" cy="263.1" r="0.8"/><circle cx="392" cy="318" r="0.8"/><circle cx="-12.2" cy="103" r="0.5"/><circle cx="81.8" cy="212.6" r="0.9"/><circle cx="73.5" cy="437.8" r="0.6"/><circle cx="241.6" cy="337.3" r="1.1"/><circle cx="412.8" cy="233.3" r="0.4"/><circle cx="235.3" cy="344.7" r="0.9"/><circle cx="155.3" cy="268.7" r="0.7"/><circle cx="-81.8" cy="163.1" r="0.9"/><circle cx="-4.6" cy="-3.4" r="1"/><circle cx="362" cy="442" r="0.5"/><circle cx="-39" cy="398.6" r="0.5"/><circle cx="426.8" cy="369.3" r="1"/><circle cx="149.4" cy="392.5" r="0.4"/><circle cx="-79.3" cy="-61.3" r="0.7"/><circle cx="-5.1" cy="205.9" r="0.6"/><circle cx="109" cy="-53.2" r="0.5"/><circle cx="139.9" cy="24.3" r="1"/><circle cx="450.9" cy="112.2" r="0.4"/></g>
+            <text x="-25" y="62" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93">Fink · illustration</text>
+            <!-- how an alert is born: new image minus reference image = difference; a star that changed brightness leaves a residual -->
+            <g class="subtraction" font-family="JetBrains Mono, monospace" font-size="9">
+              <text x="210" y="46" fill="#8a94ad" data-l="en">ZTF · image subtraction</text><text x="210" y="46" fill="#8a94ad" data-l="fr">ZTF · soustraction d'images</text>
+              <g fill="#0c1120" stroke="#7cc4ff" stroke-opacity=".3"><rect x="210" y="55" width="40" height="40" rx="4"/><rect x="262" y="55" width="40" height="40" rx="4"/><rect x="314" y="55" width="40" height="40" rx="4"/></g>
+              <g fill="#fff" opacity=".55"><circle cx="218" cy="63" r=".8"/><circle cx="244" cy="87" r=".8"/><circle cx="270" cy="63" r=".8"/><circle cx="296" cy="87" r=".8"/></g>
+              <circle class="var-new" cx="230" cy="75" r="2.5" fill="#fff"/>
+              <circle cx="282" cy="75" r="2.5" fill="#fff"/>
+              <circle class="var-diff" cx="334" cy="75" r="5" fill="#ffb454"/>
+              <text x="256" y="79" text-anchor="middle" fill="#8a94ad" font-size="11">−</text>
+              <text x="308" y="79" text-anchor="middle" fill="#8a94ad" font-size="11">=</text>
+              <text x="230" y="107" text-anchor="middle" fill="#6f7a93" data-l="en">new</text><text x="230" y="107" text-anchor="middle" fill="#6f7a93" data-l="fr">nouv.</text><text x="282" y="107" text-anchor="middle" fill="#6f7a93" data-l="en">ref</text><text x="282" y="107" text-anchor="middle" fill="#6f7a93" data-l="fr">réf.</text><text x="334" y="107" text-anchor="middle" fill="#ffb454">diff</text>
+            </g>
+            <g class="stream" fill="#ffb454">
+              <circle class="alert a0" cx="334" cy="75" r="3.2" style="--dx:-294px; --dy:190px"/>
+              <circle class="alert a1" cx="334" cy="75" r="3.2" style="--dx:-119px; --dy:270px"/>
+              <circle class="alert a2" cx="334" cy="75" r="3.2" style="--dx:-109px; --dy:105px"/>
+              <circle class="alert a3" cx="334" cy="75" r="3.2" style="--dx:-274px; --dy:170px"/>
+              <circle class="alert a4" cx="334" cy="75" r="3.2" style="--dx:-134px; --dy:250px"/>
+              <circle class="alert a5" cx="334" cy="75" r="3.2" style="--dx:-94px; --dy:120px"/>
+            </g>
+            <g class="edges" stroke-width="1.1">
+              <line x1="242.7" y1="299.9" x2="221.8" y2="299.5" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="173.3" y1="310.2" x2="210.3" y2="309.8" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="210.3" y1="309.8" x2="190.7" y2="332" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="24.2" y1="270.3" x2="30.3" y2="255.9" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="50.1" y1="265.2" x2="30.3" y2="255.9" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="-7.7" y1="260.6" x2="24.2" y2="270.3" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="29.1" y1="251.5" x2="24.2" y2="270.3" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="29.1" y1="251.5" x2="19.5" y2="214.1" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="252.4" y1="325.3" x2="242.7" y2="299.9" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="252.4" y1="325.3" x2="221.8" y2="299.5" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="216.4" y1="140.4" x2="210.6" y2="137" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="173.3" y1="310.2" x2="190.7" y2="332" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="29.1" y1="251.5" x2="30.3" y2="255.9" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="221.8" y1="299.5" x2="210.3" y2="309.8" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="228" y1="181.4" x2="216.4" y2="140.4" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="196.8" y1="178.8" x2="210.6" y2="137" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="50.1" y1="265.2" x2="47.8" y2="267.2" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="228" y1="181.4" x2="196.8" y2="178.8" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="208.4" y1="359.1" x2="187.5" y2="347.9" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="65.8" y1="214.9" x2="19.5" y2="214.1" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="187.5" y1="347.9" x2="190.7" y2="332" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="30.3" y1="255.9" x2="47.8" y2="267.2" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="263.4" y1="155" x2="257" y2="179" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="187.5" y1="347.9" x2="215.4" y2="353.7" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="24.2" y1="270.3" x2="-6.8" y2="253.2" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="228" y1="181.4" x2="231.7" y2="194.8" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="-7.7" y1="260.6" x2="-6.8" y2="253.2" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="208.4" y1="359.1" x2="215.4" y2="353.7" stroke="#ffb454" stroke-opacity=".45"/>
+              <line x1="252" y1="191.9" x2="231.7" y2="194.8" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="252" y1="191.9" x2="263.4" y2="155" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="29.1" y1="251.5" x2="65.8" y2="214.9" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="252" y1="191.9" x2="228" y2="181.4" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="196.8" y1="178.8" x2="231.7" y2="194.8" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="30.3" y1="255.9" x2="19.5" y2="214.1" stroke="#7cc4ff" stroke-opacity=".45"/>
+              <line x1="252" y1="191.9" x2="257" y2="179" stroke="#b9a3ff" stroke-opacity=".45"/>
+              <line x1="65.8" y1="214.9" x2="221.8" y2="299.5" stroke="#8a94ad" stroke-opacity=".3" stroke-dasharray="3 4"/>
+              <line x1="173.3" y1="310.2" x2="216.4" y2="140.4" stroke="#8a94ad" stroke-opacity=".3" stroke-dasharray="3 4"/>
+            </g>
+            <g class="nodes">
+              <circle cx="29.1" cy="251.5" r="5" fill="#7cc4ff" style="animation-delay:-0s"/>
+              <circle cx="-7.7" cy="260.6" r="5" fill="#7cc4ff" style="animation-delay:-0.4s"/>
+              <circle cx="50.1" cy="265.2" r="5" fill="#7cc4ff" style="animation-delay:-0.7s"/>
+              <circle cx="65.8" cy="214.9" r="5" fill="#7cc4ff" style="animation-delay:-1.1s"/>
+              <circle cx="24.2" cy="270.3" r="5" fill="#7cc4ff" style="animation-delay:-1.5s"/>
+              <circle cx="30.3" cy="255.9" r="5" fill="#7cc4ff" style="animation-delay:-1.9s"/>
+              <circle cx="47.8" cy="267.2" r="5" fill="#7cc4ff" style="animation-delay:-2.2s"/>
+              <circle cx="19.5" cy="214.1" r="5" fill="#7cc4ff" style="animation-delay:-2.6s"/>
+              <circle cx="-6.8" cy="253.2" r="5" fill="#7cc4ff" style="animation-delay:-3s"/>
+              <circle cx="252.4" cy="325.3" r="5" fill="#ffb454" style="animation-delay:-3.3s"/>
+              <circle cx="208.4" cy="359.1" r="5" fill="#ffb454" style="animation-delay:-3.7s"/>
+              <circle cx="242.7" cy="299.9" r="5" fill="#ffb454" style="animation-delay:-0.1s"/>
+              <circle cx="221.8" cy="299.5" r="5" fill="#ffb454" style="animation-delay:-0.4s"/>
+              <circle cx="187.5" cy="347.9" r="5" fill="#ffb454" style="animation-delay:-0.8s"/>
+              <circle cx="173.3" cy="310.2" r="5" fill="#ffb454" style="animation-delay:-1.2s"/>
+              <circle cx="215.4" cy="353.7" r="5" fill="#ffb454" style="animation-delay:-1.6s"/>
+              <circle cx="210.3" cy="309.8" r="5" fill="#ffb454" style="animation-delay:-1.9s"/>
+              <circle cx="190.7" cy="332" r="5" fill="#ffb454" style="animation-delay:-2.3s"/>
+              <circle cx="252" cy="191.9" r="5" fill="#b9a3ff" style="animation-delay:-2.7s"/>
+              <circle cx="228" cy="181.4" r="5" fill="#b9a3ff" style="animation-delay:-3s"/>
+              <circle cx="263.4" cy="155" r="5" fill="#b9a3ff" style="animation-delay:-3.4s"/>
+              <circle cx="196.8" cy="178.8" r="5" fill="#b9a3ff" style="animation-delay:-3.8s"/>
+              <circle cx="216.4" cy="140.4" r="5" fill="#b9a3ff" style="animation-delay:-0.1s"/>
+              <circle cx="257" cy="179" r="5" fill="#b9a3ff" style="animation-delay:-0.5s"/>
+              <circle cx="231.7" cy="194.8" r="5" fill="#b9a3ff" style="animation-delay:-0.9s"/>
+              <circle cx="210.6" cy="137" r="5" fill="#b9a3ff" style="animation-delay:-1.3s"/>
+            </g>
+            <text x="40" y="313.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#7cc4ff" opacity=".85" data-l="en">variable stars</text><text x="40" y="313.6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#7cc4ff" opacity=".85" data-l="fr">étoiles variables</text>
+            <text x="215" y="392" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb454" opacity=".85">supernovae</text>
+            <text x="225" y="223.8" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b9a3ff" opacity=".85" data-l="en">asteroids</text><text x="225" y="223.8" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#b9a3ff" opacity=".85" data-l="fr">astéroïdes</text>
+            <g class="anomaly">
+              <circle class="ring" cx="335" cy="250" r="9" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+              <circle cx="335" cy="250" r="6" fill="#4ade80"/>
+              <text x="335" y="227" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4ade80" data-l="en">anomaly</text><text x="335" y="227" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#4ade80" data-l="fr">anomalie</text>
+              <text x="335" y="280" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad">AM CVn / WZ Sge</text>
+              <circle class="hit" cx="335" cy="250" r="24" fill="transparent"/>
+              <g class="tip" font-family="JetBrains Mono, monospace" font-size="9.5">
+                <rect x="266" y="154" width="150" height="62" rx="6" fill="#111829" stroke="#4ade80" stroke-opacity=".6"/>
+                <text x="276" y="171" fill="#e8ecf6" data-l="fr">Étoile double rare :</text>
+                <text x="276" y="187" fill="#a3adc4" data-l="fr">une naine blanche</text>
+                <text x="276" y="202" fill="#a3adc4" data-l="fr">aspire sa compagne</text>
+                <text x="276" y="171" fill="#e8ecf6" data-l="en">Rare double star:</text>
+                <text x="276" y="187" fill="#a3adc4" data-l="en">a white dwarf feeding</text>
+                <text x="276" y="202" fill="#a3adc4" data-l="en">on its companion</text>
+              </g>
+            </g>
+          </svg>
+        </div>
         <div class="feat-body">
           <div class="feat-ctx">Fink · CNRS IJCLab · 2023</div>
           <h3><span data-l="en">Finding anomalies in the sky with similarity graphs</span><span data-l="fr">Trouver des anomalies dans le ciel avec des graphes de similarité</span></h3>
@@ -314,17 +540,57 @@
       </article>
 
       <!-- Swarm -->
-      <article class="feat reveal" data-skills="sim">
-        <div class="feat-media"><img src="assets/imgs/swarm robotics.jpg" alt="" loading="lazy"></div>
+      <article class="feat reveal" id="proj-gulliver" data-skills="sim">
+        <div class="feat-media gulliver-art" aria-hidden="true">
+          <svg viewBox="-40 10 470 400" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <!-- a kilobot seen from above, facing +x: body, heading mark and LED -->
+              <g id="kilobot">
+                <circle r="11" fill="#1c2540" stroke="#8a94ad" stroke-width="1.4"/>
+                <line x1="4" y1="0" x2="10" y2="0" stroke="#e8ecf6" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="-3" cy="-4" r="2.2" fill="#4ade80"/>
+              </g>
+              <pattern id="floor" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7cc4ff" stroke-opacity=".06"/></pattern>
+            </defs>
+            <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
+            <!-- arena -->
+            <rect x="10" y="50" width="340" height="320" rx="14" fill="url(#floor)" stroke="#7cc4ff" stroke-opacity=".45" stroke-width="2.5"/>
+            <line x1="120" y1="50" x2="275" y2="50" stroke="#ffb454" stroke-width="3" stroke-opacity=".7"/>
+            <!-- what the simple model predicts: a plain bounce -->
+            <path d="M40 120 L150 63 L262 120" fill="none" stroke="#8a94ad" stroke-opacity=".55" stroke-dasharray="4 5"/>
+            <text x="266" y="128" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad" data-l="en">expected:</text><text x="266" y="128" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad" data-l="fr">attendu :</text><text x="266" y="141" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad" data-l="en">bounce</text><text x="266" y="141" font-family="JetBrains Mono, monospace" font-size="10" fill="#8a94ad" data-l="fr">un rebond</text>
+            <!-- what the robots actually do: drift along the wall while their heading oscillates more and more, then escape -->
+            <path d="M40 120 L150 63 M140 63 L262 63 M255.2 69 L95 235" fill="none" stroke="#ffb454" stroke-opacity=".35" stroke-dasharray="2 4"/>
+            <text x="190" y="176" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb454" data-l="en">observed: wobbles facing</text><text x="190" y="176" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb454" data-l="fr">observé : oscille face</text><text x="190" y="189" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb454" data-l="en">the wall, hops, leaves</text><text x="190" y="189" font-family="JetBrains Mono, monospace" font-size="10" fill="#ffb454" data-l="fr">au mur, saute, repart</text>
+            <g>
+              <animateMotion dur="15.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0.1399;0.1512;0.1738;0.1964;0.219;0.2416;0.2642;0.2868;0.3545;0.3771;0.4024;0.4331;0.4693;0.5108;0.5578;0.6102;0.6681;0.7313;0.7394;1;1" keyTimes="0;0.1032;0.1432;0.1832;0.2232;0.2632;0.3032;0.3432;0.3832;0.4187;0.4587;0.5006;0.5445;0.5903;0.6381;0.6877;0.7394;0.7929;0.8484;0.8774;1;1" path="M40 120 L150 63 L160 63 L140 63 L160 63 L140 63 L160 63 L140 63 L160 63 L220 63 L240 63 L217.6 63 L244.8 63 L212.8 63 L249.6 63 L208 63 L254.4 63 L203.2 63 L259.2 63 L255.2 69 L95 235 L95 235"/>
+              <animate attributeName="opacity" dur="15.5s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.03;0.9677;1;1"/>
+              <g>
+                <animateTransform attributeName="transform" type="rotate" dur="15.5s" repeatCount="indefinite" calcMode="linear" values="-27;-27;-127.6;-52.4;-127.6;-52.4;-127.6;-52.4;-127.6;-42.9;-127.6;-46.4;-138.7;-37.1;-146.4;-30.6;-152;-25.9;-156;-226.3;-226.3;-226.3" keyTimes="0;0.1032;0.1432;0.1832;0.2232;0.2632;0.3032;0.3432;0.3832;0.4187;0.4587;0.5006;0.5445;0.5903;0.6381;0.6877;0.7394;0.7929;0.8484;0.8774;1;1"/>
+                <use href="#kilobot"/>
+              </g>
+            </g>
+            <!-- the rest of the swarm, running freely -->
+            <g fill="none" stroke="#7cc4ff" stroke-opacity=".1" stroke-dasharray="2 5">
+              <path d="M70 330 L330 210 L330 345 L120 345 Z"/>
+              <path d="M290 330 L150 190 L40 260 L60 345 Z"/>
+            </g>
+            <use href="#kilobot"><animateMotion dur="12s" repeatCount="indefinite" rotate="auto" path="M70 330 L330 210 L330 345 L120 345 Z"/></use>
+            <use href="#kilobot"><animateMotion dur="13s" begin="-5s" repeatCount="indefinite" rotate="auto" path="M290 330 L150 190 L40 260 L60 345 Z"/></use>
+            <use href="#kilobot"><animateMotion dur="7s" repeatCount="indefinite" rotate="auto" path="M140 280 L250 250 L140 280"/></use>
+            <text x="24" y="362" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">kilobots · top view · illustration</text><text x="24" y="362" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">kilobots · vue de dessus · illustration</text>
+          </svg>
+        </div>
         <div class="feat-body">
-          <div class="feat-ctx">Gulliver lab · ESPCI-PSL · 2021</div>
+          <div class="feat-ctx">Gulliver lab · ESPCI-PSL · 2021 · <span data-l="en">with T. Contentin</span><span data-l="fr">avec T. Contentin</span></div>
           <h3><span data-l="en">Why do swarm robots spin when they hit a wall?</span><span data-l="fr">Pourquoi les robots en essaim tournent-ils contre un mur ?</span></h3>
-          <p><span data-l="en">Kilobots are vibrating robots used to study active matter. With Théo Contentin, we modelled their unexplained rotation and oscillation at walls and tested each model against real experiments.</span><span data-l="fr">Les kilobots sont des robots vibrants utilisés pour étudier la matière active. Avec Théo Contentin, nous avons modélisé leur rotation et leurs oscillations inexpliquées contre un mur, et confronté chaque modèle à de vraies expériences.</span></p>
+          <p><span data-l="en">Kilobots are vibrating robots used to study active matter. We modelled their unexplained rotation and oscillation at walls and tested each model against real experiments.</span><span data-l="fr">Les kilobots sont des robots vibrants utilisés pour étudier la matière active. Nous avons modélisé leur rotation et leurs oscillations inexpliquées contre un mur, et confronté chaque modèle à de vraies expériences.</span></p>
           <div class="result"><span class="k"><span data-l="en">Outcome</span><span data-l="fr">Bilan</span></span><span class="v"><span data-l="en">~200,000 simulations; "rolling with friction" fits best, several models ruled out</span><span data-l="fr">~200 000 simulations ; le modèle « roulement avec frottement » colle le mieux, plusieurs modèles écartés</span></span></div>
-          <div class="stack"><span>Python</span><span>SciPy</span><span>Runge-Kutta 4</span><span>experiments</span></div>
+          <div class="stack"><span>Python</span><span>SciPy</span><span>Runge-Kutta 4</span><span>Tkinter</span><span>experiments</span></div>
           <div class="links">
             <a href="https://github.com/pierrecavalier/Swarm_Robotics" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Code</a>
             <a href="assets/file/project/Report Gulliver.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span data-l="en">Report</span><span data-l="fr">Rapport</span></a>
+            <a href="assets/imgs/kilobot-wall.gif" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z" fill="currentColor"/></svg><span data-l="en">Real experiment</span><span data-l="fr">Vraie expérience</span></a>
           </div>
         </div>
       </article>
@@ -398,7 +664,7 @@
       <article class="card reveal" data-skills="sim graphs">
         <div class="card-top">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6.7 7.2 11 17M17.5 6.5 13 17M7 6l10-1"/></svg></div>
-          <span class="feat-ctx"><span data-l="en">L2 project · team of 5</span><span data-l="fr">Projet L2 · équipe de 5</span></span>
+          <span class="feat-ctx"><span data-l="en">L2 project · with R. Alquier, A. Balannec, T. Contentin, P. Hardy</span><span data-l="fr">Projet L2 · avec R. Alquier, A. Balannec, T. Contentin, P. Hardy</span></span>
         </div>
         <h3><span data-l="en">Smart as a slime mould</span><span data-l="fr">Malin comme un… blob</span></h3>
         <p><span data-l="en">We simulated how Physarum polycephalum grows a transport network between food sources, using Poiseuille flow on several meshes.</span><span data-l="fr">Nous avons simulé la croissance du réseau de transport de Physarum polycephalum entre sources de nourriture, par écoulement de Poiseuille sur plusieurs maillages.</span></p>
@@ -428,10 +694,10 @@
       <article class="card reveal" data-skills="">
         <div class="card-top">
           <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M9 11h.01M15 11h.01"/></svg></div>
-          <span class="feat-ctx">Side project</span>
+          <span class="feat-ctx"><span data-l="en">Side project · with Y. Topilko</span><span data-l="fr">Projet perso · avec Y. Topilko</span></span>
         </div>
         <h3><span data-l="en">Lelexou, a Discord bot</span><span data-l="fr">Lelexou, un bot Discord</span></h3>
-        <p><span data-l="en">A bot I built for a friends' server: small, fun, and in daily use.</span><span data-l="fr">Un bot que j'ai créé pour un serveur entre amis : petit, drôle, et utilisé au quotidien.</span></p>
+        <p><span data-l="en">A bot we built for a friends' server: small, fun, and in daily use.</span><span data-l="fr">Un bot que nous avons créé pour un serveur entre amis : petit, drôle, et utilisé au quotidien.</span></p>
         <div class="links">
           <a href="https://github.com/pierrecavalier/Lelexou" target="_blank" rel="noopener">Code</a>
         </div>
