@@ -119,10 +119,17 @@
     if (reduce) draw(performance.now());
   }
 
+  var waveY = 0, waveAmp = 64;
   function resize() {
     var r = canvas.getBoundingClientRect();
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = r.width; H = r.height;
+    // keep the chirp below the hero content (text, buttons, portrait), whatever the screen size
+    var grid = document.querySelector(".hero-grid");
+    var contentBottom = grid ? grid.getBoundingClientRect().bottom - r.top : H * 0.7;
+    waveAmp = Math.min(H * 0.08, W < 820 ? 38 : 64);
+    waveY = Math.max(H * 0.8, contentBottom + waveAmp + 26);
+    waveY = Math.min(waveY, H - waveAmp * 0.6);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var n = Math.round(W * H / 3200);
@@ -203,7 +210,7 @@
     }
 
     // chirp strip
-    var baseY = H * (W < 820 ? 0.86 : 0.8), ampPx = Math.min(H * 0.08, 64);
+    var baseY = waveY, ampPx = waveAmp;
     var span = 3.2, speed = W / span; // seconds visible across the screen
     var tNow = reduce ? TC + 0.05 : t;
     // faint baseline
@@ -243,6 +250,8 @@
     mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
   window.addEventListener("resize", resize);
+  window.addEventListener("load", resize); // web fonts can change the hero height
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
 
   var savedTheme = store("theme");
   if (savedTheme) root.setAttribute("data-theme", savedTheme);
