@@ -70,29 +70,39 @@
     document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
   }
 
-  /* ---------- Skill filter on projects ---------- */
-  var chips = document.querySelectorAll(".chip[data-skill]");
-  var projects = document.querySelectorAll("[data-skills]");
-  chips.forEach(function (chip) {
-    var skill = chip.getAttribute("data-skill");
-    var n = 0;
-    projects.forEach(function (p) { if (p.getAttribute("data-skills").split(" ").indexOf(skill) >= 0) n++; });
-    var c = document.createElement("span");
-    c.className = "n"; c.textContent = n;
-    chip.appendChild(c);
-    chip.addEventListener("click", function () {
-      var on = chip.getAttribute("aria-pressed") !== "true";
-      chips.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
-      chip.setAttribute("aria-pressed", on ? "true" : "false");
-      projects.forEach(function (p) {
-        var has = p.getAttribute("data-skills").split(" ").indexOf(skill) >= 0;
-        p.classList.toggle("is-dim", on && !has);
-        p.classList.toggle("is-hit", on && has);
+  /* ---------- Project filters: one skill and/or solo vs team ---------- */
+  var skillChips = document.querySelectorAll(".chip[data-skill]");
+  var teamChips = document.querySelectorAll(".chip[data-team]");
+  var projects = document.querySelectorAll("article[data-skills]");
+  var filter = { skill: null, team: null };
+  function hasSkill(p, s) { return p.getAttribute("data-skills").split(" ").indexOf(s) >= 0; }
+  function applyFilter() {
+    var active = filter.skill || filter.team;
+    projects.forEach(function (p) {
+      var ok = (!filter.skill || hasSkill(p, filter.skill)) && (!filter.team || p.getAttribute("data-team") === filter.team);
+      p.classList.toggle("is-dim", !!active && !ok);
+      p.classList.toggle("is-hit", !!active && ok);
+    });
+  }
+  function setupChips(list, key, matches) {
+    list.forEach(function (chip) {
+      var value = chip.getAttribute("data-" + key);
+      var n = 0;
+      projects.forEach(function (p) { if (matches(p, value)) n++; });
+      var c = document.createElement("span");
+      c.className = "n"; c.textContent = n;
+      chip.appendChild(c);
+      chip.addEventListener("click", function () {
+        var on = chip.getAttribute("aria-pressed") !== "true";
+        list.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+        filter[key] = on ? value : null;
+        applyFilter();
       });
     });
-  });
-
-  /* ---------- Sky: stars, transient alerts, gravitational-wave chirp ---------- */
+  }
+  setupChips(skillChips, "skill", hasSkill);
+  setupChips(teamChips, "team", function (p, v) { return p.getAttribute("data-team") === v; });  /* ---------- Sky: stars, transient alerts, gravitational-wave chirp ---------- */
   var canvas = document.getElementById("sky");
   var ctx = canvas.getContext("2d");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -248,7 +258,7 @@
 
   // SVG (SMIL) animations ignore the CSS reduced-motion rules: pause them explicitly
   if (reduce) {
-    document.querySelectorAll(".feat-media svg").forEach(function (s) {
+    document.querySelectorAll(".feat-media svg, .card-media svg").forEach(function (s) {
       if (s.pauseAnimations) { s.pauseAnimations(); s.setCurrentTime && s.setCurrentTime(2); }
     });
   }
