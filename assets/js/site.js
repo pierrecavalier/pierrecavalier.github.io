@@ -1,0 +1,250 @@
+/* Pierre Cavalier, site scripts (no dependencies) */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  root.classList.remove("no-js");
+
+  function store(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, val);
+    } catch (e) { return null; }
+  }
+
+  /* ---------- Language ---------- */
+  var langBtn = document.getElementById("lang-toggle");
+  function setLang(l) {
+    root.lang = l;
+    langBtn.textContent = l === "fr" ? "EN" : "FR";
+    langBtn.setAttribute("aria-label", l === "fr" ? "Switch to English" : "Passer en français");
+    document.title = l === "fr" ? "Pierre Cavalier · ML & astrophysique" : "Pierre Cavalier · ML & astrophysics";
+    store("lang", l);
+  }
+  var savedLang = store("lang");
+  setLang(savedLang || ((navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en"));
+  langBtn.addEventListener("click", function () { setLang(root.lang === "fr" ? "en" : "fr"); });
+
+  /* ---------- Theme ---------- */
+  var themeBtn = document.getElementById("theme-toggle");
+  function setTheme(t) {
+    root.setAttribute("data-theme", t);
+    store("theme", t);
+    readColors();
+  }
+  themeBtn.addEventListener("click", function () {
+    setTheme(root.getAttribute("data-theme") === "light" ? "dark" : "light");
+  });
+
+  /* ---------- Nav: scrolled state, active link, mobile menu ---------- */
+  var nav = document.querySelector(".nav");
+  var menuBtn = document.querySelector(".menu-btn");
+  function onScroll() { nav.classList.toggle("scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  menuBtn.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll(".nav-links a").forEach(function (a) {
+    a.addEventListener("click", function () { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); });
+  });
+
+  var links = {};
+  document.querySelectorAll(".nav-links a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && links[e.target.id]) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
+          links[e.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("section[id]").forEach(function (s) { spy.observe(s); });
+
+    var rev = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".reveal").forEach(function (el) { rev.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- Skill filter on projects ---------- */
+  var chips = document.querySelectorAll(".chip[data-skill]");
+  var projects = document.querySelectorAll("[data-skills]");
+  chips.forEach(function (chip) {
+    var skill = chip.getAttribute("data-skill");
+    var n = 0;
+    projects.forEach(function (p) { if (p.getAttribute("data-skills").split(" ").indexOf(skill) >= 0) n++; });
+    var c = document.createElement("span");
+    c.className = "n"; c.textContent = n;
+    chip.appendChild(c);
+    chip.addEventListener("click", function () {
+      var on = chip.getAttribute("aria-pressed") !== "true";
+      chips.forEach(function (o) { o.setAttribute("aria-pressed", "false"); });
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+      projects.forEach(function (p) {
+        var has = p.getAttribute("data-skills").split(" ").indexOf(skill) >= 0;
+        p.classList.toggle("is-dim", on && !has);
+        p.classList.toggle("is-hit", on && has);
+      });
+    });
+  });
+
+  /* ---------- Sky: stars, transient alerts, gravitational-wave chirp ---------- */
+  var canvas = document.getElementById("sky");
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 0, DPR = 1, stars = [], alerts = [], colors = {};
+  var mouse = { x: 0, y: 0, tx: 0, ty: 0 };
+  var running = true, t0 = performance.now(), nextAlert = 0;
+
+  function readColors() {
+    var cs = getComputedStyle(root);
+    colors.text = cs.getPropertyValue("--text").trim();
+    colors.accent = cs.getPropertyValue("--accent").trim();
+    colors.cool = cs.getPropertyValue("--cool").trim();
+    colors.light = root.getAttribute("data-theme") === "light";
+    if (reduce) draw(performance.now());
+  }
+
+  function resize() {
+    var r = canvas.getBoundingClientRect();
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = r.width; H = r.height;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var n = Math.round(W * H / 3200);
+    stars = [];
+    for (var i = 0; i < n; i++) {
+      stars.push({
+        x: Math.random() * W, y: Math.random() * H * 0.9,
+        r: Math.random() < 0.08 ? 1.2 + Math.random() * 0.9 : 0.3 + Math.random() * 0.8,
+        z: 0.2 + Math.random() * 0.8, // depth for parallax
+        tw: Math.random() * Math.PI * 2, sp: 0.5 + Math.random() * 1.5
+      });
+    }
+    if (reduce) draw(performance.now());
+  }
+
+  // Inspiral (f ~ tau^-3/8, A ~ tau^-1/4), merger, ringdown, one cycle per P seconds.
+  var P = 8, TC = 0.7 * P, F0 = 1.5, RING = 0.12, A0 = 0.26;
+  var TAUMIN = 0.006 * TC;
+  function chirp(t) {
+    var u = ((t % P) + P) % P;
+    if (u < TC) {
+      var tau = Math.max(TC - u, TAUMIN) / TC;
+      var amp = Math.min(Math.pow(tau, -0.25) * A0, 1);
+      var phase = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(tau, 5 / 8);
+      return { h: amp * Math.cos(phase), a: amp };
+    }
+    var d = u - TC;
+    var fmax = F0 * Math.pow(TAUMIN / TC, -3 / 8);
+    var amp2 = Math.min(Math.pow(TAUMIN / TC, -0.25) * A0, 1) * Math.exp(-d / RING);
+    var ph0 = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(TAUMIN / TC, 5 / 8);
+    return { h: amp2 * Math.cos(ph0 + 2 * Math.PI * fmax * d), a: amp2 };
+  }
+  function noise(t) { // smooth deterministic detector noise
+    return 0.04 * (Math.sin(t * 37.1) * 0.5 + Math.sin(t * 61.7 + 1.3) * 0.3 + Math.sin(t * 113.3 + 2.1) * 0.2);
+  }
+
+  function rgba(hex, a) {
+    var h = hex.replace("#", "");
+    if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+    var n = parseInt(h, 16);
+    return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+  }
+
+  function draw(now) {
+    var t = (now - t0) / 1000;
+    ctx.clearRect(0, 0, W, H);
+    mouse.x += (mouse.tx - mouse.x) * 0.05;
+    mouse.y += (mouse.ty - mouse.y) * 0.05;
+
+    // stars
+    var starCol = colors.light ? "#1c2540" : "#ffffff";
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      var tw = reduce ? 0.8 : 0.55 + 0.45 * Math.sin(t * s.sp + s.tw);
+      var x = s.x + mouse.x * s.z * 14, y = s.y + mouse.y * s.z * 10;
+      ctx.globalAlpha = (colors.light ? 0.35 : 0.85) * tw * (0.4 + s.z * 0.6);
+      ctx.fillStyle = starCol;
+      ctx.beginPath(); ctx.arc(x, y, s.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    // transient alerts: a star brightens, a ring expands (alert-broker nod)
+    if (!reduce && t > nextAlert && stars.length) {
+      var st = stars[(Math.random() * stars.length) | 0];
+      if (st.y < H * 0.68) alerts.push({ s: st, b: t });
+      nextAlert = t + 1.2 + Math.random() * 2.2;
+    }
+    for (var j = alerts.length - 1; j >= 0; j--) {
+      var al = alerts[j], age = t - al.b;
+      if (age > 2.4) { alerts.splice(j, 1); continue; }
+      var ax = al.s.x + mouse.x * al.s.z * 14, ay = al.s.y + mouse.y * al.s.z * 10;
+      var k = age / 2.4;
+      ctx.strokeStyle = rgba(colors.accent, (1 - k) * 0.8);
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(ax, ay, 4 + k * 26, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = rgba(colors.accent, (1 - k));
+      ctx.beginPath(); ctx.arc(ax, ay, 1.8 + (1 - k) * 1.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // chirp strip
+    var baseY = H * (W < 820 ? 0.86 : 0.8), ampPx = Math.min(H * 0.08, 64);
+    var span = 3.2, speed = W / span; // seconds visible across the screen
+    var tNow = reduce ? TC + 0.05 : t;
+    // faint baseline
+    ctx.strokeStyle = rgba(colors.cool, 0.12);
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(0, baseY); ctx.lineTo(W, baseY); ctx.stroke();
+
+    var step = 2, maxA = 0;
+    ctx.beginPath();
+    for (var x2 = 0; x2 <= W; x2 += step) {
+      var tt = tNow - (W - x2) / speed;
+      var c = chirp(tt);
+      if (c.a > maxA) maxA = c.a;
+      var yy = baseY - (c.h + noise(tt)) * ampPx;
+      if (x2 === 0) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
+    }
+    var hot = Math.min(1, Math.max(0, (maxA - 0.35) / 0.6));
+    var grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, rgba(colors.cool, 0));
+    grad.addColorStop(0.25, rgba(colors.cool, 0.55));
+    grad.addColorStop(1, rgba(hot > 0.2 ? colors.accent : colors.cool, 0.95));
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = 1.6;
+    ctx.shadowColor = rgba(hot > 0.2 ? colors.accent : colors.cool, 0.6);
+    ctx.shadowBlur = colors.light ? 0 : 10;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function loop(now) {
+    if (running) draw(now);
+    requestAnimationFrame(loop);
+  }
+
+  window.addEventListener("pointermove", function (e) {
+    mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+    mouse.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+  }, { passive: true });
+  window.addEventListener("resize", resize);
+
+  var savedTheme = store("theme");
+  if (savedTheme) root.setAttribute("data-theme", savedTheme);
+  readColors();
+  resize();
+
+  if (!reduce) {
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { running = e[0].isIntersecting; }).observe(canvas);
+    }
+    requestAnimationFrame(loop);
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c1120"/>
+  <ellipse cx="32" cy="32" rx="25" ry="10" fill="none" stroke="#7cc4ff" stroke-opacity=".55" stroke-width="1.6" transform="rotate(-24 32 32)"/>
+  <text x="32" y="41" text-anchor="middle" font-family="Space Grotesk, Segoe UI, sans-serif" font-weight="700" font-size="25" fill="#e8ecf6" letter-spacing="-1">PC</text>
+  <circle cx="53" cy="22" r="3.4" fill="#ffb454"/>
+</svg>
