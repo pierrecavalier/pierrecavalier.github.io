@@ -389,7 +389,7 @@ section { padding: 110px 0; position: relative; }
 @keyframes swing { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
 .kagra-art .wire { animation: violin .09s linear infinite alternate; }
 @keyframes violin { from { transform: translateX(-.8px); } to { transform: translateX(.8px); } }
-.kagra-art .wire { filter: drop-shadow(0 0 2px rgba(255, 180, 84, .8)); }
+
 /* labels and the wire-to-peak link follow the peak's 5 s cycle */
 .kagra-art .st-raw, .kagra-art .violin-link { animation: show-raw 5s ease-in-out infinite; }
 .kagra-art .st-clean { animation: show-clean 5s ease-in-out infinite; }
@@ -402,7 +402,7 @@ section { padding: 110px 0; position: relative; }
 /* (the old photo overlay was removed: the illustrations are drawn and must not get a light haze in the light theme) */
 /* one variation every 1.2 s: the star brightens in the new image, a residual appears in the difference, an alert leaves */
 .fink-art .var-new { transform-origin: 230px 75px; transform-box: view-box; animation: brighten 2s ease-in-out infinite; }
-@keyframes brighten { 0%, 20%, 80%, 100% { transform: scale(1); filter: none; } 45% { transform: scale(2.2); filter: drop-shadow(0 0 3px #fff); } }
+@keyframes brighten { 0%, 20%, 80%, 100% { transform: scale(1); } 45% { transform: scale(2.2); } }
 .fink-art .var-diff { opacity: 0; animation: residual 2s ease-in-out infinite; }
 @keyframes residual { 0%, 25%, 80%, 100% { opacity: 0; } 45%, 60% { opacity: 1; } }
 .fink-art .alert { opacity: 0; animation: fall 12s ease-in .7s infinite; }
@@ -573,3 +573,6 @@ html.intro body::before { /* covers the page until the intro canvas is in place 
 .no-js .reveal { opacity: 1; transform: none; }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+/* Performance: illustrations that are off screen are paused (class set by site.js) */
+.feat-media.off *, .card-media.off * { animation-play-state: paused !important; }
