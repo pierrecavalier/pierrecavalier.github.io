@@ -22,7 +22,31 @@
   }
   var savedLang = store("lang");
   setLang(savedLang || ((navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en"));
-  langBtn.addEventListener("click", function () { setLang(root.lang === "fr" ? "en" : "fr"); });
+  // The two languages don't have the same text length, so switching changes the page height.
+  // Keep the block the visitor is reading (a timeline entry, a project card, a section title…)
+  // at the same place on screen instead of letting the page jump.
+  var ANCHORS = ".section-head, .t-item, .filters, article, .tool-col, .stats, .also, .contact .wrap, footer";
+  function visibleAnchor() {
+    var navH = 64, best = null;
+    // first choice: the first block that starts on screen, below the navigation bar
+    document.querySelectorAll(ANCHORS).forEach(function (el) {
+      var t = el.getBoundingClientRect().top;
+      if (t >= navH - 2 && t < window.innerHeight * 0.6 && (!best || t < best.top)) best = { el: el, top: t };
+    });
+    if (best) return best;
+    // otherwise (one tall block fills the screen): the block under the navigation bar
+    var hit = document.elementFromPoint(Math.round(window.innerWidth / 2), navH + 20);
+    var el = hit && hit.closest ? (hit.closest(ANCHORS) || hit.closest("section, header, footer")) : null;
+    return el ? { el: el, top: el.getBoundingClientRect().top } : null;
+  }
+  langBtn.addEventListener("click", function () {
+    var a = window.scrollY > 10 ? visibleAnchor() : null;
+    setLang(root.lang === "fr" ? "en" : "fr");
+    if (a) {
+      var shift = a.el.getBoundingClientRect().top - a.top;
+      if (Math.abs(shift) > 0.5) window.scrollTo({ top: window.scrollY + shift, behavior: "instant" });
+    }
+  });
 
   /* ---------- Theme ---------- */
   var themeBtn = document.getElementById("theme-toggle");
@@ -122,7 +146,7 @@
   var waveY = 0, waveAmp = 64;
   function resize() {
     var r = canvas.getBoundingClientRect();
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     W = r.width; H = r.height;
     // keep the chirp below the hero content (text, buttons, portrait), whatever the screen size
     var grid = document.querySelector(".hero-grid");
@@ -232,12 +256,15 @@
     grad.addColorStop(0, rgba(colors.cool, 0));
     grad.addColorStop(0.25, rgba(colors.cool, 0.55));
     grad.addColorStop(1, rgba(hot > 0.2 ? colors.accent : colors.cool, 0.95));
+    // glow: a wide translucent stroke under the line (much cheaper than canvas shadowBlur)
+    if (!colors.light) {
+      ctx.strokeStyle = rgba(hot > 0.2 ? colors.accent : colors.cool, 0.16);
+      ctx.lineWidth = 6;
+      ctx.stroke();
+    }
     ctx.strokeStyle = grad;
     ctx.lineWidth = 1.6;
-    ctx.shadowColor = rgba(hot > 0.2 ? colors.accent : colors.cool, 0.6);
-    ctx.shadowBlur = colors.light ? 0 : 10;
     ctx.stroke();
-    ctx.shadowBlur = 0;
   }
 
   function loop(now) {
@@ -263,6 +290,20 @@
       new IntersectionObserver(function (e) { running = e[0].isIntersecting; }).observe(canvas);
     }
     requestAnimationFrame(loop);
+  }
+
+  // Performance: only animate the illustrations that are on screen (CSS and SVG animations alike)
+  if ("IntersectionObserver" in window) {
+    var artObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        e.target.classList.toggle("off", !e.isIntersecting);
+        var svg = e.target.querySelector("svg");
+        if (svg && svg.pauseAnimations) {
+          if (e.isIntersecting && !reduce) svg.unpauseAnimations(); else svg.pauseAnimations();
+        }
+      });
+    }, { rootMargin: "120px 0px" });
+    document.querySelectorAll(".feat-media, .card-media").forEach(function (m) { artObserver.observe(m); });
   }
 
   // SVG (SMIL) animations ignore the CSS reduced-motion rules: pause them explicitly
