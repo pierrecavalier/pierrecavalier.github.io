@@ -300,10 +300,6 @@ section { padding: 110px 0; position: relative; }
   transition: transform .8s cubic-bezier(.2, .7, .2, 1);
 }
 .feat:hover .feat-media img { transform: scale(1.04); }
-.feat-media::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(120deg, transparent 50%, color-mix(in srgb, var(--surface) 40%, transparent));
-}
 .feat-body { padding: 34px 36px; display: flex; flex-direction: column; gap: 14px; }
 .feat-ctx { font: 500 12px var(--mono); color: var(--text-3); letter-spacing: .02em; }
 .feat h3 { margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
@@ -377,15 +373,6 @@ section { padding: 110px 0; position: relative; }
 .lisa-art .ripples circle:nth-child(2) { animation-delay: 2s; }
 .lisa-art .ripples circle:nth-child(3) { animation-delay: 4s; }
 @keyframes ripple { 0% { opacity: .5; transform: scale(.2); } 100% { opacity: 0; transform: scale(9); } }
-.lisa-art .orbiting { transform-origin: -60px 460px; transform-box: view-box; animation: orbit 26s linear infinite; }
-@keyframes orbit {
-  0% { transform: rotate(20deg); opacity: 0; }
-  8% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { transform: rotate(-20deg); opacity: 0; }
-}
-.lisa-art .lisa-tri { transform-origin: 250px 200px; transform-box: view-box; animation: tri 40s linear infinite; }
-@keyframes tri { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .lisa-art .beams line, .lisa-art .ripples circle, .lisa-art .lisa-tri, .lisa-art .orbiting { animation: none; } .lisa-art .ripples circle { opacity: .15; } }
 .kagra-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .kagra-art .beams line { stroke-dasharray: 6 8; animation: beam 1.4s linear infinite; }
@@ -412,7 +399,7 @@ section { padding: 110px 0; position: relative; }
 @keyframes peak { 0%, 30% { transform: scaleY(1); opacity: 1; } 38%, 82% { transform: scaleY(.15); opacity: 0; } 90%, 100% { transform: scaleY(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .kagra-art .beams line, .kagra-art .back line, .kagra-art .out line, .kagra-art .pd, .kagra-art .ripples circle, .kagra-art .susp, .kagra-art .wire, .kagra-art .peak, .kagra-art .st-raw, .kagra-art .violin-link { animation: none; } .kagra-art .st-clean { opacity: 0; animation: none; } .kagra-art .ripples circle { opacity: .15; } }
 .fink-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.feat-media::after { pointer-events: none; }
+/* (the old photo overlay was removed: the illustrations are drawn and must not get a light haze in the light theme) */
 /* one variation every 1.2 s: the star brightens in the new image, a residual appears in the difference, an alert leaves */
 .fink-art .var-new { transform-origin: 230px 75px; transform-box: view-box; animation: brighten 2s ease-in-out infinite; }
 @keyframes brighten { 0%, 20%, 80%, 100% { transform: scale(1); filter: none; } 45% { transform: scale(2.2); filter: drop-shadow(0 0 3px #fff); } }
@@ -425,10 +412,11 @@ section { padding: 110px 0; position: relative; }
 .fink-art .tip { opacity: 0; transition: opacity .2s; pointer-events: none; }
 .fink-art .anomaly:hover .tip, .fink-art .anomaly:focus-within .tip { opacity: 1; }
 @keyframes fall {
-  0% { transform: translate(0, 0); opacity: 0; }
-  4% { transform: translate(0, 0); opacity: 1; }
-  40% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
-  50%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+  0% { transform: translate(0, 0); opacity: 0; fill: #e8ecf6; }
+  4% { transform: translate(0, 0); opacity: 1; fill: #e8ecf6; }
+  /* the alert takes the colour of the class it is matched to as it reaches the graph */
+  40% { transform: translate(var(--dx), var(--dy)); opacity: 1; fill: var(--c); }
+  50%, 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; fill: var(--c); }
 }
 .fink-art .nodes circle { animation: twinkle 4s ease-in-out infinite; }
 @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
