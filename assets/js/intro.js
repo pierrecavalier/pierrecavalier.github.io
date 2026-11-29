@@ -206,6 +206,9 @@
     var tag = (e.target && e.target.tagName) || "";
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable)) return;
     buf = (buf + (e.key || "").toLowerCase()).slice(-2);
-    if (buf === "gw") { buf = ""; window.scrollTo(0, 0); play(true); }
+    if (buf === "gw") {
+      buf = ""; window.scrollTo(0, 0); play(true);
+      if (window.foundEgg) window.foundEgg("gw");
+    }
   });
 })();

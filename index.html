@@ -138,7 +138,7 @@
         </a>
       </div>
     </div>
-    <div class="portrait">
+    <div class="portrait" id="portrait">
       <div class="orbit"></div>
       <div class="orbit o2"></div>
       <img src="assets/imgs/me.jpg" alt="Pierre Cavalier" width="640" height="640" fetchpriority="high">
@@ -178,6 +178,14 @@
           <img class="t-logo t-logo-round" src="assets/imgs/lisa.png" alt="LISA mission logo (ESA / NASA)">
           <p><span data-l="en">LISA will detect gravitational waves by exchanging laser beams between three spacecraft. Working on L01, the first stage of its data processing, which turns the spacecraft's raw measurements into data ready for science. Goal: predict precisely the laser noise left in that data.</span><span data-l="fr">LISA détectera les ondes gravitationnelles grâce à des faisceaux laser échangés entre trois satellites. Travail sur L01, la première étape du traitement de ses données, qui transforme les mesures brutes des satellites en données exploitables pour la science. Objectif : prédire précisément le bruit laser qui reste dans ces données.</span></p>
           <a class="t-link" href="#proj-lisa"><span data-l="en">See the project</span><span data-l="fr">Voir le projet</span> <span aria-hidden="true">&#8595;</span></a>
+          <div class="t-sub">
+            <div class="t-sub-head">
+              <span class="tag study"><span data-l="en">Training</span><span data-l="fr">Formation</span></span>
+              <a href="https://indico.ijclab.in2p3.fr/event/13661/" target="_blank" rel="noopener">LaboBots</a>
+              <span class="t-sub-meta"><span data-l="en">CNRS AISSAI school · Sep&nbsp;29&nbsp;-&nbsp;Oct&nbsp;2,&nbsp;2026</span><span data-l="fr">école CNRS AISSAI · 29&nbsp;sept.&nbsp;-&nbsp;2&nbsp;oct.&nbsp;2026</span></span>
+            </div>
+            <p><span data-l="en">A one-week school on generative AI alongside the LISA work: RAG pipelines run locally and remotely (embeddings, ChromaDB), LLM agents (ReAct, multi-agent systems, MCP servers) and deploying open models on local hardware.</span><span data-l="fr">Une semaine d'école sur l'IA générative en parallèle du travail sur LISA : RAG en local et à distance (embeddings, ChromaDB), agents LLM (ReAct, systèmes multi-agents, serveurs MCP) et déploiement de modèles ouverts sur machine locale.</span></p>
+          </div>
         </div>
       </div>
 
@@ -245,7 +253,8 @@
             <h3><a href="https://www.centralesupelec.fr/programmes/ingenieur-generaliste" target="_blank" rel="noopener"><span data-l="en">Engineering curriculum, first year</span><span data-l="fr">Cycle ingénieur, première année</span></a></h3>
             <div class="t-org">CentraleSupélec</div>
           </div>
-          <img class="t-logo" src="assets/imgs/cs.png" alt="CentraleSupélec">
+          <button class="t-logo t-logo-btn" type="button" id="egg-books" aria-label="CentraleSupélec"><img src="assets/imgs/cs.png" alt=""></button>
+          <div class="shelf" id="shelf" aria-hidden="true" hidden></div>
           <p><span data-l="en">Year completed, then a choice to go deeper: understanding the tools, not just applying them. Hence the maths & AI master.</span><span data-l="fr">Année validée, puis choix d'aller plus en profondeur : comprendre les outils, pas seulement les appliquer. D'où le master maths & IA.</span></p>
         </div>
       </div>
@@ -895,7 +904,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Pierre Cavalier<span id="updated" hidden> · <span data-l="en">updated</span><span data-l="fr">mis à jour le</span> <span data-l="en" id="updated-en"></span><span data-l="fr" id="updated-fr"></span></span></span>
-    <span><a href="https://github.com/pierrecavalier/pierrecavalier.github.io" target="_blank" rel="noopener">source</a></span>
+    <span><span class="eggs" id="eggs"><span data-l="en">secrets found</span><span data-l="fr">secrets trouvés</span> <b id="eggs-n">0</b>/3</span> · <a href="https://github.com/pierrecavalier/pierrecavalier.github.io" target="_blank" rel="noopener">source</a></span>
   </div>
 </footer>
 
