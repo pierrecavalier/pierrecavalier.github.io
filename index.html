@@ -39,7 +39,10 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <!-- fonts load without blocking the first paint (system fonts show until they arrive) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
   <link rel="stylesheet" href="assets/css/site.css">
   <script>
     /* apply saved theme before paint to avoid a flash */
@@ -76,7 +79,7 @@
 <!-- ============ Navigation ============ -->
 <nav class="nav" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Pierre Cavalier, home">
+    <a class="brand" href="#top">
       <svg viewBox="0 0 64 64" aria-hidden="true">
         <ellipse cx="32" cy="32" rx="27" ry="11" fill="none" stroke="var(--cool)" stroke-opacity=".6" stroke-width="2" transform="rotate(-24 32 32)"/>
         <text x="32" y="41" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="26" fill="currentColor" letter-spacing="-1">PC</text>
@@ -138,7 +141,7 @@
     <div class="portrait">
       <div class="orbit"></div>
       <div class="orbit o2"></div>
-      <img src="assets/imgs/me.jpg" alt="Pierre Cavalier" width="640" height="640">
+      <img src="assets/imgs/me.jpg" alt="Pierre Cavalier" width="640" height="640" fetchpriority="high">
     </div>
   </div>
   <div class="scope-label" aria-hidden="true">
