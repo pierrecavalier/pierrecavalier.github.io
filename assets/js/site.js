@@ -914,7 +914,8 @@
     window.addEventListener("load", function () {
       var target = null;
       try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
-      if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: "start", behavior: "instant" }); });
+      // a timeout, not requestAnimationFrame: a link opened in a background tab must land on its target too
+      if (target) setTimeout(function () { target.scrollIntoView({ block: "start", behavior: "instant" }); }, 0);
     });
   }
 
