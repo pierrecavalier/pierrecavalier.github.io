@@ -306,6 +306,48 @@
     document.querySelectorAll(".feat-media, .card-media").forEach(function (m) { artObserver.observe(m); });
   }
 
+  // RL maze: each cell lights up in BFS order (its delay), stays 5.5 s, then empties in the same order.
+  // Driven from here on the clock of the path animation so both stay in sync, and only while on screen.
+  var rlArt = document.querySelector(".rl-art");
+  if (rlArt && !reduce) {
+    var rlPath = rlArt.querySelector(".rl-path");
+    var rlCells = Array.prototype.map.call(rlArt.querySelectorAll(".rl-cell"), function (el) {
+      var d = parseFloat(el.style.animationDelay) * 1000 || 0;
+      el.style.animationDelay = "";
+      return { el: el, d: d, on: false };
+    });
+    var rlTick = function () {
+      if (!rlArt.classList.contains("off")) {
+        var a = rlPath && rlPath.getAnimations && rlPath.getAnimations()[0];
+        var t = a && a.currentTime != null ? a.currentTime % 10000 : performance.now() % 10000;
+        for (var i = 0; i < rlCells.length; i++) {
+          var c = rlCells[i], on = t >= c.d && t < c.d + 5500;
+          if (on !== c.on) { c.on = on; c.el.classList.toggle("on", on); }
+        }
+      }
+      requestAnimationFrame(rlTick);
+    };
+    requestAnimationFrame(rlTick);
+  }
+
+  // Blob: simulation time counter, on the clock of the mesh animation (8 s loop).
+  // It runs while the network adapts and holds, then restarts when the mesh comes back.
+  var blArt = document.querySelector(".blob-art");
+  var blT = blArt && blArt.querySelector(".bl-t");
+  if (blT && !reduce) {
+    var blMesh = blArt.querySelector(".bl-mesh"), blLast = "";
+    var blTick = function () {
+      if (!blArt.classList.contains("off")) {
+        var a = blMesh.getAnimations && blMesh.getAnimations()[0];
+        var p = ((a && a.currentTime != null ? a.currentTime : performance.now()) % 8000) / 8000;
+        var s = "t = " + (p < 0.86 ? Math.round(p / 0.86 * 500) : 0);
+        if (s !== blLast) { blLast = s; blT.textContent = s; }
+      }
+      setTimeout(blTick, 60);
+    };
+    blTick();
+  }
+
   // SVG (SMIL) animations ignore the CSS reduced-motion rules: pause them explicitly
   if (reduce) {
     document.querySelectorAll(".feat-media svg, .card-media svg").forEach(function (s) {

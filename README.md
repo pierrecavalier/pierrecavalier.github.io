@@ -156,6 +156,12 @@ Two HTML comments in `index.html` explain what to change when private work becom
 - the **lisamodels** card: swap the illustration for a screenshot of the noise GUI and add a repository link;
 - the **Climbing** card: replace "private repo for now" with a link to the repository.
 
+### To do
+
+- [ ] **Update the CV** (`assets/file/`): add LISA and match the wording of the site; ideally one French and one English version, the CV button pointing to the one matching the page language.
+- [ ] **Publications / talks**: add a short section (or a line in the timeline) as soon as there is a poster, a talk or a citable report.
+- [ ] **LISA result**: add an orange result block (`<div class="result">`) to the lisamodels card once there is a result that can be shown.
+
 ---
 
 ## Deployment

@@ -450,20 +450,24 @@ section { padding: 110px 0; position: relative; }
 /* co-clustering: the matrix reorders into blocks */
 .ltbm-art .lt-cell { animation: lt-sort 8s ease-in-out infinite; transform: translate(var(--x0), var(--y0)); }
 @keyframes lt-sort { 0%, 22% { transform: translate(var(--x0), var(--y0)); } 45%, 80% { transform: translate(var(--x1), var(--y1)); } 100% { transform: translate(var(--x0), var(--y0)); } }
-/* blob: the mesh fades while the efficient network grows */
-.blob-art .bl-mesh { animation: bl-mesh 7s ease-in-out infinite; }
-@keyframes bl-mesh { 0%, 15% { opacity: .5; } 55%, 85% { opacity: .08; } 100% { opacity: .5; } }
-.blob-art .bl-tree { stroke-dashoffset: 1; animation: bl-tree 7s ease-in-out infinite; }
-@keyframes bl-tree { 0%, 15% { stroke-dashoffset: 1; } 55%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
-/* RL: values spread from the goal, then the greedy path is drawn */
-.rl-art .rl-cell { opacity: 0; animation: rl-val 10s ease-out infinite; }
-/* each cell fills in order of distance, stays, then empties in the same order; the maze is fully empty for a moment before refilling */
-@keyframes rl-val { 0% { opacity: 0; } 3%, 55% { opacity: 1; } 60%, 100% { opacity: 0; } }
+/* blob: the whole mesh starts uniform, then edges without flow shrink away while the ones carrying flow thicken */
+.blob-art .bl-mesh { stroke-width: 1.3; animation: bl-prune 8s ease-in-out infinite; }
+@keyframes bl-prune { 0%, 18% { stroke-width: 1.3; opacity: .7; } 60%, 86% { stroke-width: .2; opacity: 0; } 100% { stroke-width: 1.3; opacity: .7; } }
+.blob-art .bl-flow { stroke-width: 1.3; opacity: .7; animation: bl-grow 8s ease-in-out infinite; }
+.blob-art .bl-trunk { --w: 4.6; }
+.blob-art .bl-branch { --w: 2.8; }
+@keyframes bl-grow { 0%, 18% { stroke-width: 1.3; opacity: .7; } 60%, 86% { stroke-width: var(--w); opacity: 1; } 100% { stroke-width: 1.3; opacity: .7; } }
+/* RL: values spread from the goal cell by cell, then the greedy path is drawn.
+   Cells are switched on and off from site.js (no running animation per cell); the transition gives each one a soft fade. */
+.rl-art .rl-cell { opacity: 0; transition: opacity .45s ease-out; }
+.rl-art .rl-cell.on { opacity: 1; }
 .rl-art .rl-path { stroke-dashoffset: 1; animation: rl-path 10s ease-in-out infinite; }
 @keyframes rl-path { 0%, 34% { stroke-dashoffset: 1; opacity: 1; } 46%, 54% { stroke-dashoffset: 0; opacity: 1; } 60% { stroke-dashoffset: 0; opacity: 0; } 100% { stroke-dashoffset: 1; opacity: 0; } }
 /* discord: messages pop in, the bot types then answers */
 .chat-art .ch-msg, .chat-art .ch-typing { opacity: 0; animation: ch-msg 9s ease-out infinite; }
-.chat-art .m2 { animation-delay: 1.2s; }
+/* yann answers 1.2 s later but the whole chat clears at the same time */
+.chat-art .m2 { animation-name: ch-msg2; }
+@keyframes ch-msg2 { 0%, 13% { opacity: 0; transform: translateY(6px); } 19%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
 .chat-art .ch-typing { animation-name: ch-typing; animation-delay: 0s; }
 .chat-art .m3 { animation-name: ch-bot; }
 @keyframes ch-msg { 0% { opacity: 0; transform: translateY(6px); } 6%, 86% { opacity: 1; transform: none; } 94%, 100% { opacity: 0; } }
@@ -480,7 +484,9 @@ section { padding: 110px 0; position: relative; }
   .card-media * { animation: none !important; }
   .movie-art .mv-star, .movie-art .mv-ring, .movie-art .mv-reco { opacity: 1; }
   .climb-art .cl-seg, .climb-art .cl-grade, .data-art .dc-pt, .data-art .dc-score, .rl-art .rl-cell, .chat-art .ch-msg { opacity: 1; }
-  .data-art .dc-line, .blob-art .bl-tree, .rl-art .rl-path { stroke-dashoffset: 0; }
+  .data-art .dc-line, .rl-art .rl-path { stroke-dashoffset: 0; }
+  .blob-art .bl-mesh, .blob-art .bl-t { opacity: 0; }
+  .blob-art .bl-flow { stroke-width: var(--w); opacity: 1; }
   .ltbm-art .lt-cell { transform: translate(var(--x1), var(--y1)); }
   .climb-art .cl-other { opacity: .15; }
 }
