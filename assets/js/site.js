@@ -366,4 +366,107 @@
     document.getElementById("updated-fr").textContent = fmt("fr-FR");
     document.getElementById("updated").hidden = false;
   }
+
+  /* ---------- Easter eggs ---------- */
+  // Three secrets: typing "gw" (intro.js), the bookshelf behind the CentraleSupélec logo,
+  // and clicking the portrait until the two orbiting dots merge. Progress is kept per visitor.
+  var EGGS = ["gw", "books", "merger"];
+  var found = [];
+  try { found = JSON.parse(store("eggs") || "[]").filter(function (e) { return EGGS.indexOf(e) >= 0; }); } catch (e) { found = []; }
+  var eggsEl = document.getElementById("eggs"), eggsN = document.getElementById("eggs-n");
+  function showEggs() {
+    eggsN.textContent = found.length;
+    eggsEl.classList.toggle("some", found.length > 0);
+    eggsEl.classList.toggle("all", found.length === EGGS.length);
+  }
+  showEggs();
+  var toast = document.createElement("div");
+  toast.className = "egg-toast"; toast.setAttribute("role", "status");
+  document.body.appendChild(toast);
+  var toastTimer;
+  window.foundEgg = function (name) {
+    if (found.indexOf(name) >= 0) return;
+    found.push(name);
+    store("eggs", JSON.stringify(found));
+    showEggs();
+    var fr = root.lang === "fr", all = found.length === EGGS.length;
+    toast.textContent = all
+      ? (fr ? "Tous les secrets trouvés, bravo !" : "All secrets found, well done!")
+      : (fr ? "Secret trouvé " : "Secret found ") + "(" + found.length + "/" + EGGS.length + ")";
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2800);
+  };
+
+  // Bookshelf (a nod to the library scene in Interstellar): books are pushed out in morse code,
+  // a message from the future to the CentraleSupélec year. Cooper sent STAY; here the advice was GO.
+  var bookBtn = document.getElementById("egg-books"), shelf = document.getElementById("shelf");
+  if (bookBtn && shelf) {
+    var shelfBusy = false;
+    var buildShelf = function () {
+      var colors = ["var(--accent)", "var(--cool)", "var(--text-3)", "var(--line-strong)", "var(--text-2)"];
+      var row = document.createElement("div");
+      row.className = "shelf-row";
+      for (var i = 0; i < 22; i++) {
+        var b = document.createElement("span");
+        b.className = "book";
+        b.style.setProperty("--w", (7 + (i * 7) % 6) + "px");
+        b.style.setProperty("--h", (26 + (i * 13) % 16) + "px");
+        b.style.setProperty("--c", colors[(i * 3) % colors.length]);
+        row.appendChild(b);
+      }
+      var msg = document.createElement("div");
+      msg.className = "shelf-msg";
+      shelf.appendChild(row);
+      shelf.appendChild(msg);
+    };
+    bookBtn.addEventListener("click", function () {
+      if (shelfBusy) return;
+      shelfBusy = true;
+      if (!shelf.firstChild) buildShelf();
+      shelf.hidden = false;
+      var books = shelf.querySelectorAll(".book"), msg = shelf.querySelector(".shelf-msg");
+      var code = "--. ---", unit = reduce ? 0 : 170, t = 300, k = 3, shown = "";
+      msg.textContent = "";
+      // each symbol pushes the next book: a dash stays out three times longer than a dot
+      code.split("").forEach(function (s) {
+        if (s === " ") { t += unit * 3; shown += "  "; return; }
+        var book = books[k++ % books.length], d = s === "-" ? unit * 3 : unit, mark = s;
+        setTimeout(function () { book.classList.add("push"); shown += mark === "-" ? "–" : "·"; msg.textContent = shown; }, t);
+        setTimeout(function () { book.classList.remove("push"); }, t + d);
+        t += d + unit;
+      });
+      setTimeout(function () {
+        var fr = root.lang === "fr";
+        msg.innerHTML = "– – ·  – – –  →  <b>GO</b>  · " + (fr
+          ? "un message du futur, passé par la bibliothèque. Cooper disait STAY."
+          : "a message from the future, sent through the bookshelf. Cooper said STAY.");
+        shelfBusy = false;
+        window.foundEgg("books");
+      }, t + 400);
+    });
+  }
+
+  // Portrait: five quick clicks and the two orbiting dots spiral in and merge, like the intro.
+  var portrait = document.getElementById("portrait");
+  if (portrait) {
+    var clicks = [];
+    portrait.addEventListener("click", function () {
+      var now = Date.now();
+      clicks = clicks.filter(function (c) { return now - c < 2500; });
+      clicks.push(now);
+      if (clicks.length < 5 || portrait.classList.contains("merging")) return;
+      clicks = [];
+      window.foundEgg("merger");
+      if (reduce) return;
+      portrait.classList.add("merging");
+      setTimeout(function () { portrait.classList.remove("merging"); }, 3000);
+    });
+  }
+
+  // A hint for people who open the console
+  try {
+    console.log("%cBonjour, curious reader.%c\nThis site hides 3 secrets. Hints: two letters for gravitational waves; a bookshelf at an engineering school; two dots that keep orbiting.\nYou can reach me at contact@pierrecavalier.fr",
+      "font: 600 14px monospace; color: #ffb454", "font: 12px monospace");
+  } catch (e) {}
 })();
