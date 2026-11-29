@@ -332,18 +332,45 @@ section { padding: 110px 0; position: relative; }
 .eggs-list li small { display: block; font-size: 11px; color: var(--text-3); }
 .eggs-thanks { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--accent); font-weight: 600; }
 
-/* KAGRA climber: goes slowly up the cliff, move after move, then rests near the top.
+/* KAGRA climber: goes up from the foot of the cliff to about mid-height, then keeps climbing slowly
+   and slips back down a little now and then, so he stays around the middle of the wall.
    The group is rotated along the wall, so "up" in its own frame follows the rock. */
 .kagra-art .egg-climber { cursor: pointer; }
 .kagra-art .climber-hit { fill: transparent; pointer-events: all; }
-.kagra-art .climber-move { animation: ascend 70s cubic-bezier(.2, 0, .6, 1) forwards; }
-@keyframes ascend { from { transform: translate(0, 0); } to { transform: translate(0, -40px); } }
+.kagra-art .climber-move {
+  animation: ascend 16s cubic-bezier(.2, 0, .6, 1) forwards, wander 42s linear 16s infinite;
+}
+@keyframes ascend { from { transform: translate(0, 0); } to { transform: translate(0, -20px); } }
+/* slow climbs, then short sudden slips (each slip lasts about half a second) */
+@keyframes wander {
+  0% { transform: translate(0, -20px); }
+  24% { transform: translate(0, -30px); }
+  25.2% { transform: translate(0, -23px); }
+  47% { transform: translate(0, -35px); }
+  48.2% { transform: translate(0, -25px); }
+  68% { transform: translate(0, -31px); }
+  69.3% { transform: translate(0, -16px); }
+  100% { transform: translate(0, -20px); }
+}
 /* one hand reaches up, then the other: a small alternating move */
 .kagra-art .climber-body .arm-a { animation: reach 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: 0% 100%; }
 .kagra-art .climber-body .leg-a { animation: reach 2.4s ease-in-out 1.2s infinite; transform-box: fill-box; transform-origin: 0% 0%; }
 @keyframes reach { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg); } }
 .kagra-art .egg-climber.gone { visibility: hidden; }
 .fallen-climber { position: absolute; z-index: 5; pointer-events: none; }
+.fallen-climber.walker { transform-origin: 50% 100%; }
+/* once he lies on the pad he can be clicked again (a padded hit area, he is small) */
+.fallen-climber.down { pointer-events: auto; cursor: pointer; padding: 10px; margin: -10px; box-sizing: content-box; }
+.climber-say {
+  position: absolute; z-index: 6; transform: translate(-50%, -100%); white-space: nowrap; pointer-events: none;
+  padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--surface-2); color: var(--text); font: 500 12px var(--mono);
+}
+.climber-say::after {
+  content: ""; position: absolute; left: 50%; bottom: -6px; width: 10px; height: 10px; margin-left: -5px;
+  background: var(--surface-2); border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+  transform: rotate(45deg);
+}
 .fallen-climber svg { width: 100%; height: 100%; display: block; overflow: visible; }
 .fallen-climber .climber-body { stroke: var(--text); }
 .fallen-climber .climber-body circle { fill: var(--text); }
