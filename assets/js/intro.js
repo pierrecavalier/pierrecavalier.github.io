@@ -47,7 +47,7 @@
     W = wrap.clientWidth || window.innerWidth; H = wrap.clientHeight || window.innerHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    S = Math.min(W, H);
+    S = Math.max(Math.min(W, H), 1); // never 0: a hidden tab can report a zero size, which made the orbit maths NaN
     stars = [];
     for (var i = 0; i < Math.round(W * H / 2600); i++) {
       stars.push({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.1 + 0.2, a: Math.random() * 0.7 + 0.2 });
@@ -182,6 +182,8 @@
     window.removeEventListener("resize", resize);
     window.removeEventListener("keydown", onKey);
     window.removeEventListener("wheel", onWheel);
+    // the "gw" secret is counted once the replay is over, so its notice is not hidden behind the intro
+    if (replay && window.foundEgg) window.foundEgg("gw");
   }
   function onKey() { finish(); }
   function onWheel() { finish(); }
@@ -208,7 +210,8 @@
     buf = (buf + (e.key || "").toLowerCase()).slice(-2);
     if (buf === "gw") {
       buf = ""; window.scrollTo(0, 0); play(true);
-      if (window.foundEgg) window.foundEgg("gw");
+      // the chirp lands at the merger, which comes 1.7 s into the intro
+      if (window.gwChirp) setTimeout(window.gwChirp, 100);
     }
   });
 })();

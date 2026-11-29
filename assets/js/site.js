@@ -152,8 +152,11 @@
     var grid = document.querySelector(".hero-grid");
     var contentBottom = grid ? grid.getBoundingClientRect().bottom - r.top : H * 0.7;
     waveAmp = Math.min(H * 0.08, W < 820 ? 38 : 64);
+    // the peak of the merger must fit between the content and the bottom of the hero: if there is
+    // not enough room, the wave gets smaller instead of being cut flat by the edge of the canvas
+    waveAmp = Math.max(Math.min(waveAmp, (H - contentBottom - 30) / 2.2), 12);
     waveY = Math.max(H * 0.8, contentBottom + waveAmp + 26);
-    waveY = Math.min(waveY, H - waveAmp * 0.6);
+    waveY = Math.min(waveY, H - waveAmp * 1.12 - 2);
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     var n = Math.round(W * H / 3200);
@@ -368,34 +371,154 @@
   }
 
   /* ---------- Easter eggs ---------- */
-  // Three secrets: typing "gw" (intro.js), the bookshelf behind the CentraleSupélec logo,
-  // and clicking the portrait until the two orbiting dots merge. Progress is kept per visitor.
-  var EGGS = ["gw", "books", "merger"];
+  // Nine secrets, progress kept per visitor:
+  //   gw       type "gw" (intro.js): the merger intro replays, with a chirp
+  //   books    the CentraleSupélec logo: a bookshelf spells a message in morse (Interstellar)
+  //   merger   five quick clicks on the portrait: the two orbiting dots merge
+  //   answer   type "42" (The Hitchhiker's Guide to the Galaxy)
+  //   hal      the theme button pressed 9 times in a row refuses (2001: A Space Odyssey)
+  //   paledot  click Earth in the LISA illustration (Pale Blue Dot)
+  //   boosters click a LISA spacecraft a few times (a nod to Kerbal Space Program)
+  //   loop     stay 22 minutes on the page (Outer Wilds)
+  //   climber  click the climber on the KAGRA mountain: he falls to the bottom of the page
+  var EGGS = ["gw", "books", "merger", "answer", "hal", "paledot", "boosters", "loop", "climber"];
   var found = [];
-  try { found = JSON.parse(store("eggs") || "[]").filter(function (e) { return EGGS.indexOf(e) >= 0; }); } catch (e) { found = []; }
+  var readEggs = function () {
+    try { return JSON.parse(store("eggs") || "[]").filter(function (e) { return EGGS.indexOf(e) >= 0; }); } catch (e) { return []; }
+  };
+  found = readEggs();
   var eggsEl = document.getElementById("eggs"), eggsN = document.getElementById("eggs-n");
+  document.getElementById("eggs-total").textContent = EGGS.length;
+  // names shown in the secrets window once a secret is found, with the reference it nods to
+  // (the reference only appears there, never in the message shown when the secret is found)
+  var EGG_NAMES = {
+    gw: ["The replayed merger", "La fusion rejouée", "GW150914, the first gravitational wave detected", "GW150914, la première onde gravitationnelle détectée"],
+    books: ["The bookshelf", "La bibliothèque", "Interstellar", "Interstellar"],
+    merger: ["The portrait merger", "La fusion du portrait", "a binary black hole merger", "la fusion de deux trous noirs"],
+    answer: ["The answer", "La réponse", "The Hitchhiker's Guide to the Galaxy", "Le Guide du voyageur galactique"],
+    hal: ["The button that says no", "Le bouton qui dit non", "HAL 9000, 2001: A Space Odyssey", "HAL 9000, 2001 : l'Odyssée de l'espace"],
+    paledot: ["The pale blue dot", "Le point bleu pâle", "Pale Blue Dot, Voyager 1 and Carl Sagan", "Pale Blue Dot, Voyager 1 et Carl Sagan"],
+    boosters: ["More boosters!", "Plus de boosters !", "Kerbal Space Program", "Kerbal Space Program"],
+    loop: ["The loop", "La boucle", "Outer Wilds", "Outer Wilds"],
+    climber: ["The climber", "Le grimpeur", "Mount Ikenoyama, above KAGRA", "le mont Ikenoyama, au-dessus de KAGRA"]
+  };
+  // a window over the page, opened from the footer counter
+  var eggsModal = document.createElement("div");
+  eggsModal.className = "eggs-modal"; eggsModal.hidden = true;
+  var eggsList = document.createElement("div");
+  eggsList.className = "eggs-list"; eggsList.id = "eggs-list";
+  eggsList.setAttribute("role", "dialog"); eggsList.setAttribute("aria-modal", "true");
+  eggsModal.appendChild(eggsList);
+  document.body.appendChild(eggsModal);
+  function renderEggsList() {
+    var f = root.lang === "fr" ? 1 : 0;
+    eggsList.innerHTML = "";
+    var close = document.createElement("button");
+    close.type = "button"; close.className = "eggs-close"; close.textContent = "×";
+    close.setAttribute("aria-label", f ? "Fermer" : "Close");
+    close.addEventListener("click", function () { toggleEggsList(false); eggsEl.focus(); });
+    eggsList.appendChild(close);
+    var h = document.createElement("h4");
+    h.textContent = (f ? "Secrets trouvés " : "Secrets found ") + found.length + "/" + EGGS.length;
+    var ul = document.createElement("ul");
+    EGGS.forEach(function (name) {
+      var li = document.createElement("li"), mark = document.createElement("span"), label = document.createElement("span");
+      var ok = found.indexOf(name) >= 0;
+      li.className = ok ? "found" : "locked";
+      mark.className = "mark"; mark.textContent = ok ? "✓" : "?";
+      if (ok) {
+        var b = document.createElement("b"), ref = document.createElement("small");
+        b.textContent = EGG_NAMES[name][f];
+        ref.textContent = EGG_NAMES[name][2 + f];
+        label.appendChild(b); label.appendChild(ref);
+      }
+      else label.textContent = f ? "pas encore trouvé" : "not found yet";
+      li.appendChild(mark); li.appendChild(label); ul.appendChild(li);
+    });
+    eggsList.appendChild(h); eggsList.appendChild(ul);
+    if (found.length === EGGS.length) {
+      var thanks = document.createElement("p");
+      thanks.className = "eggs-thanks";
+      thanks.textContent = f ? "Tous trouvés ! Merci pour votre intérêt !" : "All found! Thank you for your interest!";
+      eggsList.appendChild(thanks);
+    }
+  }
+  function toggleEggsList(open) {
+    if (open) renderEggsList();
+    eggsModal.hidden = !open;
+    eggsEl.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) eggsList.querySelector(".eggs-close").focus();
+  }
+  eggsEl.addEventListener("click", function () { toggleEggsList(true); });
+  // a click on the dimmed backdrop, outside the window, closes it
+  eggsModal.addEventListener("click", function (e) { if (e.target === eggsModal) { toggleEggsList(false); eggsEl.focus(); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !eggsModal.hidden) { toggleEggsList(false); eggsEl.focus(); } });
   function showEggs() {
     eggsN.textContent = found.length;
     eggsEl.classList.toggle("some", found.length > 0);
     eggsEl.classList.toggle("all", found.length === EGGS.length);
+    if (!eggsModal.hidden) renderEggsList();
   }
   showEggs();
   var toast = document.createElement("div");
   toast.className = "egg-toast"; toast.setAttribute("role", "status");
   document.body.appendChild(toast);
   var toastTimer;
-  window.foundEgg = function (name) {
-    if (found.indexOf(name) >= 0) return;
-    found.push(name);
-    store("eggs", JSON.stringify(found));
-    showEggs();
-    var fr = root.lang === "fr", all = found.length === EGGS.length;
-    toast.textContent = all
-      ? (fr ? "Tous les secrets trouvés, bravo !" : "All secrets found, well done!")
-      : (fr ? "Secret trouvé " : "Secret found ") + "(" + found.length + "/" + EGGS.length + ")";
+  var fr = function () { return root.lang === "fr"; };
+  // Shows an optional message, always followed by the progress counter.
+  window.foundEgg = function (name, msg, ms) {
+    found = readEggs();
+    var isNew = found.indexOf(name) < 0;
+    if (isNew) { found.push(name); store("eggs", JSON.stringify(found)); showEggs(); }
+    var count = found.length + "/" + EGGS.length, line;
+    if (found.length === EGGS.length && isNew) line = fr() ? "Tous les secrets trouvés (" + count + ") ! Merci pour votre intérêt !" : "All secrets found (" + count + ")! Thank you for your interest!";
+    else if (isNew) line = (fr() ? "Secret trouvé ! · " : "Secret found! · ") + count;
+    else line = (fr() ? "Déjà trouvé · secrets " : "Already found · secrets ") + count;
+    toast.textContent = msg || line;
+    if (msg) { var s = document.createElement("small"); s.textContent = line; toast.appendChild(s); }
     toast.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2800);
+    toastTimer = setTimeout(function () { toast.classList.remove("show"); }, ms || (msg ? 4200 : 2800));
+  };
+
+  // Typed sequences: "42"
+  var typed = "";
+  window.addEventListener("keydown", function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    typed = (typed + (e.key || "")).slice(-2);
+    if (typed === "42") {
+      typed = "";
+      window.foundEgg("answer", fr()
+        ? "La réponse est 42. Si vous avez trouvé la question, écrivez-moi : contact@pierrecavalier.fr"
+        : "The answer is 42. If you have found the question, write to me: contact@pierrecavalier.fr");
+    }
+  });
+
+  // Gravitational-wave chirp, played when "gw" replays the intro: a sweep that speeds up and rises in
+  // pitch like GW150914, shifted up into the audible range, then a short ringdown.
+  window.gwChirp = function () {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      var ac = new AC(), now = ac.currentTime, T = 1.6;
+      var osc = ac.createOscillator(), gain = ac.createGain();
+      osc.type = "sine";
+      osc.connect(gain); gain.connect(ac.destination);
+      // f(t) grows like (tc - t)^(-3/8) during the inspiral
+      var steps = 60;
+      for (var i = 0; i <= steps; i++) {
+        var u = i / steps, tau = Math.max(T * (1 - u), 0.012);
+        osc.frequency.setValueAtTime(Math.min(140 * Math.pow(T / tau, 0.375), 900), now + u * T);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.05, now + T * 0.6);
+      gain.gain.exponentialRampToValueAtTime(0.18, now + T);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + T + 0.35);
+      osc.start(now); osc.stop(now + T + 0.4);
+      osc.onended = function () { ac.close(); };
+    } catch (e) {}
   };
 
   // Bookshelf (a nod to the library scene in Interstellar): books are pushed out in morse code,
@@ -436,37 +559,237 @@
         setTimeout(function () { book.classList.remove("push"); }, t + d);
         t += d + unit;
       });
+      // the counter shows as soon as the books start moving and stays until after the message
+      window.foundEgg("books", null, t + 3400);
       setTimeout(function () {
-        var fr = root.lang === "fr";
-        msg.innerHTML = "– – ·  – – –  →  <b>GO</b>  · " + (fr
-          ? "un message du futur, passé par la bibliothèque. Cooper disait STAY."
-          : "a message from the future, sent through the bookshelf. Cooper said STAY.");
+        msg.innerHTML = "– – ·  – – –  →  <b>GO</b>  · " + (fr()
+          ? "un message du futur, passé par la bibliothèque."
+          : "a message from the future, sent through the bookshelf.");
         shelfBusy = false;
-        window.foundEgg("books");
       }, t + 400);
     });
   }
 
-  // Portrait: five quick clicks and the two orbiting dots spiral in and merge, like the intro.
+  // Portrait: each click gives the two orbiting dots a push along their orbit, a bit bigger every
+  // time (1/20 of a turn, then 2/20, 3/20...), a hint to keep clicking. After five quick clicks they
+  // spiral in and merge, like the intro, starting from where they are.
   var portrait = document.getElementById("portrait");
-  if (portrait) {
-    var clicks = [];
+  if (portrait && portrait.animate) {
+    var clicks = [], orbits = portrait.querySelectorAll(".orbit");
+    var spin = function (o) { return o.getAnimations ? o.getAnimations()[0] : null; };
+    // pending push for each orbit, in ms of its own animation, eased out frame by frame
+    var pending = [0, 0], pushing = false;
+    var pushStep = function () {
+      var left = 0;
+      Array.prototype.forEach.call(orbits, function (o, i) {
+        var a = spin(o);
+        if (!a || pending[i] < 1) { pending[i] = 0; return; }
+        var d = pending[i] * 0.14;
+        a.currentTime = (a.currentTime || 0) + d;
+        pending[i] -= d; left += pending[i];
+      });
+      if (left > 1) requestAnimationFrame(pushStep); else pushing = false;
+    };
+    var push = function (fraction) {
+      Array.prototype.forEach.call(orbits, function (o, i) {
+        var a = spin(o);
+        if (a) pending[i] += fraction * a.effect.getTiming().duration;
+      });
+      if (!pushing) { pushing = true; requestAnimationFrame(pushStep); }
+    };
+    // current angle of an orbit, read from its computed rotation
+    var angle = function (o) {
+      var m = getComputedStyle(o).transform;
+      if (!m || m === "none") return 0;
+      var v = m.match(/-?[\d.e]+/g).map(Number);
+      return Math.atan2(v[1], v[0]) * 180 / Math.PI;
+    };
     portrait.addEventListener("click", function () {
+      if (portrait.classList.contains("merging")) return;
       var now = Date.now();
       clicks = clicks.filter(function (c) { return now - c < 2500; });
       clicks.push(now);
-      if (clicks.length < 5 || portrait.classList.contains("merging")) return;
+      if (clicks.length < 5) { if (!reduce) push(clicks.length / 20); return; }
       clicks = [];
       window.foundEgg("merger");
       if (reduce) return;
       portrait.classList.add("merging");
-      setTimeout(function () { portrait.classList.remove("merging"); }, 3000);
+      pending = [0, 0];
+      var merges = Array.prototype.map.call(orbits, function (o) {
+        var a0 = angle(o), dir = o.classList.contains("o2") ? -1 : 1;
+        return o.animate([
+          { transform: "rotate(" + a0 + "deg) scale(1)", opacity: getComputedStyle(o).opacity },
+          { transform: "rotate(" + (a0 + dir * 1440) + "deg) scale(.06)", opacity: 0 }
+        ], { duration: 1800, easing: "cubic-bezier(.55, 0, .9, .45)", fill: "forwards" });
+      });
+      setTimeout(function () {
+        portrait.classList.remove("merging");
+        merges.forEach(function (m) { m.cancel(); });
+      }, 3000);
     });
   }
 
+  // HAL 9000: the theme button, pressed 9 times within a few seconds, refuses.
+  // Listening on the document in the capture phase runs before the button's own handler.
+  var themeHits = [], halBusy = false;
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest("#theme-toggle")) return;
+    var now = Date.now();
+    if (halBusy) { e.stopPropagation(); return; }
+    themeHits = themeHits.filter(function (c) { return now - c < 6000; });
+    themeHits.push(now);
+    if (themeHits.length < 9) return;
+    e.stopPropagation();
+    themeHits = []; halBusy = true;
+    var hal = document.createElement("div");
+    hal.className = "hal"; hal.setAttribute("role", "status");
+    hal.innerHTML = '<div><div class="hal-eye"></div><p></p></div>';
+    hal.querySelector("p").textContent = fr()
+      ? "Je suis désolé, Pierre. Je crains de ne pas pouvoir faire ça."
+      : "I'm sorry, Pierre. I'm afraid I can't do that.";
+    document.body.appendChild(hal);
+    requestAnimationFrame(function () { hal.classList.add("show"); });
+    setTimeout(function () { hal.classList.remove("show"); }, 3600);
+    setTimeout(function () { hal.remove(); halBusy = false; window.foundEgg("hal"); }, 4100);
+  }, true);
+
+  // LISA illustration: Earth zooms out to a pale blue dot; the spacecraft want more boosters.
+  var lisaArt = document.querySelector(".lisa-art");
+  if (lisaArt) {
+    var lisaSvg = lisaArt.querySelector("svg"), dotBusy = false;
+    var note = document.createElement("div");
+    note.className = "dot-note";
+    lisaArt.appendChild(note);
+    var pbd = document.createElement("div");
+    pbd.className = "pbd";
+    pbd.appendChild(document.createElement("i"));
+    lisaArt.appendChild(pbd);
+    var earth = lisaArt.querySelector(".egg-earth");
+    if (earth) earth.addEventListener("click", function (e) {
+      if (dotBusy) return;
+      dotBusy = true;
+      var r = lisaArt.getBoundingClientRect(), er = earth.getBoundingClientRect();
+      var ex = (er.left + er.width / 2 - r.left) + "px", ey = (er.top + er.height / 2 - r.top) + "px";
+      // zoom out around Earth itself; the pale blue dot then appears exactly where Earth was
+      lisaSvg.style.transformOrigin = ex + " " + ey;
+      pbd.style.setProperty("--x", ex);
+      pbd.style.setProperty("--y", ey);
+      note.textContent = fr()
+        ? "Ce point bleu pâle, c'est nous. Tout ce que nous connaissons tient là."
+        : "That pale blue dot is us. Everything we know fits in there.";
+      lisaArt.classList.add("dot");
+      setTimeout(function () { window.foundEgg("paledot"); }, reduce ? 0 : 2600);
+      setTimeout(function () { lisaArt.classList.remove("dot"); }, 7500);
+      setTimeout(function () { dotBusy = false; }, 10200);
+      e.stopPropagation();
+    });
+    var satHits = 0, satTimer;
+    Array.prototype.forEach.call(lisaArt.querySelectorAll(".egg-sat"), function (sat) {
+      sat.addEventListener("click", function () {
+        satHits++;
+        clearTimeout(satTimer);
+        satTimer = setTimeout(function () { satHits = 0; }, 3000);
+        if (satHits < 4 || sat.classList.contains("launch")) return;
+        satHits = 0;
+        sat.classList.add("launch");
+        window.foundEgg("boosters", fr()
+          ? "Plus de boosters !"
+          : "More boosters!");
+        setTimeout(function () { sat.classList.remove("launch"); }, 5000);
+      });
+    });
+  }
+
+  // KAGRA climber: a click and he loses his grip, tumbles down the whole page (the view stays
+  // where it is) and lands on a crash pad on top of the footer, where he stays until a reload.
+  var climber = document.querySelector(".kagra-art .egg-climber");
+  if (climber) climber.addEventListener("click", function (e) {
+    e.stopPropagation();
+    if (climber.classList.contains("gone")) return;
+    var body = climber.querySelector(".climber-body"), bb = body.getBBox(), r = body.getBoundingClientRect();
+    // a copy of the figure, placed over the original in page coordinates
+    var fallen = document.createElement("div");
+    fallen.className = "fallen-climber";
+    var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", [bb.x, bb.y, bb.width, bb.height].join(" "));
+    var copy = body.cloneNode(true);
+    copy.removeAttribute("style");
+    svg.appendChild(copy);
+    fallen.appendChild(svg);
+    var w = Math.max(r.width, 10), h = Math.max(r.height, 14);
+    var GROW = 2.2; // he grows a little as he falls, so he can be seen at the bottom
+    var x = r.left + window.scrollX, y0 = r.top + window.scrollY;
+    fallen.style.cssText = "left:" + x + "px;top:" + y0 + "px;width:" + w + "px;height:" + h + "px";
+    document.body.appendChild(fallen);
+    climber.classList.add("gone");
+    var footer = document.querySelector("footer");
+    // the crash pad, on top of the footer, right below where he falls
+    var PAD_H = 14, padW = Math.max(w * GROW * 1.8, 64);
+    var pad = document.createElement("div");
+    pad.className = "crashpad";
+    var footTop = function () { return footer.getBoundingClientRect().top + window.scrollY; };
+    pad.style.cssText = "left:" + (x + w / 2 - padW / 2) + "px;top:" + (footTop() - PAD_H) + "px;width:" + padW + "px";
+    document.body.appendChild(pad);
+    // lying on the pad: centre of the rotated figure half its length above the pad
+    var restY = function () { return footTop() - PAD_H - w * GROW / 2 - h / 2 + 3; };
+    var land = function () {
+      fallen.style.top = restY() + "px";
+      fallen.style.transform = "rotate(810deg) scale(" + GROW + ")";
+      window.foundEgg("climber", fr() ? "Aïe, pas très sympa…" : "Ouch, not very nice…");
+    };
+    if (reduce) { land(); return; }
+    var yEnd = restY();
+    var dist = Math.max(yEnd - y0, 0), dur = 900 + Math.sqrt(dist) * 28, t0 = null;
+    var fall = function (now) {
+      if (t0 === null) t0 = now;
+      var p = Math.min((now - t0) / dur, 1), ease = Math.pow(p, 1.7);
+      var y = y0 + dist * ease;
+      fallen.style.top = y + "px";
+      fallen.style.transform = "rotate(" + (p * 810) + "deg) scale(" + (1 + (GROW - 1) * Math.min(p * 3, 1)) + ")";
+      if (p < 1) requestAnimationFrame(fall);
+      else {
+        // the pad squashes, he bounces a little, then stays lying on it
+        pad.classList.add("squash");
+        fallen.animate([
+          { transform: "rotate(810deg) scale(" + GROW + ") translateY(0)" },
+          { transform: "rotate(795deg) scale(" + GROW + ") translateY(-5px)" },
+          { transform: "rotate(810deg) scale(" + GROW + ") translateY(0)" }
+        ], { duration: 380, easing: "ease-out" });
+        setTimeout(land, 380);
+      }
+    };
+    requestAnimationFrame(fall);
+  });
+
+  // Outer Wilds: after 22 minutes with the page open and visible, the sun goes supernova
+  // and the loop starts again.
+  var LOOP_MS = 22 * 60 * 1000;
+  var visibleMs = 0, lastTick = Date.now(), looped = false;
+  setInterval(function () {
+    var now = Date.now();
+    if (document.visibilityState === "visible") visibleMs += now - lastTick;
+    lastTick = now;
+    if (looped || visibleMs < LOOP_MS) return;
+    looped = true;
+    var nova = document.createElement("div");
+    nova.className = "supernova";
+    nova.innerHTML = '<div class="sn-core"></div><div class="sn-wave"></div>';
+    if (!reduce) document.body.appendChild(nova);
+    setTimeout(function () {
+      nova.remove();
+      window.scrollTo(0, 0);
+      window.foundEgg("loop", fr()
+        ? "22 minutes : le soleil a explosé. La boucle recommence."
+        : "22 minutes: the sun went supernova. The loop starts again.");
+    }, reduce ? 0 : 5000);
+  }, 1000);
+
   // A hint for people who open the console
   try {
-    console.log("%cBonjour, curious reader.%c\nThis site hides 3 secrets. Hints: two letters for gravitational waves; a bookshelf at an engineering school; two dots that keep orbiting.\nYou can reach me at contact@pierrecavalier.fr",
+    console.log("%cBonjour, curious reader.%c\nThis site hides " + EGGS.length + " secrets." +
+      "\nHints: two letters for gravitational waves; the answer to everything; a bookshelf at an engineering school;" +
+      " two dots that keep orbiting; a stubborn theme button; a small blue planet; spacecraft that want more boosters; a climber on a Japanese mountain;" +
+      " a 22-minute loop.\nThe cake is a lie.\nYou can reach me at contact@pierrecavalier.fr",
       "font: 600 14px monospace; color: #ffb454", "font: 12px monospace");
   } catch (e) {}
 })();
