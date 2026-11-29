@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 · Pierre Cavalier</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/imgs/monogram.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+  <script>
+    /* same language and theme as the rest of the site */
+    (function () {
+      var r = document.documentElement, l = null, t = null;
+      try { l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
+      r.lang = l || ((navigator.language || "en").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+      if (t) r.setAttribute("data-theme", t);
+      document.title = "404 · Pierre Cavalier";
+    })();
+  </script>
+  <style>
+    :root { --bg: #070a12; --text: #e8ecf6; --text-2: #a3adc4; --text-3: #7a85a0; --accent: #ffb454; --cool: #7cc4ff; --line: rgba(160, 180, 230, 0.24); color-scheme: dark; }
+    :root[data-theme="light"] { --bg: #f6f4ef; --text: #141a2b; --text-2: #4a5470; --text-3: #626a80; --accent: #c76a00; --cool: #1f6fb8; --line: rgba(20, 30, 60, 0.20); color-scheme: light; }
+    html[lang="fr"] [data-l="en"], html[lang="en"] [data-l="fr"] { display: none; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--text); font-family: "Space Grotesk", system-ui, sans-serif; padding: 24px 16px; }
+    main { width: min(640px, 100%); text-align: center; }
+    .code { font: 500 13px "JetBrains Mono", monospace; color: var(--accent); letter-spacing: .08em; }
+    h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; margin: 14px 0 12px; }
+    p { color: var(--text-2); font-size: 17px; line-height: 1.6; margin: 0 auto 28px; max-width: 460px; }
+    svg { width: 100%; height: auto; display: block; margin: 0 0 30px; }
+    .noise { fill: none; stroke: var(--cool); stroke-opacity: .45; stroke-width: 1.2; }
+    .lost { fill: none; stroke: var(--accent); stroke-width: 2; animation: fade 4s ease-in-out infinite; }
+    @keyframes fade { 0%, 100% { opacity: .9; } 50% { opacity: .15; } }
+    .axis { font: 500 11px "JetBrains Mono", monospace; fill: var(--text-3); }
+    .ax { fill: none; stroke: var(--line); stroke-width: 1; }
+    a.btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: #1a1206; font-weight: 700; text-decoration: none; }
+    a.btn:hover { filter: brightness(1.08); }
+    a.btn:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { .lost { animation: none; opacity: .5; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="code">ERROR 404 · SNR &lt; 1</div>
+    <h1><span data-l="en">This signal got lost in the noise</span><span data-l="fr">Ce signal s'est perdu dans le bruit</span></h1>
+    <p><span data-l="en">The page you are looking for does not exist, or it has moved.</span><span data-l="fr">La page que vous cherchez n'existe pas, ou elle a été déplacée.</span></p>
+    <svg viewBox="-26 0 632 150" aria-hidden="true">
+      <!-- axes: strain h(t) on the vertical axis, time t on the horizontal one -->
+      <path class="ax" d="M-6 6 V132 H600"/>
+      <path class="noise" id="noise"/>
+      <path class="lost" id="lost"/>
+      <text class="axis" transform="translate(-12 66) rotate(-90)" text-anchor="middle">h(t)</text>
+      <text class="axis" x="600" y="146" text-anchor="end">t</text>
+    </svg>
+    <a class="btn" href="/"><span data-l="en">Back to the home page</span><span data-l="fr">Retour à l'accueil</span></a>
+  </main>
+  <script>
+    /* a noisy strain with a faint chirp buried in it */
+    (function () {
+      var n = "", s = "", y0 = 66;
+      for (var x = 0; x <= 600; x += 3) {
+        var g = (Math.random() + Math.random() + Math.random() - 1.5) * 26;
+        n += (x ? " L" : "M") + x + " " + (y0 + g).toFixed(1);
+      }
+      for (var x2 = 300; x2 <= 480; x2 += 2) {
+        var u = (x2 - 300) / 180, a = 6 + 18 * Math.pow(u, 3), f = 0.05 + 0.25 * u * u;
+        s += (x2 > 300 ? " L" : "M") + x2 + " " + (y0 + a * Math.sin(f * (x2 - 300) * 2)).toFixed(1);
+      }
+      document.getElementById("noise").setAttribute("d", n);
+      document.getElementById("lost").setAttribute("d", s);
+    })();
+  </script>
+</body>
+</html>

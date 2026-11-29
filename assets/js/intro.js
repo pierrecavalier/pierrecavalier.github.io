@@ -43,9 +43,9 @@
   var W, H, DPR, S, stars = [];
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = window.innerWidth; H = window.innerHeight;
+    // size from the overlay itself (it spans the full mobile screen, which innerHeight can miss)
+    W = wrap.clientWidth || window.innerWidth; H = wrap.clientHeight || window.innerHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
-    canvas.style.width = W + "px"; canvas.style.height = H + "px";
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     S = Math.min(W, H);
     stars = [];

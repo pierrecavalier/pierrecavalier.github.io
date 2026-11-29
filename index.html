@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pierre Cavalier · ML & astrophysics</title>
-  <meta name="description" content="Pierre Cavalier, data scientist working at the crossroads of machine learning and physics: gravitational waves (LISA, KAGRA), astronomical alerts (Fink), swarm robotics.">
+  <meta name="description" content="Pierre Cavalier, research engineer at the Paris Observatory working on LISA: machine learning and signal processing for astrophysics (gravitational waves, astronomical alerts, swarm robotics).">
   <meta name="author" content="Pierre Cavalier">
   <meta name="theme-color" content="#070a12">
   <meta property="og:title" content="Pierre Cavalier · ML & astrophysics">
@@ -17,6 +17,24 @@
   <meta property="og:image:alt" content="Pierre Cavalier, machine learning and signal processing for astrophysics">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://pierrecavalier.github.io/">
+  <!-- structured data: lets search engines show who this page is about -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pierre Cavalier",
+    "url": "https://pierrecavalier.github.io/",
+    "image": "https://pierrecavalier.github.io/assets/imgs/me.jpg",
+    "jobTitle": "Research engineer",
+    "worksFor": { "@type": "Organization", "name": "Observatoire de Paris - PSL", "url": "https://www.observatoiredeparis.psl.eu/" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Université Paris-Saclay" },
+      { "@type": "CollegeOrUniversity", "name": "CentraleSupélec" }
+    ],
+    "knowsAbout": ["Machine learning", "Signal processing", "Gravitational waves", "LISA", "Astrophysics", "Deep learning"],
+    "sameAs": ["https://github.com/pierrecavalier", "https://www.linkedin.com/in/pierre--cavalier/"]
+  }
+  </script>
   <link rel="icon" href="assets/imgs/monogram.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,6 +57,21 @@
   </script>
 </head>
 <body>
+<!-- small flags drawn once (emoji flags show as letters in Chrome / Edge on Windows) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flag-jp" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></symbol>
+    <symbol id="flag-kr" viewBox="0 0 30 20">
+      <rect width="30" height="20" fill="#fff"/>
+      <g transform="rotate(33.7 15 10)"><circle cx="15" cy="10" r="5" fill="#0047a0"/><path d="M10 10a5 5 0 0 1 10 0a2.5 2.5 0 0 1-5 0a2.5 2.5 0 0 0-5 0z" fill="#cd2e3a"/></g>
+      <g fill="#000">
+        <g transform="rotate(33.7 15 10)"><rect x="5" y="8.6" width="0.8" height="2.8"/><rect x="6.2" y="8.6" width="0.8" height="2.8"/><rect x="7.4" y="8.6" width="0.8" height="2.8"/><rect x="21.8" y="8.6" width="0.8" height="2.8"/><rect x="23" y="8.6" width="0.8" height="2.8"/><rect x="24.2" y="8.6" width="0.8" height="2.8"/></g>
+        <g transform="rotate(-33.7 15 10)"><rect x="5" y="8.6" width="0.8" height="2.8"/><rect x="6.2" y="8.6" width="0.8" height="2.8"/><rect x="7.4" y="8.6" width="0.8" height="2.8"/><rect x="21.8" y="8.6" width="0.8" height="2.8"/><rect x="23" y="8.6" width="0.8" height="2.8"/><rect x="24.2" y="8.6" width="0.8" height="2.8"/></g>
+      </g>
+    </symbol>
+    <symbol id="flag-ca" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect width="7.5" height="20" fill="#d52b1e"/><rect x="22.5" width="7.5" height="20" fill="#d52b1e"/><path fill="#d52b1e" d="M15 3.6l1.1 2.1 1.5-.7-.5 3.2 1.9-1.6.4 1.4 1.8-.3-.6 1.9.9.5-3.4 2.6.3 1.2-3-.4.1 3.1h-.9l.1-3.1-3 .4.3-1.2-3.4-2.6.9-.5-.6-1.9 1.8.3.4-1.4 1.9 1.6-.5-3.2 1.5.7z"/></symbol>
+  </defs>
+</svg>
 
 <!-- ============ Navigation ============ -->
 <nav class="nav" aria-label="Main">
@@ -105,7 +138,7 @@
     <div class="portrait">
       <div class="orbit"></div>
       <div class="orbit o2"></div>
-      <img src="assets/imgs/me.png" alt="Pierre Cavalier">
+      <img src="assets/imgs/me.jpg" alt="Pierre Cavalier" width="640" height="640">
     </div>
   </div>
   <div class="scope-label" aria-hidden="true">
@@ -132,7 +165,7 @@
 
     <div class="timeline">
       <div class="t-item work now reveal">
-        <div class="t-date"><span data-l="en">Mar 2026 - now</span><span data-l="fr">mars 2026 - auj.</span></div><div class="t-node"></div>
+        <div class="t-date"><span data-l="en">Mar 2026&nbsp;-&nbsp;now</span><span data-l="fr">mars 2026&nbsp;-&nbsp;auj.</span></div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag work"><span data-l="en">Now</span><span data-l="fr">Aujourd'hui</span></span>
@@ -146,12 +179,12 @@
       </div>
 
       <div class="t-item trip reveal">
-        <div class="t-date">2024 - 2026</div><div class="t-node"></div>
+        <div class="t-date">2024&nbsp;-&nbsp;2026</div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag trip"><span data-l="en">Travel</span><span data-l="fr">Voyage</span></span>
             <h3><span data-l="en">Travelling abroad</span><span data-l="fr">Voyage à l'étranger</span></h3>
-            <div class="t-org"><span data-l="en">🇯🇵 Japan · 🇰🇷 South Korea · 🇨🇦 Canada</span><span data-l="fr">🇯🇵 Japon · 🇰🇷 Corée du Sud · 🇨🇦 Canada</span></div>
+            <div class="t-org"><span data-l="en"><svg class="flag" aria-hidden="true"><use href="#flag-jp"/></svg> Japan · <svg class="flag" aria-hidden="true"><use href="#flag-kr"/></svg> South Korea · <svg class="flag" aria-hidden="true"><use href="#flag-ca"/></svg> Canada</span><span data-l="fr"><svg class="flag" aria-hidden="true"><use href="#flag-jp"/></svg> Japon · <svg class="flag" aria-hidden="true"><use href="#flag-kr"/></svg> Corée du Sud · <svg class="flag" aria-hidden="true"><use href="#flag-ca"/></svg> Canada</span></div>
           </div>
           <div class="t-logo t-logo-svg" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="#0c1120" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9M12 3C9.4 5.6 8.1 8.6 8.1 12s1.3 6.4 3.9 9"/></svg>
@@ -161,12 +194,12 @@
       </div>
 
       <div class="t-item work reveal">
-        <div class="t-date">2024 · Jun - Sep</div><div class="t-node"></div>
+        <div class="t-date">2024<span class="t-months"><span data-l="en">Jun&nbsp;-&nbsp;Sep</span><span data-l="fr">juin&nbsp;-&nbsp;sept.</span></span></div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag work"><span data-l="en">Research</span><span data-l="fr">Recherche</span></span>
             <h3><a href="https://www.comm.tcu.ac.jp/gw-ds/home-en-2/" target="_blank" rel="noopener"><span data-l="en">Deep learning for gravitational-wave detectors</span><span data-l="fr">Deep learning pour les détecteurs d'ondes gravitationnelles</span></a></h3>
-            <div class="t-org">KAGRA · Tokyo City University 🇯🇵</div>
+            <div class="t-org">KAGRA · Tokyo City University <svg class="flag" aria-hidden="true"><use href="#flag-jp"/></svg></div>
           </div>
           <img class="t-logo" src="assets/imgs/TokyoCityUniversity_logo.png" alt="Tokyo City University">
           <p><span data-l="en">With Prof. Hirotaka Takahashi and Marco Meyer-Conde: removing suspension thermal noise from interferometer data with a time-series network (SCINet).</span><span data-l="fr">Avec Pr Hirotaka Takahashi et Marco Meyer-Conde : suppression du bruit thermique de suspension dans les données de l'interféromètre avec un réseau pour séries temporelles (SCINet).</span></p>
@@ -175,7 +208,7 @@
       </div>
 
       <div class="t-item study reveal">
-        <div class="t-date">2022 - 2024</div><div class="t-node"></div>
+        <div class="t-date">2022&nbsp;-&nbsp;2024</div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag study"><span data-l="en">Education</span><span data-l="fr">Formation</span></span>
@@ -188,7 +221,7 @@
       </div>
 
       <div class="t-item work reveal">
-        <div class="t-date">2023 · Apr - Jul</div><div class="t-node"></div>
+        <div class="t-date">2023<span class="t-months"><span data-l="en">Apr&nbsp;-&nbsp;Jul</span><span data-l="fr">avr.&nbsp;-&nbsp;juil.</span></span></div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag work"><span data-l="en">Research</span><span data-l="fr">Recherche</span></span>
@@ -202,7 +235,7 @@
       </div>
 
       <div class="t-item study reveal">
-        <div class="t-date">2021 - 2022</div><div class="t-node"></div>
+        <div class="t-date">2021&nbsp;-&nbsp;2022</div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag study"><span data-l="en">Education</span><span data-l="fr">Formation</span></span>
@@ -215,7 +248,7 @@
       </div>
 
       <div class="t-item work reveal">
-        <div class="t-date">2021 · Jun - Jul</div><div class="t-node"></div>
+        <div class="t-date">2021<span class="t-months"><span data-l="en">Jun&nbsp;-&nbsp;Jul</span><span data-l="fr">juin&nbsp;-&nbsp;juil.</span></span></div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag work"><span data-l="en">Research</span><span data-l="fr">Recherche</span></span>
@@ -229,7 +262,7 @@
       </div>
 
       <div class="t-item study reveal">
-        <div class="t-date">2018 - 2021</div><div class="t-node"></div>
+        <div class="t-date">2018&nbsp;-&nbsp;2021</div><div class="t-node"></div>
         <div class="t-body">
           <div>
             <span class="tag study"><span data-l="en">Education</span><span data-l="fr">Formation</span></span>
@@ -362,8 +395,10 @@
             <!-- laser, beam splitter, beams -->
             <rect x="-72" y="342" width="22" height="16" rx="2" fill="#2a3552" stroke="#ffb454" stroke-opacity=".6"/>
             <!-- outgoing light (orange) and returning light (blue) -->
+            <!-- input beam: full power, thicker than the two halves after the splitter -->
+            <g class="beams beam-in" stroke="#ffb454" stroke-width="3.4"><line x1="-50" y1="350" x2="-8" y2="350"/></g>
             <g class="beams" stroke="#ffb454" stroke-width="2">
-              <line x1="-50" y1="350" x2="0" y2="350"/><line x1="0" y1="347.5" x2="359" y2="347.5"/><line x1="-2.2" y1="348.9" x2="44.8" y2="254.9"/>
+              <line x1="0" y1="347.5" x2="359" y2="347.5"/><line x1="-2.2" y1="348.9" x2="44.8" y2="254.9"/>
             </g>
             <g class="back" stroke="#7cc4ff" stroke-width="2">
               <line x1="0" y1="352.5" x2="359" y2="352.5"/><line x1="2.2" y1="351.1" x2="49.2" y2="257.1"/>
@@ -780,7 +815,7 @@
         <h3><span data-l="en">Everyday</span><span data-l="fr">Au quotidien</span></h3>
         <ul>
           <li><img src="assets/logo/skills/git.png" alt="">Git</li>
-          <li><img src="assets/logo/skills/unix.png" alt="">Unix</li>
+          <li><img src="assets/logo/skills/unix.png" alt="">Linux · Bash</li>
           <li><img src="assets/logo/skills/latex.png" alt="">LaTeX</li>
           <li><img src="assets/logo/skills/numpy.png" alt="">Jupyter · NumPy · SciPy</li>
         </ul>
@@ -813,7 +848,7 @@
         <div class="num">1315</div>
         <div class="what"><span data-l="en">Chess · rapid</span><span data-l="fr">Échecs · rapide</span></div>
         <div class="pct"><span data-l="en">≈ top 10% of players</span><span data-l="fr">≈ top 10 % des joueurs</span></div>
-        <p><span data-l="en">Rapid rating on</span><span data-l="fr">Classement rapide sur</span> <a href="https://www.chess.com/member/pierrecavalier" target="_blank" rel="noopener">Chess.com</a><span data-l="en">, over 1,000 rapid games played.</span><span data-l="fr">, plus de 1 000 parties rapides jouées.</span></p>
+        <p><span data-l="en">Rapid rating on</span><span data-l="fr">Classement rapide sur</span> Chess.com<span data-l="en">, over 1,000 rapid games played.</span><span data-l="fr">, plus de 1 000 parties rapides jouées.</span></p>
       </div>
       <div class="stat">
         <div class="num">6c</div>
@@ -856,7 +891,7 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year">2026</span> Pierre Cavalier</span>
+    <span>© <span id="year">2026</span> Pierre Cavalier<span id="updated" hidden> · <span data-l="en">updated</span><span data-l="fr">mis à jour le</span> <span data-l="en" id="updated-en"></span><span data-l="fr" id="updated-fr"></span></span></span>
     <span><a href="https://github.com/pierrecavalier/pierrecavalier.github.io" target="_blank" rel="noopener">source</a></span>
   </div>
 </footer>
