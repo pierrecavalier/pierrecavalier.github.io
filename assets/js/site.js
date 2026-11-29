@@ -356,4 +356,14 @@
   }
 
   document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Last update: GitHub Pages sends the deploy date as Last-Modified. Without that header the browser
+  // reports "now", so the mention is only shown when the date is clearly in the past.
+  var mod = new Date(document.lastModified);
+  if (!isNaN(mod) && Date.now() - mod.getTime() > 60000) {
+    var fmt = function (l) { return mod.toLocaleDateString(l, { day: "numeric", month: "long", year: "numeric" }); };
+    document.getElementById("updated-en").textContent = fmt("en-GB");
+    document.getElementById("updated-fr").textContent = fmt("fr-FR");
+    document.getElementById("updated").hidden = false;
+  }
 })();
