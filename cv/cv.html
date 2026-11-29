@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>CV Pierre Cavalier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0b1020;
+    --navy-2: #151d33;
+    --accent: #ffb454;
+    --accent-deep: #d9861a;
+    --cool: #7cc4ff;
+    --ink: #141a2b;
+    --ink-2: #3d465c;
+    --muted: #6b7489;
+    --side-text: #d6dcea;
+    --side-muted: #8f9ab3;
+    --line: #e6e8ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; overflow: hidden;
+    display: grid; grid-template-columns: 66mm 1fr;
+  }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* ---------- sidebar ---------- */
+  aside {
+    background: var(--navy);
+    background-image: radial-gradient(circle at 20% 0%, #1a2440 0%, rgba(11,16,32,0) 55%);
+    color: var(--side-text);
+    padding: 12mm 7mm 10mm 8mm;
+    position: relative;
+  }
+  .photo {
+    width: 28mm; height: 28mm; border-radius: 50%;
+    margin: 0 auto 6mm; display: block;
+    padding: 1.1mm; background: conic-gradient(var(--accent), var(--cool), var(--accent));
+  }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1.2mm solid var(--navy); }
+  aside h2 {
+    font-family: "JetBrains Mono", monospace; font-weight: 500;
+    font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 2.6mm;
+    display: flex; align-items: center; gap: 2mm;
+  }
+  aside h2::after { content: ""; flex: 1; height: .3mm; background: rgba(255,180,84,.35); }
+  aside section { margin-bottom: 5mm; }
+  .contact li { list-style: none; font-size: 8.6pt; line-height: 1.75; display: flex; gap: 2.2mm; align-items: center; }
+  .contact .ic { color: var(--accent); width: 3.2mm; text-align: center; font-size: 8pt; }
+  .contact a { color: var(--side-text); text-decoration: none; }
+  .skill { margin-bottom: 2.2mm; }
+  .skill h3 { font-size: 8.6pt; font-weight: 600; color: #fff; margin-bottom: 1.2mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .chips span {
+    font-family: "JetBrains Mono", monospace; font-size: 6.9pt; line-height: 1;
+    padding: 1mm 1.6mm; border-radius: 1mm;
+    background: rgba(124,196,255,.10); color: #cfe6ff; border: .25mm solid rgba(124,196,255,.22);
+  }
+  .langs li, .hobbies li { list-style: none; font-size: 8.4pt; line-height: 1.45; margin-bottom: 1.4mm; }
+  .langs b, .hobbies b { color: #fff; font-weight: 600; }
+  .langs .lvl { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--accent); margin-left: 1mm; }
+  .hobbies span { color: var(--side-muted); }
+
+  /* ---------- main ---------- */
+  main { padding: 10mm 11mm 7mm 10mm; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--accent-deep); letter-spacing: .04em; margin-bottom: 1.5mm; }
+  h1 { font-size: 30pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--navy); }
+  .role { font-size: 11.6pt; font-weight: 500; color: var(--ink-2); margin-top: 2.4mm; line-height: 1.35; }
+  .role em { font-style: normal; color: var(--ink); font-weight: 600; }
+  .bar { width: 14mm; height: .9mm; border-radius: 1mm; background: var(--accent); margin: 3.2mm 0 3.2mm; }
+  .profile { font-size: 9.2pt; line-height: 1.48; color: var(--ink-2); }
+
+  main h2 {
+    font-family: "JetBrains Mono", monospace; font-weight: 500;
+    font-size: 8.6pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent-deep); margin: 4.6mm 0 2.8mm;
+    display: flex; align-items: center; gap: 2.5mm;
+  }
+  main h2::after { content: ""; flex: 1; height: .3mm; background: var(--line); }
+
+  .job { position: relative; padding-left: 4.6mm; margin-bottom: 2.6mm; }
+  .job::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--accent); }
+  .job::after { content: ""; position: absolute; left: .7mm; top: 4mm; bottom: -2.4mm; width: .25mm; background: var(--line); }
+  .job:last-child::after { display: none; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job h3 { font-size: 10.2pt; font-weight: 600; color: var(--navy); line-height: 1.25; }
+  .date { font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: var(--muted); white-space: nowrap; }
+  .org { font-size: 8.8pt; color: var(--accent-deep); font-weight: 500; margin: .6mm 0 1.4mm; }
+  .job ul { margin-left: 3.6mm; }
+  .job li { font-size: 8.6pt; line-height: 1.42; color: var(--ink-2); margin-bottom: .5mm; }
+  .job li::marker { color: #b8bfcd; }
+  .num { color: var(--ink); font-weight: 600; }
+
+  .edu { display: grid; grid-template-columns: 19mm 1fr; column-gap: 3mm; row-gap: 1.8mm; }
+  .edu .date { padding-top: .4mm; }
+  .edu h3 { font-size: 9.4pt; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .edu p { font-size: 8.4pt; color: var(--ink-2); line-height: 1.45; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.6mm; }
+  .proj { border: .3mm solid var(--line); border-radius: 1.6mm; padding: 2.6mm 2.8mm; }
+  .proj h3 { font-size: 8.8pt; font-weight: 600; color: var(--navy); line-height: 1.25; margin-bottom: 1mm; }
+  .proj p { font-size: 7.9pt; color: var(--ink-2); line-height: 1.4; }
+  .proj .res { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--accent-deep); margin-top: 1.2mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="photo"><img src="../assets/imgs/me.jpg" alt="Pierre Cavalier"></div>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><span class="ic">@</span><a href="mailto:contact@pierrecavalier.fr">contact@pierrecavalier.fr</a></li>
+        <li><span class="ic">✆</span>+33 6 69 36 73 30</li>
+        <li><span class="ic">↗</span><a href="https://pierrecavalier.fr">pierrecavalier.fr</a></li>
+        <li><span class="ic">⌥</span><a href="https://github.com/pierrecavalier">github.com/pierrecavalier</a></li>
+        <li><span class="ic">in</span><a href="https://www.linkedin.com/in/pierre--cavalier/">in/pierre--cavalier</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Compétences</h2>
+      <div class="skill"><h3>ML &amp; deep learning</h3><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>CNN · RNN</span><span>séries temporelles</span><span>non supervisé</span><span>graphes</span></div></div>
+      <div class="skill"><h3>IA générative</h3><div class="chips"><span>RAG local</span><span>ChromaDB</span><span>agents LLM</span><span>ReAct · MCP</span><span>SAM 2.1</span><span>DINOv2</span></div></div>
+      <div class="skill"><h3>Traitement du signal</h3><div class="chips"><span>FFT</span><span>PSD · CSD</span><span>filtrage</span><span>décimation</span><span>TDI</span><span>matched filtering</span></div></div>
+      <div class="skill"><h3>Calcul scientifique</h3><div class="chips"><span>NumPy</span><span>SciPy</span><span>SymPy</span><span>pandas</span><span>Astropy</span><span>GWpy</span><span>PyCBC</span></div></div>
+      <div class="skill"><h3>Façon de travailler</h3><div class="chips"><span>travail en équipe</span><span>collaboration internationale</span><span>autonomie</span><span>pédagogie</span><span>rigueur</span></div></div>
+      <div class="skill"><h3>Langages &amp; outils</h3><div class="chips"><span>Python</span><span>C++</span><span>R</span><span>SQL</span><span>Git</span><span>Linux</span><span>Bash</span><span>Docker</span><span>Spark</span><span>LaTeX</span></div></div>
+    </section>
+
+    <section class="langs">
+      <h2>Langues</h2>
+      <ul>
+        <li><b>Français</b><span class="lvl">natif</span></li>
+        <li><b>Anglais</b><span class="lvl">C1</span></li>
+        <li><b>Espagnol</b><span class="lvl">B1</span></li>
+      </ul>
+    </section>
+
+    <section class="hobbies">
+      <h2>Loisirs</h2>
+      <ul>
+        <li><b>Escalade</b> <span>· 6c en bloc, 6b+ en voie</span></li>
+        <li><b>Échecs</b> <span>· 1315 en rapide, ≈ top 10 %</span></li>
+        <li><b>Escrime</b> <span>· champion départemental</span></li>
+        <li><b>Voyages</b> <span>· Japon, Corée, Canada</span></li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <div class="kicker">// machine learning × physique</div>
+    <h1>Pierre Cavalier</h1>
+    <p class="role"><em>Ingénieur de recherche</em> · ML &amp; traitement du signal<br>Ondes gravitationnelles · LISA (ESA) · Observatoire de Paris</p>
+    <div class="bar"></div>
+    <p class="profile">Après une double licence maths-physique et une première année validée à CentraleSupélec, j'ai rejoint un master Mathématiques &amp; IA pour aller plus en profondeur : comprendre la théorie derrière les outils, pas seulement les appliquer. Depuis, j'applique le machine learning à des systèmes physiques réels, et je modélise aujourd'hui le bruit laser de la mission LISA.</p>
+
+    <h2>Expérience</h2>
+
+    <div class="job">
+      <div class="job-head"><h3>Ingénieur de recherche</h3><span class="date">mars 2026 - auj.</span></div>
+      <div class="org">Observatoire de Paris - PSL · mission LISA (ESA)</div>
+      <ul>
+        <li>Modèles analytiques du bruit laser résiduel après TDI dans <b>lisamodels</b>, la bibliothèque Python de la collaboration (spectres PSD et CSD).</li>
+        <li>Ajout de deux sources de bruit : le traitement embarqué (filtrage, décimation, interpolation) et l'écart de longueur entre les bras.</li>
+        <li>Dérivation symbolique avec SymPy et interface Tkinter comparant le bruit total aux simulations de l'instrument.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Assistant de recherche · deep learning</h3><span class="date">juin - sept. 2024</span></div>
+      <div class="org">Tokyo City University · détecteur KAGRA, Japon</div>
+      <ul>
+        <li>Suppression du bruit thermique de suspension (modes violon à 173 Hz) avec un réseau de séries temporelles SCINet en PyTorch.</li>
+        <li>Signal astrophysique préservé : SNR du signal injecté de <span class="num">47,9</span> contre <span class="num">48,2</span> (données synthétiques).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Assistant de recherche · détection d'anomalies</h3><span class="date">avr. - juil. 2023</span></div>
+      <div class="org">CNRS · IJCLab · broker d'alertes Fink</div>
+      <ul>
+        <li>Graphes de similarité entre alertes de télescope (ZTF) et réseaux de neurones pour faire ressortir les objets rares du flux d'alertes en temps réel.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Stage de recherche · simulation</h3><span class="date">juin - juil. 2021</span></div>
+      <div class="org">ESPCI - PSL · laboratoire Gulliver</div>
+      <ul>
+        <li>Simulation en Python de robots en essaim (kilobots) modélisés comme de la matière active, confrontée à des expériences sur de vrais robots.</li>
+      </ul>
+    </div>
+
+    <h2>Formation</h2>
+    <div class="edu">
+      <span class="date">2026</span>
+      <div><h3>École CNRS AISSAI LaboBots</h3><p>IA générative : RAG local, agents LLM</p></div>
+      <span class="date">2022 - 2024</span>
+      <div><h3>Master Mathématiques &amp; Intelligence Artificielle</h3><p>Université Paris-Saclay · mention bien · cours mutualisés avec CentraleSupélec, Polytechnique et le master MVA</p></div>
+      <span class="date">2021 - 2022</span>
+      <div><h3>Cycle ingénieur, 1re année validée</h3><p>CentraleSupélec</p></div>
+      <span class="date">2018 - 2021</span>
+      <div><h3>Double licence Mathématiques &amp; Physique</h3><p>Université Paris-Saclay · mention très bien · 3e année mutualisée avec l'ENS <span style="white-space:nowrap">Paris-Saclay</span></p></div>
+    </div>
+
+    <h2>Quelques-uns de mes projets</h2>
+    <div class="projects">
+      <div class="proj"><h3>Cotation de blocs d'escalade</h3><p>Base de blocs mise à jour chaque semaine.</p><div class="res">SAM 2.1 · DINOv2</div></div>
+      <div class="proj"><h3>Réimplémenter ResNet</h3><p>Réseaux de 20 à 56 couches sur CIFAR-10.</p><div class="res">+28 % vs CNN simple</div></div>
+      <div class="proj"><h3>Étoile, galaxie ou quasar ?</h3><p>Classification par photométrie.</p><div class="res">97,6 % d'accuracy</div></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
