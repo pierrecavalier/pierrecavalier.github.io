@@ -173,21 +173,25 @@
   }
 
   // Inspiral (f ~ tau^-3/8, A ~ tau^-1/4), merger, ringdown, one cycle per P seconds.
-  var P = 8, TC = 0.7 * P, F0 = 1.5, RING = 0.12, A0 = 0.26;
+  // RING_HEAT: the colour of the ringdown fades slower than its amplitude, so the
+  // relaxation stays orange for a while after the merger.
+  var P = 8, TC = 0.7 * P, F0 = 1.5, RING = 0.12, RING_HEAT = 0.5, A0 = 0.26;
   var TAUMIN = 0.006 * TC;
+  function heatOf(a) { return Math.min(1, Math.max(0, (a - 0.32) / 0.45)); }
   function chirp(t) {
     var u = ((t % P) + P) % P;
     if (u < TC) {
       var tau = Math.max(TC - u, TAUMIN) / TC;
       var amp = Math.min(Math.pow(tau, -0.25) * A0, 1);
       var phase = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(tau, 5 / 8);
-      return { h: amp * Math.cos(phase), a: amp };
+      return { h: amp * Math.cos(phase), a: amp, k: heatOf(amp) };
     }
     var d = u - TC;
     var fmax = F0 * Math.pow(TAUMIN / TC, -3 / 8);
-    var amp2 = Math.min(Math.pow(TAUMIN / TC, -0.25) * A0, 1) * Math.exp(-d / RING);
+    var aMax = Math.min(Math.pow(TAUMIN / TC, -0.25) * A0, 1);
+    var amp2 = aMax * Math.exp(-d / RING);
     var ph0 = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(TAUMIN / TC, 5 / 8);
-    return { h: amp2 * Math.cos(ph0 + 2 * Math.PI * fmax * d), a: amp2 };
+    return { h: amp2 * Math.cos(ph0 + 2 * Math.PI * fmax * d), a: amp2, k: heatOf(aMax * Math.exp(-d / RING_HEAT)) };
   }
   function noise(t) { // smooth deterministic detector noise
     return 0.04 * (Math.sin(t * 37.1) * 0.5 + Math.sin(t * 61.7 + 1.3) * 0.3 + Math.sin(t * 113.3 + 2.1) * 0.2);
@@ -254,7 +258,7 @@
       ys.push(baseY - (c.h + noise(tt)) * ampPx);
       // orange where the signal itself is strong (around the merger), blue elsewhere:
       // the colour travels with the wave instead of staying at a fixed place on screen
-      heat.push(Math.min(1, Math.max(0, (c.a - 0.32) / 0.45)));
+      heat.push(c.k);
     }
     var cool = hexRgb(colors.cool), warm = hexRgb(colors.accent);
     // short segments, each with its own colour and opacity (faded in on the left edge)
