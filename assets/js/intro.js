@@ -42,7 +42,7 @@
   var ctx = canvas.getContext("2d");
   var W, H, DPR, S, stars = [];
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
     canvas.style.width = W + "px"; canvas.style.height = H + "px";
@@ -59,7 +59,7 @@
   // Timeline (seconds)
   var T_IN = 1.7;          // inspiral until merger
   var T_RING = 0.55;       // ringdown + GW burst before opening
-  var T_OPEN = 0.9;        // horizon expands to fill the screen
+  var T_OPEN = 1.1;        // horizon expands to fill the screen
   var T_END = T_IN + T_RING + T_OPEN;
 
   var phase = Math.random() * Math.PI * 2;
@@ -84,19 +84,21 @@
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(x, y, r * 3.4, 0, Math.PI * 2); ctx.fill();
 
-    ctx.save();
-    ctx.shadowColor = rgba(ACCENT, 0.9);
-    ctx.shadowBlur = r * 0.9;
+    // photon ring: a wide translucent stroke for the glow (much cheaper than shadowBlur), then the sharp ring
+    var lw = Math.max(1.2, r * 0.09);
+    ctx.beginPath(); ctx.arc(x, y, r * 1.22, 0, Math.PI * 2);
+    ctx.strokeStyle = rgba(ACCENT, 0.28);
+    ctx.lineWidth = lw * 4;
+    ctx.stroke();
     ctx.strokeStyle = "rgba(255, 228, 190, 0.95)";
-    ctx.lineWidth = Math.max(1.2, r * 0.09);
-    ctx.beginPath(); ctx.arc(x, y, r * 1.22, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
+    ctx.lineWidth = lw;
+    ctx.stroke();
 
     ctx.fillStyle = "#000";
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   }
 
-  function easeInCubic(x) { return x * x * x; }
+  function easeInOutSine(x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); }
   function clamp(x) { return Math.max(0, Math.min(1, x)); }
 
   function frame(now) {
@@ -151,10 +153,12 @@
         ctx.fillRect(0, 0, W, H);
       }
       // remnant: ringdown wobble, then the horizon opens
-      var open = easeInCubic(clamp((tm - T_RING) / T_OPEN));
+      // the horizon zooms open geometrically (constant zoom rate), eased in and out, so it grows smoothly
+      var open = easeInOutSine(clamp((tm - T_RING) / T_OPEN));
       var wobble = 1 + 0.12 * Math.exp(-tm / 0.18) * Math.sin(tm * 38);
       var diag = Math.sqrt(W * W + H * H) / 2 + 40;
-      var r = rRem * wobble + open * diag;
+      var r0 = rRem * wobble;
+      var r = r0 * Math.pow(diag / r0, open);
       hole(cx, cy, r, 1 - open * 0.6);
       // cut the shadow out: the page shows through the horizon
       ctx.globalCompositeOperation = "destination-out";
