@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Resume Pierre Cavalier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --navy: #0b1020;
+    --navy-2: #151d33;
+    --accent: #ffb454;
+    --accent-deep: #d9861a;
+    --cool: #7cc4ff;
+    --ink: #141a2b;
+    --ink-2: #3d465c;
+    --muted: #6b7489;
+    --side-text: #d6dcea;
+    --side-muted: #8f9ab3;
+    --line: #e6e8ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #fff; }
+  body {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; overflow: hidden;
+    display: grid; grid-template-columns: 66mm 1fr;
+  }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  /* ---------- sidebar ---------- */
+  aside {
+    background: var(--navy);
+    background-image: radial-gradient(circle at 20% 0%, #1a2440 0%, rgba(11,16,32,0) 55%);
+    color: var(--side-text);
+    padding: 12mm 7mm 10mm 8mm;
+    position: relative;
+  }
+  .photo {
+    width: 28mm; height: 28mm; border-radius: 50%;
+    margin: 0 auto 6mm; display: block;
+    padding: 1.1mm; background: conic-gradient(var(--accent), var(--cool), var(--accent));
+  }
+  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1.2mm solid var(--navy); }
+  aside h2 {
+    font-family: "JetBrains Mono", monospace; font-weight: 500;
+    font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 2.6mm;
+    display: flex; align-items: center; gap: 2mm;
+  }
+  aside h2::after { content: ""; flex: 1; height: .3mm; background: rgba(255,180,84,.35); }
+  aside section { margin-bottom: 5mm; }
+  .contact li { list-style: none; font-size: 8.6pt; line-height: 1.75; display: flex; gap: 2.2mm; align-items: center; }
+  .contact .ic { color: var(--accent); width: 3.2mm; text-align: center; font-size: 8pt; }
+  .contact a { color: var(--side-text); text-decoration: none; }
+  .skill { margin-bottom: 2.2mm; }
+  .skill h3 { font-size: 8.6pt; font-weight: 600; color: #fff; margin-bottom: 1.2mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .chips span {
+    font-family: "JetBrains Mono", monospace; font-size: 6.9pt; line-height: 1;
+    padding: 1mm 1.6mm; border-radius: 1mm;
+    background: rgba(124,196,255,.10); color: #cfe6ff; border: .25mm solid rgba(124,196,255,.22);
+  }
+  .langs li, .hobbies li { list-style: none; font-size: 8.4pt; line-height: 1.45; margin-bottom: 1.4mm; }
+  .langs b, .hobbies b { color: #fff; font-weight: 600; }
+  .langs .lvl { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--accent); margin-left: 1mm; }
+  .hobbies span { color: var(--side-muted); }
+
+  /* ---------- main ---------- */
+  main { padding: 10mm 11mm 7mm 10mm; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 8pt; color: var(--accent-deep); letter-spacing: .04em; margin-bottom: 1.5mm; }
+  h1 { font-size: 30pt; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--navy); }
+  .role { font-size: 11.6pt; font-weight: 500; color: var(--ink-2); margin-top: 2.4mm; line-height: 1.35; }
+  .role em { font-style: normal; color: var(--ink); font-weight: 600; }
+  .bar { width: 14mm; height: .9mm; border-radius: 1mm; background: var(--accent); margin: 3.2mm 0 3.2mm; }
+  .profile { font-size: 9.2pt; line-height: 1.48; color: var(--ink-2); }
+
+  main h2 {
+    font-family: "JetBrains Mono", monospace; font-weight: 500;
+    font-size: 8.6pt; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--accent-deep); margin: 4.6mm 0 2.8mm;
+    display: flex; align-items: center; gap: 2.5mm;
+  }
+  main h2::after { content: ""; flex: 1; height: .3mm; background: var(--line); }
+
+  .job { position: relative; padding-left: 4.6mm; margin-bottom: 2.6mm; }
+  .job::before { content: ""; position: absolute; left: 0; top: 1.5mm; width: 1.6mm; height: 1.6mm; border-radius: 50%; background: var(--accent); }
+  .job::after { content: ""; position: absolute; left: .7mm; top: 4mm; bottom: -2.4mm; width: .25mm; background: var(--line); }
+  .job:last-child::after { display: none; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 3mm; }
+  .job h3 { font-size: 10.2pt; font-weight: 600; color: var(--navy); line-height: 1.25; }
+  .date { font-family: "JetBrains Mono", monospace; font-size: 7.5pt; color: var(--muted); white-space: nowrap; }
+  .org { font-size: 8.8pt; color: var(--accent-deep); font-weight: 500; margin: .6mm 0 1.4mm; }
+  .job ul { margin-left: 3.6mm; }
+  .job li { font-size: 8.6pt; line-height: 1.42; color: var(--ink-2); margin-bottom: .5mm; }
+  .job li::marker { color: #b8bfcd; }
+  .num { color: var(--ink); font-weight: 600; }
+
+  .edu { display: grid; grid-template-columns: 19mm 1fr; column-gap: 3mm; row-gap: 1.8mm; }
+  .edu .date { padding-top: .4mm; }
+  .edu h3 { font-size: 9.4pt; font-weight: 600; color: var(--navy); line-height: 1.3; }
+  .edu p { font-size: 8.4pt; color: var(--ink-2); line-height: 1.45; }
+
+  .projects { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.6mm; }
+  .proj { border: .3mm solid var(--line); border-radius: 1.6mm; padding: 2.6mm 2.8mm; }
+  .proj h3 { font-size: 8.8pt; font-weight: 600; color: var(--navy); line-height: 1.25; margin-bottom: 1mm; }
+  .proj p { font-size: 7.9pt; color: var(--ink-2); line-height: 1.4; }
+  .proj .res { font-family: "JetBrains Mono", monospace; font-size: 7.2pt; color: var(--accent-deep); margin-top: 1.2mm; }
+</style>
+</head>
+<body>
+<div class="page">
+  <aside>
+    <div class="photo"><img src="../assets/imgs/me.jpg" alt="Pierre Cavalier"></div>
+
+    <section class="contact">
+      <h2>Contact</h2>
+      <ul>
+        <li><span class="ic">@</span><a href="mailto:contact@pierrecavalier.fr">contact@pierrecavalier.fr</a></li>
+        <li><span class="ic">✆</span>+33 6 69 36 73 30</li>
+        <li><span class="ic">↗</span><a href="https://pierrecavalier.fr">pierrecavalier.fr</a></li>
+        <li><span class="ic">⌥</span><a href="https://github.com/pierrecavalier">github.com/pierrecavalier</a></li>
+        <li><span class="ic">in</span><a href="https://www.linkedin.com/in/pierre--cavalier/">in/pierre--cavalier</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skill"><h3>ML &amp; deep learning</h3><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>CNN · RNN</span><span>time series</span><span>unsupervised</span><span>graphs</span></div></div>
+      <div class="skill"><h3>Generative AI</h3><div class="chips"><span>local RAG</span><span>ChromaDB</span><span>LLM agents</span><span>ReAct · MCP</span><span>SAM 2.1</span><span>DINOv2</span></div></div>
+      <div class="skill"><h3>Signal processing</h3><div class="chips"><span>FFT</span><span>PSD · CSD</span><span>filtering</span><span>decimation</span><span>TDI</span><span>matched filtering</span></div></div>
+      <div class="skill"><h3>Scientific computing</h3><div class="chips"><span>NumPy</span><span>SciPy</span><span>SymPy</span><span>pandas</span><span>Astropy</span><span>GWpy</span><span>PyCBC</span></div></div>
+      <div class="skill"><h3>Ways of working</h3><div class="chips"><span>teamwork</span><span>international collaboration</span><span>autonomy</span><span>teaching</span><span>rigour</span></div></div>
+      <div class="skill"><h3>Languages &amp; tools</h3><div class="chips"><span>Python</span><span>C++</span><span>R</span><span>SQL</span><span>Git</span><span>Linux</span><span>Bash</span><span>Docker</span><span>Spark</span><span>LaTeX</span></div></div>
+    </section>
+
+    <section class="langs">
+      <h2>Languages</h2>
+      <ul>
+        <li><b>French</b><span class="lvl">native</span></li>
+        <li><b>English</b><span class="lvl">C1</span></li>
+        <li><b>Spanish</b><span class="lvl">B1</span></li>
+      </ul>
+    </section>
+
+    <section class="hobbies">
+      <h2>Interests</h2>
+      <ul>
+        <li><b>Climbing</b> <span>· 6c bouldering, 6b+ lead</span></li>
+        <li><b>Chess</b> <span>· 1315 rapid, ≈ top 10%</span></li>
+        <li><b>Fencing</b> <span>· department champion</span></li>
+        <li><b>Travel</b> <span>· Japan, Korea, Canada</span></li>
+      </ul>
+    </section>
+  </aside>
+
+  <main>
+    <div class="kicker">// machine learning × physics</div>
+    <h1>Pierre Cavalier</h1>
+    <p class="role"><em>Research engineer</em> · ML &amp; signal processing<br>Gravitational waves · LISA (ESA) · Paris Observatory</p>
+    <div class="bar"></div>
+    <p class="profile">After a double degree in maths and physics and a completed first year at CentraleSupélec, I moved to a master's in Mathematics &amp; AI to go deeper: understanding the theory behind the tools, not just applying them. Since then, I have applied machine learning to real physical systems, and today I model the laser noise of the LISA mission.</p>
+
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head"><h3>Research engineer</h3><span class="date">Mar 2026 - now</span></div>
+      <div class="org">Paris Observatory - PSL · LISA mission (ESA)</div>
+      <ul>
+        <li>Analytical models of the residual laser noise after TDI in <b>lisamodels</b>, the collaboration's Python library (PSD and CSD spectra).</li>
+        <li>Added two noise sources: on-board processing (filtering, decimation, interpolation) and the armlength mismatch between the arms.</li>
+        <li>Symbolic derivations with SymPy and a Tkinter interface comparing the total noise with simulations of the instrument.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Research assistant · deep learning</h3><span class="date">Jun - Sep 2024</span></div>
+      <div class="org">Tokyo City University · KAGRA detector, Japan</div>
+      <ul>
+        <li>Removed suspension thermal noise (violin modes at 173 Hz) with a SCINet time-series network in PyTorch.</li>
+        <li>Astrophysical signal preserved: injected-signal SNR of <span class="num">47.9</span> vs <span class="num">48.2</span> (synthetic data).</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Research assistant · anomaly detection</h3><span class="date">Apr - Jul 2023</span></div>
+      <div class="org">CNRS · IJCLab · Fink alert broker</div>
+      <ul>
+        <li>Similarity graphs over telescope alerts (ZTF) and neural networks to surface rare objects in the live alert stream.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-head"><h3>Research internship · simulation</h3><span class="date">Jun - Jul 2021</span></div>
+      <div class="org">ESPCI - PSL · Gulliver lab</div>
+      <ul>
+        <li>Python simulation of swarm robots (kilobots) modelled as active matter, compared with experiments on real robots.</li>
+      </ul>
+    </div>
+
+    <h2>Education</h2>
+    <div class="edu">
+      <span class="date">2026</span>
+      <div><h3>CNRS AISSAI LaboBots school</h3><p>Generative AI: local RAG, LLM agents</p></div>
+      <span class="date">2022 - 2024</span>
+      <div><h3>MSc Mathematics &amp; Artificial Intelligence</h3><p>Université Paris-Saclay · with honours · courses shared with CentraleSupélec, Polytechnique and the MVA master's</p></div>
+      <span class="date">2021 - 2022</span>
+      <div><h3>Engineering curriculum, first year completed</h3><p>CentraleSupélec</p></div>
+      <span class="date">2018 - 2021</span>
+      <div><h3>Double degree in Mathematics &amp; Physics</h3><p>Université Paris-Saclay · highest honours · third year shared with ENS <span style="white-space:nowrap">Paris-Saclay</span></p></div>
+    </div>
+
+    <h2>A few of my projects</h2>
+    <div class="projects">
+      <div class="proj"><h3>Grading climbing boulders</h3><p>Database of boulders updated every week.</p><div class="res">SAM 2.1 · DINOv2</div></div>
+      <div class="proj"><h3>Re-implementing ResNet</h3><p>20- to 56-layer networks on CIFAR-10.</p><div class="res">+28% vs plain CNN</div></div>
+      <div class="proj"><h3>Star, galaxy or quasar?</h3><p>Classification from photometry.</p><div class="res">97.6% accuracy</div></div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
