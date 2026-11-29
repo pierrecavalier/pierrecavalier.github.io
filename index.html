@@ -184,7 +184,7 @@
               <a href="https://indico.ijclab.in2p3.fr/event/13661/" target="_blank" rel="noopener">LaboBots</a>
               <span class="t-sub-meta"><span data-l="en">CNRS AISSAI school · Sep&nbsp;29&nbsp;-&nbsp;Oct&nbsp;2,&nbsp;2026</span><span data-l="fr">école CNRS AISSAI · 29&nbsp;sept.&nbsp;-&nbsp;2&nbsp;oct.&nbsp;2026</span></span>
             </div>
-            <p><span data-l="en">A one-week school on generative AI alongside the LISA work: RAG pipelines run locally and remotely (embeddings, ChromaDB), LLM agents (ReAct, multi-agent systems, MCP servers) and deploying open models on local hardware.</span><span data-l="fr">Une semaine d'école sur l'IA générative en parallèle du travail sur LISA : RAG en local et à distance (embeddings, ChromaDB), agents LLM (ReAct, systèmes multi-agents, serveurs MCP) et déploiement de modèles ouverts sur machine locale.</span></p>
+            <p><span data-l="en">A one-week school on generative AI: building a local RAG, where an open LLM answers from a lab's own documents indexed as embeddings in ChromaDB, with no data leaving the lab, then LLM agents (ReAct, MCP).</span><span data-l="fr">Une semaine d'école sur l'IA générative : mise en place d'un RAG local, où un LLM ouvert répond à partir des documents d'un labo indexés en embeddings dans ChromaDB, sans qu'aucune donnée ne sorte du labo, puis agents LLM (ReAct, MCP).</span></p>
           </div>
         </div>
       </div>
@@ -347,7 +347,7 @@
             <!-- Earth and the LISA constellation travel together along the orbit -->
             <g class="orbiting"><animateTransform attributeName="transform" type="rotate" values="20 -60 460;-20 -60 460" dur="26s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.08;0.92;1" dur="26s" repeatCount="indefinite"/>
             <!-- Earth -->
-            <circle cx="118" cy="96" r="10" fill="url(#earth)"/>
+            <circle class="egg-earth" cx="118" cy="96" r="10" fill="url(#earth)"/>
             <text x="134" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="en">Earth</text><text x="134" y="92" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="fr">Terre</text>
             <!-- name of the yellow triangle; outside .lisa-tri so it follows the orbit without spinning -->
             <text x="250" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="en">LISA constellation</text><text x="250" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="fr">constellation LISA</text>
@@ -357,7 +357,7 @@
                 <line x1="223" y1="133" x2="317" y2="211"/><line x1="317" y1="211" x2="211" y2="255"/><line x1="211" y1="255" x2="223" y2="133"/>
               </g>
               <g fill="#ffd58a">
-                <circle cx="223" cy="133" r="7"/><circle cx="317" cy="211" r="7"/><circle cx="211" cy="255" r="7"/>
+                <circle class="egg-sat" cx="223" cy="133" r="7"/><circle class="egg-sat" cx="317" cy="211" r="7"/><circle class="egg-sat" cx="211" cy="255" r="7"/>
               </g>
             </g>
             <text x="279" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="en">2.5 million km</text><text x="279" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="fr">2,5 millions de km</text>
@@ -393,9 +393,24 @@
               <circle cx="-90" cy="-90" r="60"/><circle cx="-90" cy="-90" r="60"/><circle cx="-90" cy="-90" r="60"/>
             </g>
             <!-- Mount Ikenoyama, with the detector underground -->
-            <path d="M-90 170 L0 125 L60 145 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150 L490 490 L-90 490 Z" fill="url(#mtn)"/>
-            <path d="M-90 170 L0 125 L60 145 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150" fill="none" stroke="#7cc4ff" stroke-opacity=".25"/>
+            <path d="M-90 170 L0 125 L60 145 L104 132 L110 76 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150 L490 490 L-90 490 Z" fill="url(#mtn)"/>
+            <path d="M-90 170 L0 125 L60 145 L104 132 L110 76 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150" fill="none" stroke="#7cc4ff" stroke-opacity=".25"/>
             <text x="262" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">Mt. Ikenoyama</text><text x="262" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">mont Ikenoyama</text>
+            <!-- a climber on the cliff of Mt. Ikenoyama, slowly going up (a secret: click and he falls to the bottom of the page) -->
+            <g class="egg-climber" transform="translate(104 129) rotate(6.1)">
+              <g class="climber-move">
+                <circle class="climber-hit" r="14" cx="-4" cy="-7"/>
+                <g class="climber-body" fill="none" stroke="#e8ecf6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="-8.4" y="-12.2" width="3.4" height="5.2" rx="1" fill="#ffb454" stroke="none"/>
+                  <circle cx="-4.2" cy="-15.2" r="2.4" fill="#e8ecf6" stroke="none"/>
+                  <path d="M-3.8 -12.6 L-4.2 -5"/>
+                  <path class="arm-a" d="M-3.8 -11.6 L-0.2 -16.4"/>
+                  <path class="arm-b" d="M-4 -10 L-0.2 -9.2"/>
+                  <path class="leg-a" d="M-4.2 -5 L-0.2 -3.4"/>
+                  <path class="leg-b" d="M-4.2 -5 L-2 -1.2 L-0.2 0.6"/>
+                </g>
+              </g>
+            </g>
             <!-- underground cavern floor, drawn in perspective: both arms lie flat -->
             <polygon points="-60,378 405,378 473,240 8,240" fill="#111a2d" stroke="#7cc4ff" stroke-opacity=".18"/>
             <g stroke="#7cc4ff" stroke-opacity=".07">
@@ -904,7 +919,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="year">2026</span> Pierre Cavalier<span id="updated" hidden> · <span data-l="en">updated</span><span data-l="fr">mis à jour le</span> <span data-l="en" id="updated-en"></span><span data-l="fr" id="updated-fr"></span></span></span>
-    <span><span class="eggs" id="eggs"><span data-l="en">secrets found</span><span data-l="fr">secrets trouvés</span> <b id="eggs-n">0</b>/3</span> · <a href="https://github.com/pierrecavalier/pierrecavalier.github.io" target="_blank" rel="noopener">source</a></span>
+    <span><button class="eggs" id="eggs" type="button" aria-expanded="false" aria-controls="eggs-list"><span data-l="en">secrets found</span><span data-l="fr">secrets trouvés</span> <b id="eggs-n">0</b>/<span id="eggs-total">9</span></button> · <a href="https://github.com/pierrecavalier/pierrecavalier.github.io" target="_blank" rel="noopener">source</a></span>
   </div>
 </footer>
 
