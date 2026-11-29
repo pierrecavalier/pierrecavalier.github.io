@@ -2,7 +2,7 @@
 
 Source code of my personal website, a CV with more room to show my projects, my skills and what I do outside of work.
 
-**Live site: [pierrecavalier.github.io](https://pierrecavalier.github.io/)**
+**Live site: [pierrecavalier.fr](https://pierrecavalier.fr/)**
 
 ![Preview of the website](assets/imgs/og-card.png)
 
@@ -168,7 +168,7 @@ Two HTML comments in `index.html` explain what to change when private work becom
 
 The site is deployed by **GitHub Pages** from the root of the `main` branch. Every push to `main` is live after about a minute; the "Deployments" section of the repository shows the status.
 
-The share card uses absolute URLs (`https://pierrecavalier.github.io/…`); if the site ever moves to another domain, update the `og:` and `canonical` tags in the `<head>` of `index.html`.
+The share card uses absolute URLs (`https://pierrecavalier.fr/…`); if the site ever moves to another domain, update the `og:` and `canonical` tags in the `<head>` of `index.html`.
 
 ---
 
