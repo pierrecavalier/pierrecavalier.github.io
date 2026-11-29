@@ -908,4 +908,60 @@
       " a 22-minute loop.\nYou can reach me at contact@pierrecavalier.fr",
       "font: 600 14px monospace; color: #ffb454", "font: 12px monospace");
   } catch (e) {}
+
+  /* ---------- Arriving on an anchor: jump there again once the layout is final (fonts, images) ---------- */
+  if (location.hash.length > 1) {
+    window.addEventListener("load", function () {
+      var target = null;
+      try { target = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+      if (target) requestAnimationFrame(function () { target.scrollIntoView({ block: "start", behavior: "instant" }); });
+    });
+  }
+
+  /* ---------- Video viewer: links with data-video open the clip in a window over the page ---------- */
+  var videoLinks = document.querySelectorAll("a[data-video]");
+  if (videoLinks.length) {
+    var vModal = document.createElement("div");
+    vModal.className = "eggs-modal video-modal"; vModal.hidden = true;
+    var vBox = document.createElement("div");
+    vBox.className = "video-box";
+    vBox.setAttribute("role", "dialog"); vBox.setAttribute("aria-modal", "true");
+    var vClose = document.createElement("button");
+    vClose.type = "button"; vClose.className = "eggs-close"; vClose.textContent = "×";
+    var vid = document.createElement("video");
+    vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute("playsinline", "");
+    var vCap = document.createElement("p");
+    vCap.className = "video-cap";
+    vBox.appendChild(vClose); vBox.appendChild(vid); vBox.appendChild(vCap);
+    vModal.appendChild(vBox);
+    document.body.appendChild(vModal);
+    var vOpener = null;
+    function closeVideo() {
+      if (vModal.hidden) return;
+      vid.pause(); vModal.hidden = true;
+      if (vOpener) vOpener.focus();
+    }
+    Array.prototype.forEach.call(videoLinks, function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var f = root.lang === "fr";
+        vOpener = a;
+        if (vid.getAttribute("src") !== a.dataset.video) {
+          vid.poster = a.dataset.poster || "";
+          vid.src = a.dataset.video;
+        }
+        vCap.textContent = f ? a.dataset.captionFr : a.dataset.captionEn;
+        vBox.setAttribute("aria-label", vCap.textContent);
+        vClose.setAttribute("aria-label", f ? "Fermer" : "Close");
+        vModal.hidden = false;
+        // keep the clip still for people who asked for less motion; they can start it with the controls
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) vid.controls = true;
+        else { var p = vid.play(); if (p && p.catch) p.catch(function () { vid.controls = true; }); }
+        vClose.focus();
+      });
+    });
+    vClose.addEventListener("click", closeVideo);
+    vModal.addEventListener("click", function (e) { if (e.target === vModal) closeVideo(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVideo(); });
+  }
 })();

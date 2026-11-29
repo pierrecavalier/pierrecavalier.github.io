@@ -330,6 +330,14 @@ section { padding: 110px 0; position: relative; }
 .eggs-list li.found b { color: var(--text); font-weight: 600; }
 .eggs-list li.locked { color: var(--text-3); }
 .eggs-list li small { display: block; font-size: 11px; color: var(--text-3); }
+/* the clip opened from "Real experiment": same window as the secrets list, wider */
+.video-box {
+  position: relative; width: min(760px, 100%); padding: 52px 14px 14px;
+  background: var(--surface-2); border: 1px solid var(--line-strong); border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+}
+.video-box video { display: block; width: 100%; height: auto; aspect-ratio: 694 / 346; border-radius: 10px; background: #000; }
+.video-cap { margin: 12px 4px 2px; font: 500 12px/1.5 var(--mono); color: var(--text-3); }
 .eggs-thanks { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); color: var(--accent); font-weight: 600; }
 
 /* KAGRA climber: goes up from the foot of the cliff to about mid-height, then keeps climbing slowly
@@ -484,7 +492,7 @@ section { padding: 110px 0; position: relative; }
   86% { opacity: 1; }
   100% { opacity: 0; }
 }
-.feat:target { border-color: var(--accent); animation: target-glow 2.2s ease-out 1; }
+.feat:target, .card:target { border-color: var(--accent); animation: target-glow 2.2s ease-out 1; }
 @keyframes target-glow { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 30% { box-shadow: 0 0 0 10px var(--accent-soft); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .tag {
   display: inline-block; font: 500 11px var(--mono); letter-spacing: .04em; text-transform: uppercase;
