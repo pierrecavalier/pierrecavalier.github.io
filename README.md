@@ -170,6 +170,8 @@ The site is deployed by **GitHub Pages** from the root of the `main` branch. Eve
 
 The share card uses absolute URLs (`https://pierrecavalier.fr/…`); if the site ever moves to another domain, update the `og:` and `canonical` tags in the `<head>` of `index.html`.
 
+`index.html` loads `site.css`, `site.js` and `intro.js` with a version tag (`?v=…`). Change it whenever those files change, otherwise browsers may keep an old cached copy next to the new page.
+
 ---
 
 ## Credits

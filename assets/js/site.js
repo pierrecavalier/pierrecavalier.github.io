@@ -245,29 +245,40 @@
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(0, baseY); ctx.lineTo(W, baseY); ctx.stroke();
 
-    var step = 2, maxA = 0;
-    ctx.beginPath();
+    // sample the strain across the screen, with the local amplitude of the chirp at each point
+    var step = 2, xs = [], ys = [], heat = [];
     for (var x2 = 0; x2 <= W; x2 += step) {
       var tt = tNow - (W - x2) / speed;
       var c = chirp(tt);
-      if (c.a > maxA) maxA = c.a;
-      var yy = baseY - (c.h + noise(tt)) * ampPx;
-      if (x2 === 0) ctx.moveTo(x2, yy); else ctx.lineTo(x2, yy);
+      xs.push(x2);
+      ys.push(baseY - (c.h + noise(tt)) * ampPx);
+      // orange where the signal itself is strong (around the merger), blue elsewhere:
+      // the colour travels with the wave instead of staying at a fixed place on screen
+      heat.push(Math.min(1, Math.max(0, (c.a - 0.32) / 0.45)));
     }
-    var hot = Math.min(1, Math.max(0, (maxA - 0.35) / 0.6));
-    var grad = ctx.createLinearGradient(0, 0, W, 0);
-    grad.addColorStop(0, rgba(colors.cool, 0));
-    grad.addColorStop(0.25, rgba(colors.cool, 0.55));
-    grad.addColorStop(1, rgba(hot > 0.2 ? colors.accent : colors.cool, 0.95));
-    // glow: a wide translucent stroke under the line (much cheaper than canvas shadowBlur)
-    if (!colors.light) {
-      ctx.strokeStyle = rgba(hot > 0.2 ? colors.accent : colors.cool, 0.16);
-      ctx.lineWidth = 6;
-      ctx.stroke();
+    var cool = hexRgb(colors.cool), warm = hexRgb(colors.accent);
+    // short segments, each with its own colour and opacity (faded in on the left edge)
+    var CH = 6;
+    for (var pass = colors.light ? 1 : 0; pass < 2; pass++) {
+      ctx.lineWidth = pass ? 1.6 : 6; // pass 0: wide translucent glow under the line
+      for (var s0 = 0; s0 < xs.length - 1; s0 += CH) {
+        var s1 = Math.min(s0 + CH, xs.length - 1), mid = (s0 + s1) >> 1, k = heat[mid];
+        var xr = xs[mid] / W, fade = xr < 0.25 ? 0.55 * xr / 0.25 : 0.55 + 0.4 * (xr - 0.25) / 0.75;
+        var col = "rgba(" + Math.round(cool[0] + (warm[0] - cool[0]) * k) + "," + Math.round(cool[1] + (warm[1] - cool[1]) * k) + "," +
+          Math.round(cool[2] + (warm[2] - cool[2]) * k) + ",";
+        ctx.strokeStyle = col + (pass ? fade : 0.16 * fade / 0.95) + ")";
+        ctx.beginPath();
+        ctx.moveTo(xs[s0], ys[s0]);
+        for (var q = s0 + 1; q <= s1; q++) ctx.lineTo(xs[q], ys[q]);
+        ctx.stroke();
+      }
     }
-    ctx.strokeStyle = grad;
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
+  }
+  function hexRgb(hex) {
+    var h = hex.replace("#", "");
+    if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+    var n = parseInt(h, 16);
+    return [n >> 16 & 255, n >> 8 & 255, n & 255];
   }
 
   function loop(now) {
@@ -400,7 +411,7 @@
     paledot: ["The pale blue dot", "Le point bleu pâle", "Pale Blue Dot, Voyager 1 and Carl Sagan", "Pale Blue Dot, Voyager 1 et Carl Sagan"],
     boosters: ["More boosters!", "Plus de boosters !", "Kerbal Space Program", "Kerbal Space Program"],
     loop: ["The loop", "La boucle", "Outer Wilds", "Outer Wilds"],
-    climber: ["The climber", "Le grimpeur", "Mount Ikenoyama, above KAGRA", "le mont Ikenoyama, au-dessus de KAGRA"]
+    climber: ["The climber", "Le grimpeur", "Mount Ikenoyama, above KAGRA; click him again: GTA San Andreas", "le mont Ikenoyama, au-dessus de KAGRA ; recliquez dessus : GTA San Andreas"]
   };
   // a window over the page, opened from the footer counter
   var eggsModal = document.createElement("div");
@@ -732,10 +743,111 @@
     document.body.appendChild(pad);
     // lying on the pad: centre of the rotated figure half its length above the pad
     var restY = function () { return footTop() - PAD_H - w * GROW / 2 - h / 2 + 3; };
+    // the page can change height after the fall (resized window, fonts, content opening):
+    // keep the pad, and him once he lies on it, glued to the top of the footer
+    var stick = function () {
+      pad.style.top = (footTop() - PAD_H) + "px";
+      if (fallen.classList.contains("down")) fallen.style.top = restY() + "px";
+    };
+    var watch = "ResizeObserver" in window ? new ResizeObserver(stick) : null;
+    if (watch) watch.observe(document.body);
+    window.addEventListener("resize", stick);
     var land = function () {
       fallen.style.top = restY() + "px";
       fallen.style.transform = "rotate(810deg) scale(" + GROW + ")";
       window.foundEgg("climber", fr() ? "Aïe, pas très sympa…" : "Ouch, not very nice…");
+      // a click on him once he is down: he sighs, gets up and walks off to climb again
+      fallen.classList.add("down");
+      fallen.addEventListener("click", getUp, { once: true });
+    };
+    var getUp = function () {
+      fallen.classList.remove("down");
+      // he gets up: the lying figure is replaced by a standing walker, feet on the pad
+      var cx = parseFloat(fallen.style.left) + w / 2, H = h * GROW, Wd = H * 0.8;
+      var walker = document.createElement("div");
+      walker.className = "fallen-climber walker";
+      // legs and arms swing around the hip and the shoulder once he starts walking
+      var swing = function (deg, cy, dur, phase) {
+        return '<animateTransform attributeName="transform" type="rotate" begin="indefinite" dur="' + dur + 's" repeatCount="indefinite" values="' +
+          (phase * deg) + ' 0 ' + cy + ';' + (-phase * deg) + ' 0 ' + cy + ';' + (phase * deg) + ' 0 ' + cy + '"/>';
+      };
+      // the walking figure, drawn at the scale of the climber (feet at y = 1): backpack, arms, legs, body, head
+      var walkerParts =
+        '<rect x="-3.9" y="-12.2" width="3" height="5.2" rx="1" fill="#ffb454" stroke="none"/>' +
+        '<g><path d="M0 -11 L0 -5.5"/>' + swing(28, -11, 0.5, 1) + '</g>' +
+        '<g><path d="M0 -11 L0 -5.5"/>' + swing(28, -11, 0.5, -1) + '</g>' +
+        '<g><path d="M0 -5 L0 1"/>' + swing(26, -5, 0.5, -1) + '</g>' +
+        '<g><path d="M0 -5 L0 1"/>' + swing(26, -5, 0.5, 1) + '</g>' +
+        '<path d="M0 -12.6 L0.4 -5"/><circle cx="0.4" cy="-15.2" r="2.4" fill="#e8ecf6" stroke="none"/>';
+      walker.innerHTML = '<svg viewBox="-8 -18.5 16 20"><g class="climber-body" fill="none" stroke-width="1.7" stroke-linecap="round">' +
+        walkerParts + '</g></svg>';
+      var standTop = footTop() - PAD_H - H;
+      walker.style.cssText = "left:" + (cx - Wd / 2) + "px;top:" + standTop + "px;width:" + Wd + "px;height:" + H + "px";
+      fallen.remove();
+      document.body.appendChild(walker);
+      var say = document.createElement("div");
+      say.className = "climber-say";
+      say.textContent = fr() ? "Oh flûte, on est reparti." : "Oh shoot, here we go again.";
+      say.style.left = cx + "px";
+      say.style.top = (standTop - 6) + "px";
+      document.body.appendChild(say);
+      var reset = function () {
+        if (watch) watch.disconnect();
+        window.removeEventListener("resize", stick);
+        walker.remove(); say.remove();
+        pad.style.transition = "opacity .6s"; pad.style.opacity = "0";
+        setTimeout(function () { pad.remove(); }, 650);
+        // back at the foot of the cliff, and up he goes again
+        var move = climber.querySelector(".climber-move");
+        move.style.animation = "none";
+        void move.getBoundingClientRect();
+        move.style.animation = "";
+        climber.classList.remove("gone");
+      };
+      if (reduce) { setTimeout(reset, 2500); return; }
+      // after the line, he walks off the pad and out of the screen on the right. Then he comes back
+      // into the KAGRA illustration from its left edge and follows the ridge to the foot of the cliff,
+      // where he starts climbing again.
+      setTimeout(function () {
+        say.style.transition = "opacity .4s"; say.style.opacity = "0";
+        Array.prototype.forEach.call(walker.querySelectorAll("animateTransform"), function (a) { a.beginElement(); });
+        var x0 = parseFloat(walker.style.left), top0 = standTop;
+        var xPad = cx + padW / 2 + 4 - Wd / 2;                 // right edge of the pad
+        var xOut = window.scrollX + document.documentElement.clientWidth + 10; // past the right edge
+        var t1 = (xPad - x0) / 0.12, t2 = t1 + 120, t3 = t2 + (xOut - xPad - 6) / 0.12;
+        var walk = walker.animate([
+          { left: x0 + "px", top: top0 + "px", offset: 0 },
+          { left: xPad + "px", top: top0 + "px", offset: t1 / t3 },
+          { left: (xPad + 6) + "px", top: (top0 + PAD_H) + "px", offset: t2 / t3 },
+          { left: xOut + "px", top: (top0 + PAD_H) + "px", offset: 1 }
+        ], { duration: t3, easing: "linear", fill: "forwards" });
+        // a little bounce at each step, in time with the legs (two steps per leg cycle)
+        var bob = walker.querySelector("svg").animate([
+          { transform: "translateY(0)" }, { transform: "translateY(-1.5px)" }, { transform: "translateY(0)" }
+        ], { duration: 250, iterations: Infinity });
+        walk.onfinish = function () { bob.cancel(); walker.remove(); ridgeWalk(); };
+      }, 2200);
+      // back in the drawing, at its own scale: he walks along the ridge line of the mountain,
+      // from the left edge of the illustration to the foot of the cliff
+      var ridgeWalk = function () {
+        var NS = "http://www.w3.org/2000/svg";
+        var g = document.createElementNS(NS, "g");
+        g.setAttribute("class", "ridge-walker");
+        g.innerHTML = '<g class="climber-body" fill="none" stroke="#e8ecf6" stroke-width="1.7" stroke-linecap="round">' + walkerParts +
+          '<animateMotion dur="9s" fill="freeze" begin="indefinite" path="M-96 172 L0 124 L60 144 L101 131.5"/></g>';
+        climber.parentNode.insertBefore(g, climber);
+        var motion = g.querySelector("animateMotion");
+        Array.prototype.forEach.call(g.querySelectorAll("animateTransform"), function (a) { a.beginElement(); });
+        motion.beginElement();
+        // the illustration's animations pause while it is off screen, so the walk is timed on the
+        // drawing's own clock: he only swaps back to the climber once he has really reached the cliff
+        var art = climber.ownerSVGElement, start = art.getCurrentTime();
+        var check = setInterval(function () {
+          if (art.getCurrentTime() - start < 9) return;
+          clearInterval(check);
+          g.remove(); reset();
+        }, 150);
+      };
     };
     if (reduce) { land(); return; }
     var yEnd = restY();
@@ -789,7 +901,7 @@
     console.log("%cBonjour, curious reader.%c\nThis site hides " + EGGS.length + " secrets." +
       "\nHints: two letters for gravitational waves; the answer to everything; a bookshelf at an engineering school;" +
       " two dots that keep orbiting; a stubborn theme button; a small blue planet; spacecraft that want more boosters; a climber on a Japanese mountain;" +
-      " a 22-minute loop.\nThe cake is a lie.\nYou can reach me at contact@pierrecavalier.fr",
+      " a 22-minute loop.\nYou can reach me at contact@pierrecavalier.fr",
       "font: 600 14px monospace; color: #ffb454", "font: 12px monospace");
   } catch (e) {}
 })();
