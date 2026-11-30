@@ -175,23 +175,28 @@
   // Inspiral (f ~ tau^-3/8, A ~ tau^-1/4), merger, ringdown, one cycle per P seconds.
   // RING_HEAT: the colour of the ringdown fades slower than its amplitude, so the
   // relaxation stays orange for a while after the merger.
-  var P = 8, TC = 0.7 * P, F0 = 1.5, RING = 0.12, RING_HEAT = 0.5, A0 = 0.26;
-  var TAUMIN = 0.006 * TC;
+  // The inspiral stops at TM = TC - TAUMIN (the merger) and the ringdown takes over from there with
+  // the same phase, frequency and amplitude, so the wave never freezes into a flat segment.
+  // RAMP: the inspiral fades in at the start of each cycle instead of jumping out of the flat line.
+  var P = 8, TC = 0.7 * P, F0 = 1.8, RING = 0.12, RING_HEAT = 0.5, A0 = 0.26, RAMP = 0.9;
+  var TAUMIN = 0.004 * TC, TM = TC - TAUMIN;
+  var TMIN = TAUMIN / TC;
+  var FMAX = F0 * Math.pow(TMIN, -3 / 8);
+  var AMAX = Math.min(Math.pow(TMIN, -0.25) * A0, 1);
+  var PH0 = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(TMIN, 5 / 8);
   function heatOf(a) { return Math.min(1, Math.max(0, (a - 0.32) / 0.45)); }
   function chirp(t) {
     var u = ((t % P) + P) % P;
-    if (u < TC) {
-      var tau = Math.max(TC - u, TAUMIN) / TC;
+    if (u < TM) {
+      var tau = (TC - u) / TC;
       var amp = Math.min(Math.pow(tau, -0.25) * A0, 1);
+      var r = Math.min(u / RAMP, 1), w = r * r * (3 - 2 * r);
       var phase = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(tau, 5 / 8);
-      return { h: amp * Math.cos(phase), a: amp, k: heatOf(amp) };
+      return { h: w * amp * Math.cos(phase), a: amp, k: heatOf(amp) };
     }
-    var d = u - TC;
-    var fmax = F0 * Math.pow(TAUMIN / TC, -3 / 8);
-    var aMax = Math.min(Math.pow(TAUMIN / TC, -0.25) * A0, 1);
-    var amp2 = aMax * Math.exp(-d / RING);
-    var ph0 = -2 * Math.PI * F0 * TC * (8 / 5) * Math.pow(TAUMIN / TC, 5 / 8);
-    return { h: amp2 * Math.cos(ph0 + 2 * Math.PI * fmax * d), a: amp2, k: heatOf(aMax * Math.exp(-d / RING_HEAT)) };
+    var d = u - TM;
+    var amp2 = AMAX * Math.exp(-d / RING);
+    return { h: amp2 * Math.cos(PH0 + 2 * Math.PI * FMAX * d), a: amp2, k: heatOf(AMAX * Math.exp(-d / RING_HEAT)) };
   }
   function noise(t) { // smooth deterministic detector noise
     return 0.04 * (Math.sin(t * 37.1) * 0.5 + Math.sin(t * 61.7 + 1.3) * 0.3 + Math.sin(t * 113.3 + 2.1) * 0.2);
