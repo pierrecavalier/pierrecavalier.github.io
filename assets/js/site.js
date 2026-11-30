@@ -420,7 +420,7 @@
     paledot: ["The pale blue dot", "Le point bleu pâle", "Pale Blue Dot, Voyager 1 and Carl Sagan", "Pale Blue Dot, Voyager 1 et Carl Sagan"],
     boosters: ["More boosters!", "Plus de boosters !", "Kerbal Space Program", "Kerbal Space Program"],
     loop: ["The loop", "La boucle", "Outer Wilds", "Outer Wilds"],
-    climber: ["The climber", "Le grimpeur", "Mount Ikenoyama, above KAGRA; click him again: GTA San Andreas", "le mont Ikenoyama, au-dessus de KAGRA ; recliquez dessus : GTA San Andreas"]
+    climber: ["The climber", "Le grimpeur", "Mount Ikenoyama, above KAGRA", "le mont Ikenoyama, au-dessus de KAGRA"]
   };
   // a window over the page, opened from the footer counter
   var eggsModal = document.createElement("div");
