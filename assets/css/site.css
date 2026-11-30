@@ -744,14 +744,23 @@ section { padding: 110px 0; position: relative; }
 .is-hit { border-color: var(--accent) !important; }
 
 /* ---------- Toolbox ---------- */
-.toolbox { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
-@media (max-width: 900px) { .toolbox { grid-template-columns: repeat(2, 1fr); } }
+/* 3 columns on the first row, 2 centred on the second (a 6-track grid, each column spans 2) */
+.toolbox { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; }
+.toolbox > .tool-col { grid-column: span 2; }
+.toolbox > .tool-col:nth-child(4) { grid-column: 2 / span 2; }
+@media (max-width: 900px) {
+  .toolbox { grid-template-columns: repeat(2, 1fr); }
+  .toolbox > .tool-col, .toolbox > .tool-col:nth-child(4) { grid-column: auto; }
+}
 @media (max-width: 520px) { .toolbox { grid-template-columns: 1fr; } }
 .tool-col { padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); }
 .tool-col h3 { font: 500 12px var(--mono); color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 14px; }
 .tool-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .tool-col li { display: flex; align-items: center; gap: 10px; font-size: 15px; }
 .tool-col li img { width: 22px; height: 22px; object-fit: contain; }
+/* maths column: a symbol instead of a logo, in the same 22px box */
+.tool-glyph { flex: none; width: 22px; height: 22px; display: inline-flex; align-items: baseline; justify-content: center; line-height: 22px; font: 600 15px/1 var(--mono); color: var(--accent); }
+.tool-glyph sub { font-size: 9px; }
 /* the LaTeX logo is black: make it light on the dark theme */
 :root:not([data-theme="light"]) .tool-col li img[src$="latex.png"] { filter: invert(.9); }
 .t-logo-round { padding: 2px; }
