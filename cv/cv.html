@@ -30,7 +30,7 @@
   }
   .page {
     width: 210mm; height: 297mm; overflow: hidden;
-    display: grid; grid-template-columns: 66mm 1fr;
+    display: grid; grid-template-columns: 72mm 1fr;
   }
   .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 
@@ -39,15 +39,16 @@
     background: var(--navy);
     background-image: radial-gradient(circle at 20% 0%, #1a2440 0%, rgba(11,16,32,0) 55%);
     color: var(--side-text);
-    padding: 12mm 7mm 10mm 8mm;
+    padding: 12mm 6mm 10mm 6.5mm;
     position: relative;
   }
   .photo {
-    width: 28mm; height: 28mm; border-radius: 50%;
-    margin: 0 auto 6mm; display: block;
+    width: 34mm; height: 34mm; border-radius: 50%;
+    margin: 0 auto 5mm; display: block;
     padding: 1.1mm; background: conic-gradient(var(--accent), var(--cool), var(--accent));
   }
-  .photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 1.2mm solid var(--navy); }
+  .photo .crop { display: block; width: 100%; height: 100%; border-radius: 50%; overflow: hidden; border: 1.2mm solid var(--navy); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.35); transform-origin: 52% 33%; }
   aside h2 {
     font-family: "JetBrains Mono", monospace; font-weight: 500;
     font-size: 8.4pt; letter-spacing: .14em; text-transform: uppercase;
@@ -55,19 +56,22 @@
     display: flex; align-items: center; gap: 2mm;
   }
   aside h2::after { content: ""; flex: 1; height: .3mm; background: rgba(255,180,84,.35); }
-  aside section { margin-bottom: 5mm; }
+  aside section { margin-bottom: 4.4mm; }
   .contact li { list-style: none; font-size: 8.6pt; line-height: 1.75; display: flex; gap: 2.2mm; align-items: center; }
   .contact .ic { color: var(--accent); width: 3.2mm; text-align: center; font-size: 8pt; }
   .contact a { color: var(--side-text); text-decoration: none; }
-  .skill { margin-bottom: 2.2mm; }
+  .skill { margin-bottom: 1.9mm; }
   .skill h3 { font-size: 8.6pt; font-weight: 600; color: #fff; margin-bottom: 1.2mm; }
-  .chips { display: flex; flex-wrap: wrap; gap: 1mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: .8mm; }
+  .chips.two { display: grid; grid-template-columns: 1fr 1fr; }
+  .chips.two .wide { grid-column: span 2; justify-self: start; }
+  .chips.two span { text-align: center; white-space: nowrap; padding-left: .7mm; padding-right: .7mm; }
   .chips span {
     font-family: "JetBrains Mono", monospace; font-size: 6.9pt; line-height: 1;
-    padding: 1mm 1.6mm; border-radius: 1mm;
+    padding: .85mm 1.4mm; border-radius: 1mm;
     background: rgba(124,196,255,.10); color: #cfe6ff; border: .25mm solid rgba(124,196,255,.22);
   }
-  .langs li, .hobbies li { list-style: none; font-size: 8.4pt; line-height: 1.45; margin-bottom: 1.4mm; }
+  .langs li, .hobbies li { list-style: none; font-size: 8.4pt; line-height: 1.45; margin-bottom: 1mm; }
   .langs b, .hobbies b { color: #fff; font-weight: 600; }
   .langs .lvl { font-family: "JetBrains Mono", monospace; font-size: 7.4pt; color: var(--accent); margin-left: 1mm; }
   .hobbies span { color: var(--side-muted); }
@@ -117,7 +121,7 @@
 <body>
 <div class="page">
   <aside>
-    <div class="photo"><img src="../assets/imgs/me.jpg" alt="Pierre Cavalier"></div>
+    <div class="photo"><span class="crop"><img src="../assets/imgs/me.jpg" alt="Pierre Cavalier"></span></div>
 
     <section class="contact">
       <h2>Contact</h2>
@@ -132,12 +136,13 @@
 
     <section>
       <h2>Compétences</h2>
-      <div class="skill"><h3>ML &amp; deep learning</h3><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>XGBoost</span><span>CNN · RNN</span><span>séries temporelles</span><span>non supervisé</span><span>graphes</span></div></div>
-      <div class="skill"><h3>IA générative</h3><div class="chips"><span>RAG local</span><span>ChromaDB</span><span>agents LLM</span><span>ReAct · MCP</span><span>SAM 2.1</span><span>DINOv2</span></div></div>
-      <div class="skill"><h3>Traitement du signal</h3><div class="chips"><span>FFT</span><span>PSD · CSD</span><span>filtrage</span><span>décimation</span><span>TDI</span><span>matched filtering</span></div></div>
-      <div class="skill"><h3>Calcul scientifique</h3><div class="chips"><span>NumPy</span><span>SciPy</span><span>SymPy</span><span>pandas</span><span>Astropy</span><span>GWpy</span><span>PyCBC</span></div></div>
-      <div class="skill"><h3>Façon de travailler</h3><div class="chips"><span>travail en équipe</span><span>collaboration internationale</span><span>autonomie</span><span>pédagogie</span><span>rigueur</span></div></div>
-      <div class="skill"><h3>Langages &amp; outils</h3><div class="chips"><span>Python</span><span>C++</span><span>R</span><span>SQL</span><span>Git</span><span>Linux</span><span>Bash</span><span>Docker</span><span>Spark</span><span>LaTeX</span></div></div>
+      <div class="skill"><h3>Maths &amp; statistiques</h3><div class="chips two"><span>tests d'hypothèse</span><span>régression · GLM</span><span>max. vraisemblance</span><span>Lasso · Ridge</span><span>chaînes de Markov</span><span>proc. gaussiens</span><span class="wide">processus stochastiques</span></div></div>
+      <div class="skill"><h3>ML &amp; deep learning</h3><div class="chips"><span>séries temporelles</span><span>non supervisé</span><span>graphes</span><span>scikit-learn</span><span>XGBoost</span><span>PyTorch</span><span>TensorFlow</span><span>CNN · RNN</span></div></div>
+      <div class="skill"><h3>IA générative</h3><div class="chips"><span>agents LLM</span><span>RAG local</span><span>ReAct · MCP</span><span>ChromaDB</span><span>SAM 2.1</span><span>DINOv2</span></div></div>
+      <div class="skill"><h3>Traitement du signal</h3><div class="chips"><span>filtrage</span><span>FFT</span><span>décimation</span><span>TDI</span><span>PSD · CSD</span><span>matched filtering</span></div></div>
+      <div class="skill"><h3>Calcul scientifique</h3><div class="chips"><span>NumPy</span><span>pandas</span><span>SciPy</span><span>SymPy</span><span>Astropy</span><span>GWpy</span><span>PyCBC</span></div></div>
+      <div class="skill"><h3>Façon de travailler</h3><div class="chips"><span>collaboration internationale</span><span>rigueur</span><span>travail en équipe</span><span>autonomie</span><span>pédagogie</span></div></div>
+      <div class="skill"><h3>Langages &amp; outils</h3><div class="chips"><span>LaTeX</span><span>Git</span><span>Linux</span><span>Bash</span><span>SQL</span><span>Python</span><span>R</span><span>C++</span></div></div>
     </section>
 
     <section class="langs">
@@ -206,8 +211,6 @@
 
     <h2>Formation</h2>
     <div class="edu">
-      <span class="date">2026</span>
-      <div><h3>École CNRS AISSAI LaboBots</h3><p>IA générative : RAG local, agents LLM</p></div>
       <span class="date">2022 - 2024</span>
       <div><h3>Master Mathématiques &amp; Intelligence Artificielle</h3><p>Université Paris-Saclay · mention bien · cours mutualisés avec CentraleSupélec, Polytechnique et le master MVA</p></div>
       <span class="date">2021 - 2022</span>
