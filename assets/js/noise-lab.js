@@ -240,7 +240,7 @@
     g.beginPath();
     cur.forEach(function (v, k2) { if (k2) g.lineTo(Xk(k2), Y(v)); else g.moveTo(Xk(k2), Y(v)); });
     g.strokeStyle = col.res; g.lineWidth = 2; g.stroke();
-    txt(g, tr("error PSD (log)", "PSD de l'erreur (log)"), x0, 214, col.res);
+    txt(g, w < 480 ? tr("error PSD", "PSD erreur") : tr("error PSD (log)", "PSD de l'erreur (log)"), x0, 214, col.res);
     txt(g, "f →", x1 - 2, yb - 4, col.txt, "right");
   }
 
@@ -258,6 +258,7 @@
     active = i;
     views.forEach(function (v) { v.hidden = +v.getAttribute("data-view") !== i; });
     tabs.forEach(function (b) { b.setAttribute("aria-selected", +b.getAttribute("data-view") === i); });
+    size(); /* on phones hidden views take no space, so canvases are sized once shown */
     if (reduce) still();
   }
   tabs.forEach(function (b, k) {

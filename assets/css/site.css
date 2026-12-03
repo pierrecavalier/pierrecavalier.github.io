@@ -879,6 +879,10 @@ html.intro body::before { /* covers the page until the intro canvas is in place 
 .noise figcaption { font-size: 14px; line-height: 1.55; color: #a3adc4; }
 @media (max-width: 820px) {
   .feat-media.lisa-art { aspect-ratio: auto; }
-  .lisa-const { min-height: 420px; }
+  /* on phones: only the shown view takes space, and the constellation sits square under the tabs (no side crop) */
+  .lisa-view[hidden] { display: none; }
+  .lisa-const { grid-area: 2 / 1; min-height: 0; aspect-ratio: 1 / 1; }
+  .lisa-tabs { padding: 12px 12px 6px; gap: 8px; }
+  .lisa-tabs button { font-size: 11px; padding: 4px 9px; }
   .noise { padding: 4px 16px 18px; }
 }
