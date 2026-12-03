@@ -43,7 +43,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261130d">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261203e">
   <script>
     /* apply saved theme before paint to avoid a flash */
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -334,7 +334,19 @@
            - swap the <svg> in .feat-media for <img src="assets/imgs/lisa-gui.png" alt="" loading="lazy"> (wide screenshot, ~1600x900)
            - replace the "private" span in .links with a link to the repository. -->
       <article class="feat feat-now reveal" id="proj-lisa" data-skills="signal astro" data-team="team">
-        <div class="feat-media lisa-art" aria-hidden="true">
+        <div class="feat-media lisa-art" id="noise-lab">
+          <!-- 5 views: the constellation, then the four noise terms added to lisamodels (drawn by assets/js/noise-lab.js, illustrations, not to scale) -->
+          <div class="lisa-tabs" role="tablist" aria-label="LISA">
+            <button type="button" role="tab" data-view="0" aria-selected="true"><span data-l="en">LISA experiment</span><span data-l="fr">Expérience LISA</span></button>
+            <div class="lisa-tabs-group" role="presentation">
+              <span class="lisa-tabs-label" aria-hidden="true"><span data-l="en">Modelled noise</span><span data-l="fr">Bruits modélisés</span></span>
+              <button type="button" role="tab" data-view="1" aria-selected="false">1 · Mismatch</button>
+              <button type="button" role="tab" data-view="2" aria-selected="false">2 · <span data-l="en">Filtering</span><span data-l="fr">Filtrage</span></button>
+              <button type="button" role="tab" data-view="3" aria-selected="false">3 · <span data-l="en">Decimation</span><span data-l="fr">Décimation</span></button>
+              <button type="button" role="tab" data-view="4" aria-selected="false">4 · Interpolation</button>
+            </div>
+          </div>
+          <div class="lisa-view lisa-const" data-view="0" aria-hidden="true">
           <svg viewBox="-90 -90 580 580" preserveAspectRatio="xMidYMid slice">
             <defs>
               <radialGradient id="sun" cx="0" cy="1" r="1"><stop offset="0" stop-color="#ffd58a" stop-opacity=".5"/><stop offset=".4" stop-color="#ffb454" stop-opacity=".1"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
@@ -371,6 +383,31 @@
             </g>
             <text x="-20" y="382" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="en">LISA constellation · illustration</text><text x="-20" y="382" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="fr">constellation LISA · illustration</text><text x="-20" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">LISA trails Earth by ~50 million km · not to scale</text><text x="-20" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">LISA suit la Terre à ~50 millions de km · pas à l'échelle</text>
           </svg>
+          </div>
+          <figure class="noise lisa-view" data-view="1" hidden>
+            <h4>1 · Armlength mismatch</h4>
+            <canvas data-noise="mismatch" aria-hidden="true"></canvas>
+            <label class="noise-ctl"><span data-l="en">Arm length variation</span><span data-l="fr">Variation de L</span><input type="range" id="nz-mis" min="0" max="15" step="1" value="8"><output>8 %</output></label>
+            <figcaption><span data-l="en">LISA's arms change length over time. TDI combines measurements taken at different times, so it uses the same arm at t and at t + ΔT: the two lengths no longer match, and some laser noise leaks through.</span><span data-l="fr">Les bras de LISA changent de longueur au cours du temps. La TDI combine des mesures prises à des instants différents : elle utilise le même bras en t et en t + ΔT, les deux longueurs ne coïncident plus et une partie du bruit laser passe.</span></figcaption>
+          </figure>
+          <figure class="noise lisa-view" data-view="2" hidden>
+            <h4>2 · Flexing-filtering</h4>
+            <canvas data-noise="flexing" aria-hidden="true"></canvas>
+            <label class="noise-ctl"><span data-l="en">Arm flexing</span><span data-l="fr">Flexion des bras</span><input type="range" id="nz-flex" min="0" max="30" step="1" value="15"><output>15 %</output></label>
+            <figcaption><span data-l="en">D is a delay (the light travel time along the arm), F the filter applied on board. With a fixed arm, filtering then delaying gives the same result as delaying then filtering. With a flexing arm the order matters, and the commutator [F, D] leaves residual noise.</span><span data-l="fr">D est un délai (le temps de trajet de la lumière le long du bras), F le filtre appliqué à bord. Avec un bras fixe, filtrer puis retarder donne le même résultat que retarder puis filtrer. Quand le bras fléchit, l'ordre compte, et le commutateur [F, D] laisse un bruit résiduel.</span></figcaption>
+          </figure>
+          <figure class="noise lisa-view" data-view="3" hidden>
+            <h4>3 · <span data-l="en">Decimation</span><span data-l="fr">Décimation</span></h4>
+            <canvas data-noise="decimation" aria-hidden="true"></canvas>
+            <label class="noise-ctl"><span data-l="en">Decimation factor M</span><span data-l="fr">Facteur de décimation M</span><input type="range" id="nz-dec" min="2" max="6" step="1" value="4"><output>4</output></label>
+            <figcaption><span data-l="en">S keeps one sample in M. Delaying then decimating does not give the same samples as decimating then delaying, because the delayed point must then be rebuilt from the coarse grid. The difference is the commutator [S, D]. The anti-aliasing filter is always applied on board, and this term remains a limiting factor in the PSD.</span><span data-l="fr">S garde un échantillon sur M. Retarder puis décimer ne donne pas les mêmes échantillons que décimer puis retarder, car le point retardé doit alors être reconstruit à partir de la grille grossière. La différence est le commutateur [S, D]. Le filtre anti-repliement est toujours appliqué à bord, et ce terme reste un facteur limitant dans la PSD.</span></figcaption>
+          </figure>
+          <figure class="noise lisa-view" data-view="4" hidden>
+            <h4>4 · Interpolation</h4>
+            <canvas data-noise="interp" aria-hidden="true"></canvas>
+            <label class="noise-ctl"><span data-l="en">Lagrange order</span><span data-l="fr">Ordre de Lagrange</span><input type="range" id="nz-lag" min="1" max="4" step="1" value="2"><output>4 pts</output></label>
+            <figcaption><span data-l="en">The beam received at time t left the distant spacecraft at t − L/c, about 8.3 s earlier (not to scale in the animation). The laser phase is only known at the sampling times, so its value at t − L/c has to be interpolated from neighbouring samples. More points, less error, above all at low frequency.</span><span data-l="fr">Le faisceau reçu à l'instant t a quitté le satellite distant en t − L/c, environ 8,3 s plus tôt (pas à l'échelle sur l'animation). La phase laser n'est connue qu'aux instants d'échantillonnage : sa valeur en t − L/c doit être interpolée à partir des échantillons voisins. Plus de points, moins d'erreur, surtout à basse fréquence.</span></figcaption>
+          </figure>
         </div>
         <div class="feat-body">
           <div class="feat-ctx">LISA · <span data-l="en">Paris Observatory - PSL</span><span data-l="fr">Observatoire de Paris - PSL</span> · 2026</div>
@@ -946,5 +983,6 @@
 <script data-goatcounter="https://pierrecavalier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/intro.js?v=20261129i"></script>
 <script src="assets/js/site.js?v=20261130e"></script>
+<script src="assets/js/noise-lab.js?v=20261203g"></script>
 </body>
 </html>
