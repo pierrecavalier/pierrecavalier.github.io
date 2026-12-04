@@ -303,15 +303,36 @@
       if (tx(k) >= 8) dot(g, tx(k), yb - ab * Yc(k), 3.5, col.las);
       if (tx(k + eps) >= 8 && tx(k + eps) <= xe) dot(g, tx(k + eps), yb - ab * Bc(k + eps), 3.5, col.cool);
     }
-    /* the gap, where it is largest near the right of the graph */
-    var pk = -1, best = 0;
-    for (var p = Math.round(xe * 0.55); p < xe - 30; p += 2) {
-      var tt = tn - (xe - p) / pT, d = Math.abs(Yc(tt) - Bc(tt)); if (d > best) { best = d; pk = p; }
-    }
-    if (pk >= 0 && best * ab > 2) {
-      var tq = tn - (xe - pk) / pT, y1 = yb - ab * Yc(tq), y2 = yb - ab * Bc(tq);
+    /* the gap, on the antinodes of the error (where yellow and blue are furthest apart), never on a node.
+       The antinodes belong to the signal: they scroll with the curves and only drift slowly with the
+       delay, so a bar enters at the right of the signal and lives while it scrolls left. It vanishes as
+       soon as the delay reaches a whole number of steps (the two orders then agree everywhere), and bars
+       come back only from the right once the delay moves on */
+    var xin = xe - 40, tL = tn - (xe - 20) / pT, tR = tn - (xe - xin) / pT, hs = 0.05;
+    function nearInt(t) { var d = 3.5 + 0.62 * Math.sin(0.1 * t), e = d - Math.floor(d); return Math.min(e, 1 - e) < 0.02; }
+    function ae(t) { return Math.abs(Yc(t) - Bc(t)); }
+    /* largest gap the current delay allows: small local bumps of a mix of waves are not antinodes */
+    var env = 0;
+    for (var iw = 0; iw < waves.length; iw++) env += 2 * waves[iw].a * Math.abs(Math.sin(Math.PI * Math.round(waves[iw].f) * dT));
+    /* scan on a grid fixed in signal time (so the found maxima do not jitter), refined by a parabola */
+    for (var ts0 = Math.floor(tL / hs) * hs; ts0 <= tR; ts0 += hs) {
+      var a0 = ae(ts0 - hs), a1 = ae(ts0), a2 = ae(ts0 + hs);
+      if (!(a1 > a0 && a1 >= a2) || a1 < 0.3 * env) continue;
+      var den = a0 - 2 * a1 + a2, tm = ts0 + (den < 0 ? 0.5 * hs * (a0 - a2) / den : 0), pk = tx(tm);
+      if (pk < 20 || pk > xin) continue;
+      if (!settle) {
+        /* time at which this antinode reached the entry point on the right, then the delay since then */
+        var tb = (tm + (xe - xin) / pT) * M / 2.4, hit = false;
+        for (var ts = tb; ts < T; ts += 0.1) if (nearInt(ts)) { hit = true; break; }
+        if (hit || nearInt(T)) continue;
+      }
+      var y1 = yb - ab * Yc(tm), y2 = yb - ab * Bc(tm);
+      if (Math.abs(y1 - y2) < 2) continue;
+      /* fade in over the first 20 px after the entry point */
+      g.globalAlpha = Math.min(1, (xin - pk) / 20);
       g.lineCap = "round"; seg(g, pk, y1, pk, y2, col.err, 3); g.lineCap = "butt";
       txt(g, tr("gap", "écart"), pk + 7, (y1 + y2) / 2 + 4, col.err);
+      g.globalAlpha = 1;
     }
 
     /* 3. the error, and why it comes and goes: the delay against the grid step */
