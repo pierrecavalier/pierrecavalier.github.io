@@ -970,4 +970,51 @@
     vModal.addEventListener("click", function (e) { if (e.target === vModal) closeVideo(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVideo(); });
   }
+
+  /* KAGRA: the drawing is cropped to fill its box (how much depends on the card's height), so the
+     noise-spectrum inset is moved, on load and on resize, to the visible top-right corner,
+     and the dashed "wires vibrate" link follows it */
+  var kSvg = document.querySelector(".kagra-art svg");
+  if (kSvg) {
+    var kInset = kSvg.querySelector(".psd-inset"), kLink = kSvg.querySelector(".violin-link path"), kMoon = kSvg.querySelector(".moon"), kWaves = kSvg.querySelectorAll(".ripples circle");
+    var pinInset = function () {
+      /* taller than wide: show the whole drawing, bottom-aligned, with extra sky on top; otherwise fill and crop */
+      var r = kSvg.getBoundingClientRect();
+      kSvg.setAttribute("preserveAspectRatio", r.height > r.width * 1.02 ? "xMidYMax meet" : "xMidYMid slice");
+      var m = kSvg.getScreenCTM();
+      if (!m || !r.width || !kInset) return;
+      var p = kSvg.createSVGPoint(); p.x = r.right - 12; p.y = r.top + 12;
+      var q = p.matrixTransform(m.inverse());
+      var dx = q.x - 448, dy = q.y + 8;  /* the inset is drawn at x 248..448, y -8..96 */
+      kInset.setAttribute("transform", "translate(" + dx.toFixed(1) + " " + dy.toFixed(1) + ")");
+      /* the gravitational waves come from the visible top-left corner */
+      p.x = r.left; p.y = r.top; q = p.matrixTransform(m.inverse());
+      for (var w = 0; w < kWaves.length; w++) { kWaves[w].setAttribute("cx", q.x.toFixed(1)); kWaves[w].setAttribute("cy", q.y.toFixed(1)); }
+      /* the Moon: top-left corner, under the illustration title */
+      if (kMoon) { p.x = r.left + 36; p.y = r.top + 66; q = p.matrixTransform(m.inverse()); kMoon.setAttribute("transform", "translate(" + q.x.toFixed(1) + " " + q.y.toFixed(1) + ")"); }
+      if (kLink) kLink.setAttribute("d", "M392 300 C 430 230, " + (420 + dx / 2).toFixed(1) + " " + (130 + dy / 2).toFixed(1) + ", " + (380 + dx).toFixed(1) + " " + (96 + dy).toFixed(1));
+    };
+    pinInset();
+    if ("ResizeObserver" in window) new ResizeObserver(pinInset).observe(kSvg);
+    else window.addEventListener("resize", pinInset);
+  }
+
+  /* Fink: the drawing is top-aligned; when the card is taller than it, move the similarity graph
+     down into the free space (the alerts fly to the same new places through --gy) */
+  var fSvg = document.querySelector(".fink-art svg");
+  if (fSvg) {
+    var fGraph = fSvg.querySelector(".graph"), fStream = fSvg.querySelector(".stream");
+    var dropGraph = function () {
+      var m = fSvg.getScreenCTM(), r = fSvg.getBoundingClientRect();
+      if (!m || !r.height || !fGraph) return;
+      var p = fSvg.createSVGPoint(); p.x = r.left; p.y = r.bottom;
+      var extra = p.matrixTransform(m.inverse()).y - 410;  /* the drawing ends at y = 410 */
+      var gy = Math.max(0, Math.min(70, extra * 0.6));
+      fGraph.setAttribute("transform", "translate(0 " + gy.toFixed(1) + ")");
+      if (fStream) fStream.style.setProperty("--gy", gy.toFixed(1) + "px");
+    };
+    dropGraph();
+    if ("ResizeObserver" in window) new ResizeObserver(dropGraph).observe(fSvg);
+    else window.addEventListener("resize", dropGraph);
+  }
 })();

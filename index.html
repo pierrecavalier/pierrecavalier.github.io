@@ -43,7 +43,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261204a">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261205a">
   <script>
     /* apply saved theme before paint to avoid a flash */
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -347,6 +347,7 @@
             </div>
           </div>
           <div class="lisa-view lisa-const" data-view="0" aria-hidden="true">
+          <span class="ill-tag bl"><span data-l="en">LISA constellation · illustration</span><span data-l="fr">constellation LISA · illustration</span><small><span data-l="en">LISA trails Earth by ~50 million km · not to scale</span><span data-l="fr">LISA suit la Terre à ~50 millions de km · pas à l'échelle</span></small></span>
           <svg viewBox="-90 -90 580 580" preserveAspectRatio="xMidYMid slice">
             <defs>
               <radialGradient id="sun" cx="0" cy="1" r="1"><stop offset="0" stop-color="#ffd58a" stop-opacity=".5"/><stop offset=".4" stop-color="#ffb454" stop-opacity=".1"/><stop offset="1" stop-color="#ffb454" stop-opacity="0"/></radialGradient>
@@ -355,7 +356,7 @@
             <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
             <rect x="-90" y="-90" width="580" height="580" fill="url(#sun)"/>
             <g fill="#fff" opacity=".7">
-              <circle cx="40" cy="40" r=".9"/><circle cx="330" cy="30" r="1.2"/><circle cx="370" cy="160" r=".8"/><circle cx="300" cy="370" r="1"/><circle cx="150" cy="60" r=".7"/><circle cx="380" cy="330" r=".9"/><circle cx="90" cy="150" r=".7"/><circle cx="230" cy="20" r=".6"/><circle cx="-50" cy="-40" r=".8"/><circle cx="440" cy="60" r="1"/><circle cx="460" cy="420" r=".7"/><circle cx="-60" cy="120" r=".6"/><circle cx="120" cy="-60" r=".9"/><circle cx="420" cy="470" r=".8"/><circle cx="20" cy="460" r=".6"/><circle cx="330" cy="-70" r=".7"/><circle cx="355" cy="250" r=".6"/><circle cx="60" cy="250" r=".6"/><circle cx="200" cy="110" r=".5"/><circle cx="270" cy="90" r=".6"/>
+              <circle cx="40" cy="40" r=".9"/><circle cx="330" cy="30" r="1.2"/><circle cx="370" cy="160" r=".8"/><circle cx="300" cy="370" r="1"/><circle cx="150" cy="60" r=".7"/><circle cx="380" cy="330" r=".9"/><circle cx="90" cy="150" r=".7"/><circle cx="230" cy="20" r=".6"/><circle cx="-50" cy="-40" r=".8"/><circle cx="440" cy="60" r="1"/><circle cx="460" cy="420" r=".7"/><circle cx="-60" cy="120" r=".6"/><circle cx="120" cy="-60" r=".9"/><circle cx="420" cy="470" r=".8"/><circle cx="330" cy="-70" r=".7"/><circle cx="355" cy="250" r=".6"/><circle cx="60" cy="250" r=".6"/><circle cx="200" cy="110" r=".5"/><circle cx="270" cy="90" r=".6"/>
             </g>
             <!-- Earth's orbit around the Sun (bottom-left, off-canvas) -->
             <circle cx="-60" cy="460" r="405" fill="none" stroke="#7cc4ff" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="4 6"/>
@@ -381,32 +382,32 @@
             </g>
             <text x="279" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="en">2.5 million km</text><text x="279" y="275" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad" data-l="fr">2,5 millions de km</text>
             </g>
-            <text x="-20" y="382" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="en">LISA constellation · illustration</text><text x="-20" y="382" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="fr">constellation LISA · illustration</text><text x="-20" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">LISA trails Earth by ~50 million km · not to scale</text><text x="-20" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">LISA suit la Terre à ~50 millions de km · pas à l'échelle</text>
           </svg>
           </div>
           <figure class="noise lisa-view" data-view="1" hidden>
             <h4>1 · Armlength mismatch</h4>
             <canvas data-noise="mismatch" aria-hidden="true"></canvas>
-            <label class="noise-ctl"><span data-l="en">Arm length variation</span><span data-l="fr">Variation de L</span><input type="range" id="nz-mis" min="0" max="15" step="1" value="8"><output>8 %</output></label>
-            <figcaption><span data-l="en">LISA's arms change length over time. TDI combines measurements taken at different times, so it uses the same arm at t and at t + ΔT: the two lengths no longer match, and some laser noise leaks through.</span><span data-l="fr">Les bras de LISA changent de longueur au cours du temps. La TDI combine des mesures prises à des instants différents : elle utilise le même bras en t et en t + ΔT, les deux longueurs ne coïncident plus et une partie du bruit laser passe.</span></figcaption>
+            <label class="noise-ctl"><span data-l="en">Arm length variation</span><span data-l="fr">Variation de L</span><input type="range" id="nz-mis" min="0" max="20" step="1" value="10"><output>10 %</output></label>
+            <figcaption><span data-l="en">Time Delay Interferometry (TDI) builds two virtual beams from the same laser: one does a round trip in arm 1 then arm 2, the other in arm 2 then arm 1. Same arms, so the same distance and the laser noise cancels… except that the arms change length in the meantime: each arm is crossed at two different times, the paths differ by δ and some laser noise leaks through.</span><span data-l="fr">La Time Delay Interferometry (TDI) construit deux faisceaux virtuels issus du même laser : l'un fait un aller-retour dans le bras 1 puis dans le bras 2, l'autre dans le bras 2 puis dans le bras 1. Mêmes bras, donc même distance et le bruit laser s'annule… sauf que les bras changent de longueur entre-temps : chaque bras est parcouru à deux instants différents, les chemins diffèrent de δ et une partie du bruit laser passe.</span></figcaption>
           </figure>
           <figure class="noise lisa-view" data-view="2" hidden>
             <h4>2 · Flexing-filtering</h4>
             <canvas data-noise="flexing" aria-hidden="true"></canvas>
             <label class="noise-ctl"><span data-l="en">Arm flexing</span><span data-l="fr">Flexion des bras</span><input type="range" id="nz-flex" min="0" max="30" step="1" value="15"><output>15 %</output></label>
-            <figcaption><span data-l="en">D is a delay (the light travel time along the arm), F the filter applied on board. With a fixed arm, filtering then delaying gives the same result as delaying then filtering. With a flexing arm the order matters, and the commutator [F, D] leaves residual noise.</span><span data-l="fr">D est un délai (le temps de trajet de la lumière le long du bras), F le filtre appliqué à bord. Avec un bras fixe, filtrer puis retarder donne le même résultat que retarder puis filtrer. Quand le bras fléchit, l'ordre compte, et le commutateur [F, D] laisse un bruit résiduel.</span></figcaption>
+            <figcaption><span data-l="en">D is a delay (the light travel time along the arm), F the filter applied on board. With a fixed arm, filtering then delaying gives the same result as delaying then filtering. With a flexing arm the two orders no longer give the same result, and the difference leaves a residual.</span><span data-l="fr">D est un délai (le temps de trajet de la lumière le long du bras), F le filtre appliqué à bord. Avec un bras fixe, filtrer puis retarder donne le même résultat que retarder puis filtrer. Quand le bras fléchit, les deux ordres ne donnent plus le même résultat, et la différence laisse un résidu.</span></figcaption>
           </figure>
           <figure class="noise lisa-view" data-view="3" hidden>
             <h4>3 · <span data-l="en">Decimation</span><span data-l="fr">Décimation</span></h4>
             <canvas data-noise="decimation" aria-hidden="true"></canvas>
-            <label class="noise-ctl"><span data-l="en">Decimation factor M</span><span data-l="fr">Facteur de décimation M</span><input type="range" id="nz-dec" min="2" max="6" step="1" value="4"><output>4</output></label>
-            <figcaption><span data-l="en">S keeps one sample in M. Delaying then decimating does not give the same samples as decimating then delaying, because the delayed point must then be rebuilt from the coarse grid. The difference is the commutator [S, D]. The anti-aliasing filter is always applied on board, and this term remains a limiting factor in the PSD.</span><span data-l="fr">S garde un échantillon sur M. Retarder puis décimer ne donne pas les mêmes échantillons que décimer puis retarder, car le point retardé doit alors être reconstruit à partir de la grille grossière. La différence est le commutateur [S, D]. Le filtre anti-repliement est toujours appliqué à bord, et ce terme reste un facteur limitant dans la PSD.</span></figcaption>
+            <label class="noise-ctl"><span data-l="en">Decimation factor</span><span data-l="fr">Facteur de décimation</span><input type="range" id="nz-dec" min="2" max="8" step="1" value="4"><output>M = 4</output></label>
+            <label class="noise-ctl"><span data-l="en">Filter leak</span><span data-l="fr">Fuite du filtre</span><input type="range" id="nz-leak" min="0" max="100" step="5" value="40"><output>40 %</output></label>
+            <figcaption><span data-l="en">Two operations act on the laser signal: a delay (the light travel time along the arm) and a decimation, which keeps only one point in M to lighten the data. Both orders should give the same result. Yellow: the signal is delayed, then the points falling on the grid are kept. Blue: the points on the grid are kept, then delayed, so they no longer fall on the grid. The two orders do not read the signal at the same instants. The filter applied before decimating always lets a little fast wiggle through, and read so rarely that wiggle looks like a slow wave, which is not the same in both orders: the curves come apart and leave an error. It vanishes only when the delay is a whole number of grid steps; as the delay drifts, the error comes and goes. It grows with the filter leak and with M: the more points are dropped, the more fast wiggles fold back.</span><span data-l="fr">Deux opérations agissent sur le signal laser : un délai (le temps de trajet de la lumière le long du bras) et une décimation, qui ne garde qu'un point sur M pour alléger les données. Les deux ordres devraient donner le même résultat. En jaune, on retarde le signal, puis on garde les points qui tombent sur la grille. En bleu, on garde les points de la grille, puis on les retarde : ils ne tombent plus sur la grille. Les deux ordres ne lisent donc pas le signal aux mêmes instants. Le filtre appliqué avant la décimation laisse toujours passer une petite oscillation rapide ; lue si rarement, elle ressemble à une onde lente, qui n'est pas la même dans les deux ordres : les courbes se séparent et laissent une erreur. Elle ne disparaît que si le délai est un nombre entier de pas de la grille ; comme le délai varie, l'erreur va et vient, et elle grandit avec la fuite du filtre et avec M : plus on jette de points, plus il y a d'oscillations rapides qui se replient.</span></figcaption>
           </figure>
           <figure class="noise lisa-view" data-view="4" hidden>
             <h4>4 · Interpolation</h4>
             <canvas data-noise="interp" aria-hidden="true"></canvas>
             <label class="noise-ctl"><span data-l="en">Lagrange order</span><span data-l="fr">Ordre de Lagrange</span><input type="range" id="nz-lag" min="1" max="4" step="1" value="2"><output>4 pts</output></label>
-            <figcaption><span data-l="en">The beam received at time t left the distant spacecraft at t − L/c, about 8.3 s earlier (not to scale in the animation). The laser phase is only known at the sampling times, so its value at t − L/c has to be interpolated from neighbouring samples. More points, less error, above all at low frequency.</span><span data-l="fr">Le faisceau reçu à l'instant t a quitté le satellite distant en t − L/c, environ 8,3 s plus tôt (pas à l'échelle sur l'animation). La phase laser n'est connue qu'aux instants d'échantillonnage : sa valeur en t − L/c doit être interpolée à partir des échantillons voisins. Plus de points, moins d'erreur, surtout à basse fréquence.</span></figcaption>
+            <figcaption><span data-l="en">The beam received at time t left the distant spacecraft at t − L/c, about 8.3 s earlier (not to scale in the animation). The laser phase is only known at the sampling times, so its value at t − L/c has to be interpolated from neighbouring samples. More points, less error.</span><span data-l="fr">Le faisceau reçu à l'instant t a quitté le satellite distant en t − L/c, environ 8,3 s plus tôt (pas à l'échelle sur l'animation). La phase laser n'est connue qu'aux instants d'échantillonnage : sa valeur en t − L/c doit être interpolée à partir des échantillons voisins. Plus de points, moins d'erreur.</span></figcaption>
           </figure>
         </div>
         <div class="feat-body">
@@ -423,12 +424,15 @@
       <!-- KAGRA -->
       <article class="feat reveal" id="proj-kagra" data-skills="dl pytorch signal astro" data-team="solo">
         <div class="feat-media kagra-art" aria-hidden="true">
+          <span class="ill-tag"><span data-l="en">KAGRA · underground · illustration</span><span data-l="fr">KAGRA · souterrain · illustration</span></span>
           <svg viewBox="-90 -90 580 580" preserveAspectRatio="xMidYMid slice">
             <defs>
               <linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18223a"/><stop offset="1" stop-color="#090d18"/></linearGradient>
               <linearGradient id="sapphire" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfeaff"/><stop offset="1" stop-color="#5aa6e6"/></linearGradient>
             </defs>
-            <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
+            <rect x="-90" y="-400" width="580" height="890" fill="#060912"/>
+            <!-- extra sky above the frame, shown when the card is taller than wide -->
+            <g fill="#fff" opacity=".6"><circle cx="-60" cy="-120" r=".7"/><circle cx="40" cy="-160" r=".9"/><circle cx="150" cy="-110" r=".6"/><circle cx="260" cy="-180" r=".8"/><circle cx="380" cy="-130" r=".7"/><circle cx="450" cy="-200" r=".6"/><circle cx="-20" cy="-210" r=".6"/><circle cx="320" cy="-100" r=".5"/></g>
             <g fill="#fff" opacity=".7">
               <circle cx="-40" cy="-30" r=".8"/><circle cx="30" cy="10" r="1.1"/><circle cx="120" cy="-50" r=".7"/><circle cx="200" cy="20" r=".9"/><circle cx="-70" cy="60" r=".6"/><circle cx="90" cy="70" r=".6"/><circle cx="170" cy="-10" r=".5"/><circle cx="230" cy="-70" r=".8"/><circle cx="-10" cy="100" r=".7"/><circle cx="460" cy="-60" r=".7"/><circle cx="470" cy="130" r=".6"/>
             </g>
@@ -439,7 +443,7 @@
             <!-- Mount Ikenoyama, with the detector underground -->
             <path d="M-90 170 L0 125 L60 145 L104 132 L110 76 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150 L490 490 L-90 490 Z" fill="url(#mtn)"/>
             <path d="M-90 170 L0 125 L60 145 L104 132 L110 76 L130 70 L190 105 L250 45 L330 115 L400 85 L490 150" fill="none" stroke="#7cc4ff" stroke-opacity=".25"/>
-            <text x="262" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">Mt. Ikenoyama</text><text x="262" y="72" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">mont Ikenoyama</text>
+            <text x="140" y="60" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">Mt. Ikenoyama</text><text x="140" y="60" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">mont Ikenoyama</text>
             <!-- a climber on the cliff of Mt. Ikenoyama, slowly going up (a secret: click and he falls to the bottom of the page) -->
             <g class="egg-climber" transform="translate(104 129) rotate(6.1)">
               <g class="climber-move">
@@ -493,8 +497,23 @@
             <text x="185" y="380" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad">3 km</text>
             <text x="12" y="296" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#8a94ad">3 km</text>
             <text x="300" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">sapphire mirror, 20 K</text><text x="300" y="398" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">miroir en saphir, 20 K</text>
+            <!-- a crescent Moon, kept in the visible top-left corner by site.js (below the title) -->
+            <g class="moon" transform="translate(-20 0)">
+              <defs>
+                <mask id="moon-lit"><circle r="14" fill="#fff"/><circle cx="6.5" cy="-4" r="12.6" fill="#000"/></mask>
+              </defs>
+              <g mask="url(#moon-lit)">
+                <circle r="14" fill="#e9ecf4"/>
+                <ellipse cx="-7" cy="4" rx="4.5" ry="3.2" fill="#c3c9d7" opacity=".8"/>
+                <ellipse cx="-9.5" cy="-5" rx="2.6" ry="2" fill="#c8cedb" opacity=".8"/>
+                <circle cx="-4.5" cy="9.5" r="1.6" fill="#b4bccc"/><circle cx="-4.5" cy="9.5" r=".8" fill="#e9ecf4" opacity=".6"/>
+                <circle cx="-11" cy="1.5" r="1.1" fill="#b4bccc"/>
+                <circle cx="0.5" cy="12" r="1" fill="#b4bccc"/>
+                <circle cx="-7.5" cy="-9.5" r=".9" fill="#b4bccc"/>
+              </g>
+            </g>
             <!-- noise spectrum: the violin-mode peak that SCINet removes -->
-            <g>
+            <g class="psd-inset" transform="translate(30 -26)">
               <rect x="248" y="-8" width="200" height="104" rx="8" fill="#0c1120" stroke="#7cc4ff" stroke-opacity=".25"/>
               <line x1="262" y1="78" x2="436" y2="78" stroke="#6f7a93" stroke-opacity=".6"/>
               <polyline points="262,14 276,32 292,46 312,55 336,60 352,62 368,63 392,64 436,65" fill="none" stroke="#7cc4ff" stroke-width="1.6"/>
@@ -505,16 +524,15 @@
             </g>
             <!-- the wires' vibration is what shows up as the violin peak -->
             <g class="violin-link">
-              <path d="M392 300 C 420 240, 400 150, 364 70" fill="none" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="3 5"/>
-              <text x="398" y="292" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="en">wires vibrate</text><text x="398" y="292" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="fr">les fils vibrent</text>
+              <path d="M392 300 C 430 230, 420 130, 394 70" fill="none" stroke="#ffb454" stroke-width="1.2" stroke-dasharray="3 5"/>
+              <text x="386" y="290" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="en">wires vibrate</text><text x="386" y="290" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="9" fill="#ffb454" data-l="fr">les fils vibrent</text>
             </g>
-            <text x="-55" y="8" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="en">KAGRA · underground · illustration</text><text x="-55" y="8" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93" data-l="fr">KAGRA · souterrain · illustration</text>
           </svg>
         </div>
         <div class="feat-body">
           <div class="feat-ctx">KAGRA · Tokyo City University · 2024</div>
           <h3><span data-l="en">Cleaning thermal noise out of gravitational-wave data</span><span data-l="fr">Retirer le bruit thermique des données d'ondes gravitationnelles</span></h3>
-          <p><span data-l="en">Suspension "violin-mode" peaks degrade KAGRA's sensitivity. I trained a SCINet time-series network to remove them without erasing the astrophysical signal.</span><span data-l="fr">Les pics de bruit des modes « violon » de la suspension dégradent la sensibilité de KAGRA. J'ai entraîné un réseau SCINet pour les supprimer sans effacer le signal astrophysique.</span></p>
+          <p><span data-l="en">KAGRA is Japan's gravitational-wave detector: a 3 km laser interferometer built underground in the Kamioka mine, with mirrors cooled to 20 kelvins to reduce thermal noise. The mirrors hang from thin wires that vibrate like violin strings. In the time domain this is a tiny, steady oscillation; in the frequency domain it becomes a narrow, very tall peak in the noise spectrum (around 173 Hz) that hides any signal at those frequencies. I trained a SCINet time-series network to remove them without erasing the astrophysical signal.</span><span data-l="fr">KAGRA est le détecteur d'ondes gravitationnelles japonais : un interféromètre laser de 3 km construit sous terre dans la mine de Kamioka, avec des miroirs refroidis à 20 kelvins pour réduire le bruit thermique. Les miroirs sont suspendus à des fils fins qui vibrent comme des cordes de violon. Dans le temps, c'est une petite oscillation régulière ; dans le domaine fréquentiel, elle devient un pic étroit et très haut dans le spectre du bruit (vers 173 Hz), qui masque tout signal à ces fréquences. J'ai entraîné un réseau SCINet pour les supprimer sans effacer le signal astrophysique.</span></p>
           <div class="result"><span class="k"><span data-l="en">Result</span><span data-l="fr">Résultat</span></span><span class="v"><span data-l="en">173 Hz peak removed, injected-signal SNR kept at 47.9 vs 48.2 (synthetic data)</span><span data-l="fr">Pic à 173 Hz supprimé, SNR du signal injecté conservé : 47,9 contre 48,2 (données synthétiques)</span></span></div>
           <div class="stack"><span>PyTorch</span><span>SCINet</span><span>GWpy</span><span>PyCBC</span><span>Bilby</span><span>FFT / PSD</span><span>matched filtering</span></div>
           <div class="links">
@@ -528,29 +546,46 @@
       <!-- Fink -->
       <article class="feat reveal" id="proj-fink" data-skills="pytorch sklearn graphs unsup astro dl" data-team="solo">
         <div class="feat-media fink-art">
-          <svg viewBox="-40 10 470 400" preserveAspectRatio="xMidYMid slice">
-            <rect x="-90" y="-90" width="580" height="580" fill="#060912"/>
+          <span class="ill-tag">Fink · illustration</span>
+          <svg viewBox="-40 10 470 400" preserveAspectRatio="xMidYMin meet">
+            <rect x="-300" y="-90" width="1000" height="1000" fill="#060912"/>
+            <!-- a few stars below the frame, for cards taller than the drawing -->
+            <g fill="#fff" opacity=".6"><circle cx="30" cy="440" r=".7"/><circle cx="150" cy="500" r=".6"/><circle cx="260" cy="455" r=".8"/><circle cx="380" cy="520" r=".6"/><circle cx="-20" cy="540" r=".7"/><circle cx="420" cy="430" r=".5"/></g>
             <g fill="#fff" opacity=".6"><circle cx="266.2" cy="332.8" r="0.7"/><circle cx="447.2" cy="22.5" r="0.8"/><circle cx="-15.7" cy="241.2" r="0.9"/><circle cx="102.2" cy="127.8" r="0.7"/><circle cx="-42.5" cy="-63.8" r="0.6"/><circle cx="449.6" cy="321" r="0.7"/><circle cx="349.6" cy="263.1" r="0.8"/><circle cx="392" cy="318" r="0.8"/><circle cx="-12.2" cy="103" r="0.5"/><circle cx="81.8" cy="212.6" r="0.9"/><circle cx="73.5" cy="437.8" r="0.6"/><circle cx="241.6" cy="337.3" r="1.1"/><circle cx="412.8" cy="233.3" r="0.4"/><circle cx="235.3" cy="344.7" r="0.9"/><circle cx="155.3" cy="268.7" r="0.7"/><circle cx="-81.8" cy="163.1" r="0.9"/><circle cx="-4.6" cy="-3.4" r="1"/><circle cx="362" cy="442" r="0.5"/><circle cx="-39" cy="398.6" r="0.5"/><circle cx="426.8" cy="369.3" r="1"/><circle cx="149.4" cy="392.5" r="0.4"/><circle cx="-79.3" cy="-61.3" r="0.7"/><circle cx="-5.1" cy="205.9" r="0.6"/><circle cx="109" cy="-53.2" r="0.5"/><circle cx="139.9" cy="24.3" r="1"/><circle cx="450.9" cy="112.2" r="0.4"/></g>
-            <text x="-25" y="62" font-family="JetBrains Mono, monospace" font-size="11" fill="#6f7a93">Fink · illustration</text>
             <!-- how an alert is born: new image minus reference image = difference; a star that changed brightness leaves a residual -->
-            <g class="subtraction" font-family="JetBrains Mono, monospace" font-size="9">
+            <g class="subtraction" transform="translate(66 -18)" font-family="JetBrains Mono, monospace" font-size="9">
               <text x="210" y="46" fill="#8a94ad" data-l="en">ZTF · image subtraction</text><text x="210" y="46" fill="#8a94ad" data-l="fr">ZTF · soustraction d'images</text>
               <g fill="#0c1120" stroke="#7cc4ff" stroke-opacity=".3"><rect x="210" y="55" width="40" height="40" rx="4"/><rect x="262" y="55" width="40" height="40" rx="4"/><rect x="314" y="55" width="40" height="40" rx="4"/></g>
-              <g fill="#fff" opacity=".55"><circle cx="218" cy="63" r=".8"/><circle cx="244" cy="87" r=".8"/><circle cx="270" cy="63" r=".8"/><circle cx="296" cy="87" r=".8"/></g>
-              <circle class="var-new" cx="230" cy="75" r="2.5" fill="#fff"/>
-              <circle cx="282" cy="75" r="2.5" fill="#fff"/>
+              <!-- six alerts in turn: each one is a new image of another field, its reference and their difference -->
+              <g class="field f0"><g fill="#fff" opacity=".55"><circle cx="218" cy="63" r=".8"/><circle cx="270" cy="63" r=".8"/><circle cx="244" cy="87" r=".8"/><circle cx="296" cy="87" r=".8"/></g><circle class="var-new" cx="230" cy="75" r="2.5" fill="#fff"/><circle cx="282" cy="75" r="2.5" fill="#fff"/><text x="210" y="121" fill="#8a94ad"><tspan data-l="en">alert #1 → new point</tspan><tspan data-l="fr">alerte n°1 → nouveau point</tspan></text></g>
+              <g class="field f1"><g fill="#fff" opacity=".55"><circle cx="216" cy="85" r=".8"/><circle cx="268" cy="85" r=".8"/><circle cx="240" cy="65" r=".8"/><circle cx="292" cy="65" r=".8"/><circle cx="230" cy="89" r=".8"/><circle cx="282" cy="89" r=".8"/></g><circle cx="230" cy="75" r="1.4" fill="#fff" opacity=".5"/><circle class="var-new" cx="230" cy="75" r="2" fill="#fff"/><circle cx="282" cy="75" r="1.4" fill="#fff" opacity=".5"/><text x="210" y="121" fill="#8a94ad"><tspan data-l="en">alert #2 → new point</tspan><tspan data-l="fr">alerte n°2 → nouveau point</tspan></text></g>
+              <g class="field f2"><g fill="#fff" opacity=".55"><circle cx="220" cy="69" r=".8"/><circle cx="272" cy="69" r=".8"/><circle cx="243" cy="81" r=".8"/><circle cx="295" cy="81" r=".8"/></g><circle class="var-new" cx="230" cy="75" r="2" fill="#fff"/><text x="210" y="121" fill="#8a94ad"><tspan data-l="en">alert #3 → new point</tspan><tspan data-l="fr">alerte n°3 → nouveau point</tspan></text></g>
+              <g class="field f3"><g fill="#fff" opacity=".55"><circle cx="238" cy="61" r=".8"/><circle cx="290" cy="61" r=".8"/><circle cx="217" cy="77" r=".8"/><circle cx="269" cy="77" r=".8"/><circle cx="242" cy="90" r=".8"/><circle cx="294" cy="90" r=".8"/></g><circle class="var-new" cx="230" cy="75" r="2.5" fill="#fff"/><circle cx="282" cy="75" r="2.5" fill="#fff"/><text x="210" y="121" fill="#8a94ad"><tspan data-l="en">alert #4 → new point</tspan><tspan data-l="fr">alerte n°4 → nouveau point</tspan></text></g>
+              <g class="field f4"><g fill="#fff" opacity=".55"><circle cx="222" cy="88" r=".8"/><circle cx="274" cy="88" r=".8"/><circle cx="245" cy="67" r=".8"/><circle cx="297" cy="67" r=".8"/></g><circle cx="230" cy="75" r="1.4" fill="#fff" opacity=".5"/><circle class="var-new" cx="230" cy="75" r="2" fill="#fff"/><circle cx="282" cy="75" r="1.4" fill="#fff" opacity=".5"/><text x="210" y="121" fill="#8a94ad"><tspan data-l="en">alert #5 → new point</tspan><tspan data-l="fr">alerte n°5 → nouveau point</tspan></text></g>
+              <g class="field f5"><g fill="#fff" opacity=".55"><circle cx="215" cy="61" r=".8"/><circle cx="267" cy="61" r=".8"/><circle cx="234" cy="85" r=".8"/><circle cx="286" cy="85" r=".8"/><circle cx="244" cy="75" r=".8"/><circle cx="296" cy="75" r=".8"/></g><circle class="var-new" cx="230" cy="75" r="2" fill="#fff"/><text x="210" y="121" fill="#8a94ad"><tspan data-l="en">alert #6 → new point</tspan><tspan data-l="fr">alerte n°6 → nouveau point</tspan></text></g>
               <circle class="var-diff" cx="334" cy="75" r="5" fill="#e8ecf6"/>
               <text x="256" y="79" text-anchor="middle" fill="#8a94ad" font-size="11">−</text>
               <text x="308" y="79" text-anchor="middle" fill="#8a94ad" font-size="11">=</text>
               <text x="230" y="107" text-anchor="middle" fill="#6f7a93" data-l="en">new</text><text x="230" y="107" text-anchor="middle" fill="#6f7a93" data-l="fr">nouv.</text><text x="282" y="107" text-anchor="middle" fill="#6f7a93" data-l="en">ref</text><text x="282" y="107" text-anchor="middle" fill="#6f7a93" data-l="fr">réf.</text><text x="334" y="107" text-anchor="middle" fill="#e8ecf6">diff</text>
             </g>
+            <!-- each alert lands as a new point of the graph, then gets linked to its most similar neighbours -->
             <g class="stream" fill="#e8ecf6">
-              <circle class="alert a0" cx="334" cy="75" r="3.2" style="--dx:-304.9px; --dy:176.5px; --c:#7cc4ff"/>
-              <circle class="alert a1" cx="334" cy="75" r="3.2" style="--dx:-81.6px; --dy:250.3px; --c:#ffb454"/>
-              <circle class="alert a2" cx="334" cy="75" r="3.2" style="--dx:-82px; --dy:116.9px; --c:#b9a3ff"/>
-              <circle class="alert a3" cx="334" cy="75" r="3.2" style="--dx:-309.8px; --dy:195.3px; --c:#7cc4ff"/>
-              <circle class="alert a4" cx="334" cy="75" r="3.2" style="--dx:-146.5px; --dy:272.9px; --c:#ffb454"/>
-              <circle class="alert a5" cx="334" cy="75" r="3.2" style="--dx:-77px; --dy:104px; --c:#b9a3ff"/>
+              <circle class="alert a0" cx="400" cy="57" r="4" style="--dx:-392px; --dy:178px; --c:#7cc4ff"/>
+              <circle class="alert a1" cx="400" cy="57" r="4" style="--dx:-202px; --dy:261px; --c:#ffb454"/>
+              <circle class="alert a2" cx="400" cy="57" r="4" style="--dx:-160px; --dy:108px; --c:#b9a3ff"/>
+              <circle class="alert a3" cx="400" cy="57" r="4" style="--dx:-355px; --dy:178px; --c:#7cc4ff"/>
+              <circle class="alert a4" cx="400" cy="57" r="4" style="--dx:-165px; --dy:291px; --c:#ffb454"/>
+              <circle class="alert a5" cx="400" cy="57" r="4" style="--dx:-195px; --dy:103px; --c:#b9a3ff"/>
+            </g>
+            <!-- the similarity graph: moved down by site.js when the card is taller than the drawing -->
+            <g class="graph">
+            <g class="newlinks" stroke-width="1.1" fill="none">
+              <g class="nl a0" stroke="#7cc4ff"><line x1="8" y1="235" x2="-6.8" y2="253.2"/><line x1="8" y1="235" x2="19.5" y2="214.1"/><circle class="ping" cx="8" cy="235" r="7"/></g>
+              <g class="nl a1" stroke="#ffb454"><line x1="198" y1="318" x2="210.3" y2="309.8"/><line x1="198" y1="318" x2="173.3" y2="310.2"/><circle class="ping" cx="198" cy="318" r="7"/></g>
+              <g class="nl a2" stroke="#b9a3ff"><line x1="240" y1="165" x2="228" y2="181.4"/><line x1="240" y1="165" x2="263.4" y2="155"/><circle class="ping" cx="240" cy="165" r="7"/></g>
+              <g class="nl a3" stroke="#7cc4ff"><line x1="45" y1="235" x2="29.1" y2="251.5"/><line x1="45" y1="235" x2="65.8" y2="214.9"/><circle class="ping" cx="45" cy="235" r="7"/></g>
+              <g class="nl a4" stroke="#ffb454"><line x1="235" y1="348" x2="215.4" y2="353.7"/><line x1="235" y1="348" x2="252.4" y2="325.3"/><circle class="ping" cx="235" cy="348" r="7"/></g>
+              <g class="nl a5" stroke="#b9a3ff"><line x1="205" y1="160" x2="196.8" y2="178.8"/><line x1="205" y1="160" x2="216.4" y2="140.4"/><circle class="ping" cx="205" cy="160" r="7"/></g>
             </g>
             <g class="edges" stroke-width="1.1">
               <line x1="242.7" y1="299.9" x2="221.8" y2="299.5" stroke="#ffb454" stroke-opacity=".45"/>
@@ -638,12 +673,13 @@
                 <text x="276" y="202" fill="#a3adc4" data-l="en">on its companion</text>
               </g>
             </g>
+            </g>
           </svg>
         </div>
         <div class="feat-body">
           <div class="feat-ctx">Fink · CNRS IJCLab · 2023</div>
           <h3><span data-l="en">Finding anomalies in the sky with similarity graphs</span><span data-l="fr">Trouver des anomalies dans le ciel avec des graphes de similarité</span></h3>
-          <p><span data-l="en">Instead of classifying ZTF telescope alerts by their own features, I linked each alert to its most similar neighbours, learned by a neural network, so rare objects stand out.</span><span data-l="fr">Plutôt que de classer les alertes du télescope ZTF par leurs propres attributs, j'ai relié chaque alerte à ses voisines les plus proches, apprises par un réseau de neurones, pour faire ressortir les objets rares.</span></p>
+          <p><span data-l="en">Each night ZTF compares its new sky images with reference images; when a source appears, moves or changes brightness, it sends an alert (position, image cut-outs, light curve). Fink receives these alerts live and sorts them. Instead of classifying each alert by its own features, I linked it to its most similar neighbours, learned by a neural network, so rare objects stand out. What I call an anomaly is an alert that ends up linked to nothing: it resembles none of the others.</span><span data-l="fr">Chaque nuit, ZTF compare ses nouvelles images du ciel à des images de référence ; quand une source apparaît, bouge ou change d'éclat, il émet une alerte (position, vignettes, courbe de lumière). Fink reçoit ces alertes en direct et les trie. Plutôt que de classer chaque alerte par ses propres attributs, je l'ai reliée à ses voisines les plus proches, apprises par un réseau de neurones, pour faire ressortir les objets rares. Ce qu'on appelle une anomalie, c'est une alerte qui n'est reliée à rien : elle ne ressemble à aucune autre.</span></p>
           <div class="result"><span class="k"><span data-l="en">Result</span><span data-l="fr">Résultat</span></span><span class="v"><span data-l="en">64% edge precision vs ≤ 40% with Euclidean distance; isolated a rare AM CVn / WZ Sge object</span><span data-l="fr">64 % de précision des arêtes contre 40 % au mieux en distance euclidienne ; isolement d'un objet rare AM CVn / WZ Sge</span></span></div>
           <div class="stack"><span>PyTorch</span><span>PyTorch Geometric</span><span>scikit-learn</span><span>networkx</span><span>Astropy</span><span>PCA</span><span>anomaly detection</span></div>
           <div class="links">
@@ -658,6 +694,7 @@
       <!-- Swarm -->
       <article class="feat reveal" id="proj-gulliver" data-skills="sim" data-team="team">
         <div class="feat-media gulliver-art" aria-hidden="true">
+          <span class="ill-tag bl"><span data-l="en">kilobots · top view · illustration</span><span data-l="fr">kilobots · vue de dessus · illustration</span></span>
           <svg viewBox="-40 10 470 400" preserveAspectRatio="xMidYMid slice">
             <defs>
               <!-- a kilobot seen from above, facing +x: body, heading mark and LED -->
@@ -689,7 +726,6 @@
             <!-- the rest of the swarm: robots detect each other when they meet, stop, turn in place and leave in different directions -->
             <g fill="none" stroke="#7cc4ff" stroke-opacity=".1" stroke-dasharray="2 5"><path d="M50 320 L150 290 L120 345 L35 345 L35 265 Z"/><path d="M246.5 251.4 L172.3 281.1 L215 215 L290 230 L205 305 Z"/><path d="M290 335 L250 295 L320 285 L313.5 234.7 L325 340 Z"/></g>
             <g><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" values="50,320;50,320;150,290;150,290;120,345;120,345;35,345;35,345;35,265;35,265;50,320" keyTimes="0;0.0417;0.25;0.2917;0.4167;0.4583;0.5833;0.625;0.7917;0.8333;1"/><g><animateTransform attributeName="transform" type="rotate" dur="12s" repeatCount="indefinite" calcMode="linear" values="74.7;-16.7;-16.7;118.6;118.6;180;180;270;270;434.7;434.7" keyTimes="0;0.0417;0.25;0.2917;0.4167;0.4583;0.5833;0.625;0.7917;0.8333;1"/><use href="#kilobot"/></g></g><g><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" values="246.5,251.4;246.5,251.4;172.3,281.1;172.3,281.1;215,215;215,215;290,230;290,230;205,305;205,305;246.5,251.4" keyTimes="0;0.0417;0.25;0.2917;0.4333;0.475;0.625;0.6667;0.8333;0.875;1"/><g><animateTransform attributeName="transform" type="rotate" dur="12s" repeatCount="indefinite" calcMode="linear" values="-52.3;-201.8;-201.8;-57.1;-57.1;11.3;11.3;138.6;138.6;307.7;307.7" keyTimes="0;0.0417;0.25;0.2917;0.4333;0.475;0.625;0.6667;0.8333;0.875;1"/><use href="#kilobot"/></g></g><g><animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" values="290,335;290,335;250,295;250,295;320,285;320,285;313.5,234.7;313.5,234.7;325,340;325,340;290,335" keyTimes="0;0.0417;0.2083;0.25;0.4167;0.4583;0.625;0.6667;0.8833;0.925;1"/><g><animateTransform attributeName="transform" type="rotate" dur="12s" repeatCount="indefinite" calcMode="linear" values="-171.9;-135;-135;-8.1;-8.1;-97.4;-97.4;-276.2;-276.2;-171.9;-171.9" keyTimes="0;0.0417;0.2083;0.25;0.4167;0.4583;0.625;0.6667;0.8833;0.925;1"/><use href="#kilobot"/></g></g>
-            <text x="24" y="362" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="en">kilobots · top view · illustration</text><text x="24" y="362" font-family="JetBrains Mono, monospace" font-size="10" fill="#6f7a93" data-l="fr">kilobots · vue de dessus · illustration</text>
           </svg>
         </div>
         <div class="feat-body">
@@ -982,7 +1018,7 @@
 <!-- Visit statistics (GoatCounter: no cookies, no personal data). Dashboard: https://pierrecavalier.goatcounter.com -->
 <script data-goatcounter="https://pierrecavalier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/intro.js?v=20261129i"></script>
-<script src="assets/js/site.js?v=20261130e"></script>
-<script src="assets/js/noise-lab.js?v=20261204b"></script>
+<script src="assets/js/site.js?v=20261205a"></script>
+<script src="assets/js/noise-lab.js?v=20261205k"></script>
 </body>
 </html>
