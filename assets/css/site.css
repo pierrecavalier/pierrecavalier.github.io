@@ -434,6 +434,9 @@ section { padding: 110px 0; position: relative; }
   font: 500 13px var(--mono); color: #c9d6ee; opacity: 0; transition: opacity .8s;
 }
 .lisa-art.dot .dot-note { opacity: 1; transition-delay: 2.2s; }
+/* the quote and the illustration title share the bottom of the picture: the title steps aside while the quote shows */
+.lisa-art .lisa-const .ill-tag { transition: opacity .6s .7s; } /* back only once the quote has faded */
+.lisa-art.dot .lisa-const .ill-tag { opacity: 0; transition-delay: 1.6s; }
 .lisa-art .egg-sat.launch { animation: launch 2.4s ease-in forwards; transform-box: fill-box; transform-origin: center; }
 @keyframes launch {
   0% { transform: none; }
