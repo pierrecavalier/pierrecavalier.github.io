@@ -16,6 +16,7 @@ I am a research engineer at the Paris Observatory, working on the data processin
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
 - [Run it locally](#run-it-locally)
+- [Design rules](#design-rules)
 - [Editing the content](#editing-the-content)
 - [Deployment](#deployment)
 - [Credits](#credits)
@@ -106,6 +107,21 @@ npx serve .
 ```
 
 Then open <http://localhost:8080>. Opening `index.html` directly in a browser also works, but a local server is closer to how GitHub Pages serves the site.
+
+---
+
+## Design rules
+
+The look is the site's own; the measurements follow public guidelines, mainly Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/layout) and Google's [Material Design 3](https://m3.material.io/foundations/layout/breakpoints/overview). They are defined as tokens at the top of `assets/css/site.css`; use a token rather than a new value.
+
+| Topic | Rule |
+|---|---|
+| Spacing | 4 px grid, `--s-4` to `--s-144` (6 and 10 only for small paddings and icon gaps) |
+| Text | `--fs-*`, in `rem` so it follows the reader's text size; nothing to read below 12 px outside the illustrations; about 60 characters per line |
+| Corners | `--r-xs` 4, `--r-s` 8, `--r-m` 12, `--r-l` 16 |
+| Breakpoints | under 600 (phone), under 840 (tablet), under 1200 (small desktop) |
+| Touch | controls are 48 px high on touch screens, never under 44 (except links inside a sentence and the secrets) |
+| Contrast | text at least 4.5:1 in both themes; a selected filter also shows a check mark |
 
 ---
 

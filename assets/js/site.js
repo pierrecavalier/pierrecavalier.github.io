@@ -79,8 +79,8 @@
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting && links[e.target.id]) {
-          Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); });
-          links[e.target.id].classList.add("active");
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("active"); links[k].removeAttribute("aria-current"); });
+          links[e.target.id].classList.add("active"); links[e.target.id].setAttribute("aria-current", "true");
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
@@ -151,7 +151,7 @@
     // keep the chirp below the hero content (text, buttons, portrait), whatever the screen size
     var grid = document.querySelector(".hero-grid");
     var contentBottom = grid ? grid.getBoundingClientRect().bottom - r.top : H * 0.7;
-    waveAmp = Math.min(H * 0.08, W < 820 ? 38 : 64);
+    waveAmp = Math.min(H * 0.08, W < 840 ? 38 : 64);
     // the peak of the merger must fit between the content and the bottom of the hero: if there is
     // not enough room, the wave gets smaller instead of being cut flat by the edge of the canvas
     waveAmp = Math.max(Math.min(waveAmp, (H - contentBottom - 30) / 2.2), 12);
@@ -438,7 +438,7 @@
     close.setAttribute("aria-label", f ? "Fermer" : "Close");
     close.addEventListener("click", function () { toggleEggsList(false); eggsEl.focus(); });
     eggsList.appendChild(close);
-    var h = document.createElement("h4");
+    var h = document.createElement("h2");
     h.textContent = (f ? "Secrets trouvés " : "Secrets found ") + found.length + "/" + EGGS.length;
     var ul = document.createElement("ul");
     EGGS.forEach(function (name) {

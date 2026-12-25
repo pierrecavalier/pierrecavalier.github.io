@@ -43,7 +43,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"></noscript>
-  <link rel="stylesheet" href="assets/css/site.css?v=20261205b">
+  <link rel="stylesheet" href="assets/css/site.css?v=20261225a">
   <script>
     /* apply saved theme before paint to avoid a flash */
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
@@ -79,6 +79,7 @@
 </svg>
 
 <!-- ============ Navigation ============ -->
+<a class="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="fr">Aller au contenu</span></a>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">
@@ -157,15 +158,15 @@
   </div>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- ============ Path ============ -->
-<section id="path">
+<section id="path" aria-labelledby="h-path">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
         <p class="kicker">01 /</p>
-        <h2><span data-l="en">Path</span><span data-l="fr">Parcours</span></h2>
+        <h2 id="h-path"><span data-l="en">Path</span><span data-l="fr">Parcours</span></h2>
       </div>
       <p>
         <span data-l="en">A double degree in maths and physics, then a master's in AI, with every internship spent applying ML to a real physical system. Today, I work on gravitational waves from space with LISA.</span>
@@ -297,12 +298,12 @@
 </section>
 
 <!-- ============ Projects ============ -->
-<section id="projects">
+<section id="projects" aria-labelledby="h-projects">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
         <p class="kicker">02 /</p>
-        <h2><span data-l="en">Selected work</span><span data-l="fr">Projets</span></h2>
+        <h2 id="h-projects"><span data-l="en">Selected work</span><span data-l="fr">Projets</span></h2>
       </div>
       <p>
         <span data-l="en">Each report is tagged with its language (EN / FR); code and READMEs are in English. Numbers come straight from the reports.</span>
@@ -385,26 +386,26 @@
           </svg>
           </div>
           <figure class="noise lisa-view" data-view="1" hidden>
-            <h4>1 · Armlength mismatch</h4>
+            <p class="noise-title">1 · Armlength mismatch</p>
             <canvas data-noise="mismatch" aria-hidden="true"></canvas>
             <label class="noise-ctl"><span data-l="en">Arm length variation</span><span data-l="fr">Variation de L</span><input type="range" id="nz-mis" min="0" max="20" step="1" value="10"><output>10 %</output></label>
             <figcaption><span data-l="en">Time Delay Interferometry (TDI) builds two virtual beams from the same laser: one does a round trip in arm 1 then arm 2, the other in arm 2 then arm 1. Same arms, so the same distance and the laser noise cancels… except that the arms change length in the meantime: each arm is crossed at two different times, the paths differ by δ and some laser noise leaks through.</span><span data-l="fr">La Time Delay Interferometry (TDI) construit deux faisceaux virtuels issus du même laser : l'un fait un aller-retour dans le bras 1 puis dans le bras 2, l'autre dans le bras 2 puis dans le bras 1. Mêmes bras, donc même distance et le bruit laser s'annule… sauf que les bras changent de longueur entre-temps : chaque bras est parcouru à deux instants différents, les chemins diffèrent de δ et une partie du bruit laser passe.</span></figcaption>
           </figure>
           <figure class="noise lisa-view" data-view="2" hidden>
-            <h4>2 · Flexing-filtering</h4>
+            <p class="noise-title">2 · Flexing-filtering</p>
             <canvas data-noise="flexing" aria-hidden="true"></canvas>
             <label class="noise-ctl"><span data-l="en">Arm flexing</span><span data-l="fr">Flexion des bras</span><input type="range" id="nz-flex" min="0" max="30" step="1" value="15"><output>15 %</output></label>
             <figcaption><span data-l="en">D is a delay (the light travel time along the arm), F the filter applied on board. With a fixed arm, filtering then delaying gives the same result as delaying then filtering. With a flexing arm the two orders no longer give the same result, and the difference leaves a residual.</span><span data-l="fr">D est un délai (le temps de trajet de la lumière le long du bras), F le filtre appliqué à bord. Avec un bras fixe, filtrer puis retarder donne le même résultat que retarder puis filtrer. Quand le bras fléchit, les deux ordres ne donnent plus le même résultat, et la différence laisse un résidu.</span></figcaption>
           </figure>
           <figure class="noise lisa-view" data-view="3" hidden>
-            <h4>3 · <span data-l="en">Decimation</span><span data-l="fr">Décimation</span></h4>
+            <p class="noise-title">3 · <span data-l="en">Decimation</span><span data-l="fr">Décimation</span></p>
             <canvas data-noise="decimation" aria-hidden="true"></canvas>
             <label class="noise-ctl"><span data-l="en">Decimation factor</span><span data-l="fr">Facteur de décimation</span><input type="range" id="nz-dec" min="2" max="8" step="1" value="4"><output>M = 4</output></label>
             <label class="noise-ctl"><span data-l="en">Filter leak</span><span data-l="fr">Fuite du filtre</span><input type="range" id="nz-leak" min="0" max="100" step="5" value="40"><output>40 %</output></label>
             <figcaption><span data-l="en">Two operations act on the laser signal: a delay (the light travel time along the arm) and a decimation, which keeps only one point in M to lighten the data. Both orders should give the same result. Yellow: the signal is delayed, then the points falling on the grid are kept. Blue: the points on the grid are kept, then delayed, so they no longer fall on the grid. The two orders do not read the signal at the same instants. The filter applied before decimating always lets a little fast wiggle through, and read so rarely that wiggle looks like a slow wave, which is not the same in both orders: the curves come apart and leave an error. It vanishes only when the delay is a whole number of grid steps; as the delay drifts, the error comes and goes. It grows with the filter leak and with M: the more points are dropped, the more fast wiggles fold back.</span><span data-l="fr">Deux opérations agissent sur le signal laser : un délai (le temps de trajet de la lumière le long du bras) et une décimation, qui ne garde qu'un point sur M pour alléger les données. Les deux ordres devraient donner le même résultat. En jaune, on retarde le signal, puis on garde les points qui tombent sur la grille. En bleu, on garde les points de la grille, puis on les retarde : ils ne tombent plus sur la grille. Les deux ordres ne lisent donc pas le signal aux mêmes instants. Le filtre appliqué avant la décimation laisse toujours passer une petite oscillation rapide ; lue si rarement, elle ressemble à une onde lente, qui n'est pas la même dans les deux ordres : les courbes se séparent et laissent une erreur. Elle ne disparaît que si le délai est un nombre entier de pas de la grille ; comme le délai varie, l'erreur va et vient, et elle grandit avec la fuite du filtre et avec M : plus on jette de points, plus il y a d'oscillations rapides qui se replient.</span></figcaption>
           </figure>
           <figure class="noise lisa-view" data-view="4" hidden>
-            <h4>4 · Interpolation</h4>
+            <p class="noise-title">4 · Interpolation</p>
             <canvas data-noise="interp" aria-hidden="true"></canvas>
             <label class="noise-ctl"><span data-l="en">Lagrange order</span><span data-l="fr">Ordre de Lagrange</span><input type="range" id="nz-lag" min="1" max="4" step="1" value="2"><output>4 pts</output></label>
             <figcaption><span data-l="en">The beam received at time t left the distant spacecraft at t − L/c, about 8.3 s earlier (not to scale in the animation). The laser phase is only known at the sampling times, so its value at t − L/c has to be interpolated from neighbouring samples. More points, less error.</span><span data-l="fr">Le faisceau reçu à l'instant t a quitté le satellite distant en t − L/c, environ 8,3 s plus tôt (pas à l'échelle sur l'animation). La phase laser n'est connue qu'aux instants d'échantillonnage : sa valeur en t − L/c doit être interpolée à partir des échantillons voisins. Plus de points, moins d'erreur.</span></figcaption>
@@ -880,12 +881,12 @@
 </section>
 
 <!-- ============ Toolbox ============ -->
-<section id="toolbox">
+<section id="toolbox" aria-labelledby="h-toolbox">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
         <p class="kicker">03 /</p>
-        <h2><span data-l="en">Toolbox</span><span data-l="fr">Boîte à outils</span></h2>
+        <h2 id="h-toolbox"><span data-l="en">Toolbox</span><span data-l="fr">Boîte à outils</span></h2>
       </div>
       <p>
         <span data-l="en">What I learned in class and used in my projects. To see the projects behind a skill, use the <a href="#projects">filter in the Projects section</a>.</span>
@@ -943,12 +944,12 @@
 </section>
 
 <!-- ============ Beyond ============ -->
-<section id="beyond">
+<section id="beyond" aria-labelledby="h-beyond">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
         <p class="kicker">04 /</p>
-        <h2><span data-l="en">Beyond code</span><span data-l="fr">En dehors du code</span></h2>
+        <h2 id="h-beyond"><span data-l="en">Beyond code</span><span data-l="fr">En dehors du code</span></h2>
       </div>
       <p>
         <span data-l="en">I like things you can measure, and then improve.</span>
@@ -987,10 +988,10 @@
 </section>
 
 <!-- ============ Contact ============ -->
-<section id="contact" class="contact">
+<section id="contact" aria-labelledby="h-contact" class="contact">
   <div class="wrap reveal">
     <p class="eyebrow">05 / contact</p>
-    <h2><span data-l="en">Got a noisy dataset?</span><span data-l="fr">Un jeu de données bruité ?</span></h2>
+    <h2 id="h-contact"><span data-l="en">Got a noisy dataset?</span><span data-l="fr">Un jeu de données bruité ?</span></h2>
     <p><span data-l="en">I'm always happy to talk about ML, physics, or a problem you're stuck on. The fastest way to reach me is by email.</span><span data-l="fr">Toujours partant pour parler ML, physique, ou d'un problème sur lequel vous bloquez. Le plus rapide pour me joindre, c'est par email.</span></p>
     <div class="actions">
       <a class="btn primary" href="mailto:contact@pierrecavalier.fr">
@@ -1018,7 +1019,7 @@
 <!-- Visit statistics (GoatCounter: no cookies, no personal data). Dashboard: https://pierrecavalier.goatcounter.com -->
 <script data-goatcounter="https://pierrecavalier.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="assets/js/intro.js?v=20261129i"></script>
-<script src="assets/js/site.js?v=20261205a"></script>
+<script src="assets/js/site.js?v=20261225a"></script>
 <script src="assets/js/noise-lab.js?v=20261205n"></script>
 </body>
 </html>
