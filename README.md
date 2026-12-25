@@ -167,10 +167,9 @@ Each entry is a `<div class="t-item …">` in the **Path** section. Use `work`, 
 
 ### Placeholders kept for later
 
-Two HTML comments in `index.html` explain what to change when private work becomes public:
+An HTML comment in `index.html` explains what to change when private work becomes public:
 
-- the **lisamodels** card: swap the illustration for a screenshot of the noise GUI and add a repository link;
-- the **Climbing** card: replace "private repo for now" with a link to the repository.
+- the **lisamodels** card: swap the illustration for a screenshot of the noise GUI and add a repository link.
 
 ---
 
